@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(admin)/layout,_N_T_/(admin)/admin/layout,_N_T_/(admin)/admin/buy-later/layout,_N_T_/(admin)/admin/buy-later/page,_N_T_/admin/buy-later"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/11aa194b8a20c03124305c5c43f1aecf8b7d8259964ae7baf57d4a7ec0cc1a66/$/admin/buy-later",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(admin)/admin/buy-later/page"
+    },
+    "isFallback": false
+  }
+}

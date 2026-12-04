@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(shop)/layout,_N_T_/(shop)/multi-vendor/layout,_N_T_/(shop)/multi-vendor/page,_N_T_/multi-vendor"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/56e1728a7ab0eb28ad63fe27bdce59c6a70f4bd0ce5cb76e42d104cf55f81cda/$/multi-vendor",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(shop)/multi-vendor/page"
+    },
+    "isFallback": false
+  }
+}

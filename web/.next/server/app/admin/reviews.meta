@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(admin)/layout,_N_T_/(admin)/admin/layout,_N_T_/(admin)/admin/reviews/layout,_N_T_/(admin)/admin/reviews/page,_N_T_/admin/reviews"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/5e4aaa1f74536ecc98caf6e27c9720dbc994c286f82b729245152916a6431415/$/admin/reviews",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(admin)/admin/reviews/page"
+    },
+    "isFallback": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(admin)/layout,_N_T_/(admin)/admin/layout,_N_T_/(admin)/admin/sellers/layout,_N_T_/(admin)/admin/sellers/page,_N_T_/admin/sellers"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/5470d7edc3d4a7b1d7bf9a085fa547488d109c920f4f9250442203a56851c349/$/admin/sellers",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(admin)/admin/sellers/page"
+    },
+    "isFallback": false
+  }
+}

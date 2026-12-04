@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(admin)/layout,_N_T_/(admin)/admin/layout,_N_T_/(admin)/admin/referrals/layout,_N_T_/(admin)/admin/referrals/page,_N_T_/admin/referrals"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/64e7e0fe0dc36545f1e839d49d2c60fb51a52b7702aeabad1264e17426ac96df/$/admin/referrals",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(admin)/admin/referrals/page"
+    },
+    "isFallback": false
+  }
+}

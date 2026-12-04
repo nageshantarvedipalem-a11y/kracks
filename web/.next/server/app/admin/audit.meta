@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(admin)/layout,_N_T_/(admin)/admin/layout,_N_T_/(admin)/admin/audit/layout,_N_T_/(admin)/admin/audit/page,_N_T_/admin/audit"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/c1db019e1d786c788fb177aa90d5140c028349408780bae393f050554bec10e4/$/admin/audit",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(admin)/admin/audit/page"
+    },
+    "isFallback": false
+  }
+}

@@ -1,0 +1,47 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.PaymentStatus = exports.SellerOrderStatus = exports.ParentOrderStatus = exports.Roles = void 0;
+exports.Roles = {
+    CUSTOMER: "CUSTOMER",
+    SELLER: "SELLER",
+    ADMIN_STAFF: "ADMIN_STAFF",
+    SUPER_ADMIN: "SUPER_ADMIN",
+};
+exports.ParentOrderStatus = {
+    PENDING_PAYMENT: "PENDING_PAYMENT",
+    CONFIRMED: "CONFIRMED",
+    PROCESSING: "PROCESSING",
+    PARTIALLY_SHIPPED: "PARTIALLY_SHIPPED",
+    SHIPPED: "SHIPPED",
+    DELIVERED: "DELIVERED",
+    RETURN_IN_PROGRESS: "RETURN_IN_PROGRESS",
+    COMPLETED: "COMPLETED",
+    CANCELLED: "CANCELLED",
+    EXPIRED: "EXPIRED",
+};
+exports.SellerOrderStatus = {
+    PENDING_PAYMENT: "PENDING_PAYMENT",
+    PLACED: "PLACED",
+    ACCEPTED: "ACCEPTED",
+    PACKED: "PACKED",
+    SHIPPED: "SHIPPED",
+    OUT_FOR_DELIVERY: "OUT_FOR_DELIVERY",
+    DELIVERED: "DELIVERED",
+    REJECTED_BY_SELLER: "REJECTED_BY_SELLER",
+    CANCELLED: "CANCELLED",
+    RETURN_REQUESTED: "RETURN_REQUESTED",
+    RETURN_APPROVED: "RETURN_APPROVED",
+    RETURNED: "RETURNED",
+    REFUNDED: "REFUNDED",
+};
+exports.PaymentStatus = {
+    CREATED: "CREATED",
+    AUTHORIZED: "AUTHORIZED",
+    CAPTURED: "CAPTURED",
+    FAILED: "FAILED",
+    EXPIRED: "EXPIRED",
+    PENDING_COD: "PENDING_COD",
+    PARTIALLY_REFUNDED: "PARTIALLY_REFUNDED",
+    REFUNDED: "REFUNDED",
+};
+//# sourceMappingURL=index.js.map

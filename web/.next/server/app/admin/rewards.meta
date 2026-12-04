@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(admin)/layout,_N_T_/(admin)/admin/layout,_N_T_/(admin)/admin/rewards/layout,_N_T_/(admin)/admin/rewards/page,_N_T_/admin/rewards"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/bb198286929e5996dc2d3dc5c18deef9baf73a61f3fd73279d9b1342b2214105/$/admin/rewards",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(admin)/admin/rewards/page"
+    },
+    "isFallback": false
+  }
+}

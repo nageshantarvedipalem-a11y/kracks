@@ -1,0 +1,11 @@
+{
+  "name": "@kracs/api-client",
+  "version": "0.1.0",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  }
+}

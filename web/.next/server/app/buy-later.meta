@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(shop)/layout,_N_T_/(shop)/buy-later/layout,_N_T_/(shop)/buy-later/page,_N_T_/buy-later"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/19d5f66be2a95cb0407a69f366ac6392a5ecc1a74c484ea9905bbe127d496a90/$/buy-later",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(shop)/buy-later/page"
+    },
+    "isFallback": false
+  }
+}

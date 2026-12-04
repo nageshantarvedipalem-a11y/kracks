@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(shop)/layout,_N_T_/(shop)/rewards/layout,_N_T_/(shop)/rewards/page,_N_T_/rewards"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/59837794e8de11cde4fc43d54c272ef0b65773df1de761b544f759de7701ea4b/$/rewards",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(shop)/rewards/page"
+    },
+    "isFallback": false
+  }
+}

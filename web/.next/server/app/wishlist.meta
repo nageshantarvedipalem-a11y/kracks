@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(shop)/layout,_N_T_/(shop)/wishlist/layout,_N_T_/(shop)/wishlist/page,_N_T_/wishlist"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/cab5ae99a8f7eecf8a353be1d225bb4bf987166caf97f7e5b06319cb61161620/$/wishlist",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(shop)/wishlist/page"
+    },
+    "isFallback": false
+  }
+}

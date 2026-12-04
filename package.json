@@ -1,0 +1,50 @@
+{
+  "name": "kracs",
+  "version": "0.1.0",
+  "private": true,
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "postinstall": "prisma generate --schema prisma/schema.prisma",
+    "migrate": "prisma migrate deploy --schema prisma/schema.prisma",
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@kracs/api-client": "file:./packages/api-client",
+    "@kracs/types": "file:./packages/types",
+    "@kracs/validation": "file:./packages/validation",
+    "@nestjs/common": "11.2.9",
+    "@nestjs/config": "4.0.4",
+    "@nestjs/core": "11.2.9",
+    "@nestjs/jwt": "11.0.2",
+    "@nestjs/platform-express": "11.2.9",
+    "@nestjs/platform-socket.io": "11.2.9",
+    "@nestjs/swagger": "11.4.8",
+    "@nestjs/websockets": "11.2.9",
+    "@prisma/client": "6.19.3",
+    "bullmq": "5.81.5",
+    "clsx": "2.1.1",
+    "cookie-parser": "1.4.7",
+    "express": "5.3.0",
+    "gsap": "3.15.1",
+    "hash-wasm": "4.13.0",
+    "helmet": "8.3.0",
+    "ioredis": "5.11.1",
+    "lucide-react": "0.544.0",
+    "meilisearch": "0.51.0",
+    "motion": "12.43.0",
+    "multer": "2.5.0",
+    "next": "15.5.29",
+    "prisma": "6.19.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "socket.io": "4.8.4",
+    "tailwind-merge": "3.7.0",
+    "zod": "3.25.76"
+  }
+}

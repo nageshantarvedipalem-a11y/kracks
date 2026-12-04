@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(seller)/layout,_N_T_/(seller)/seller/layout,_N_T_/(seller)/seller/finance/layout,_N_T_/(seller)/seller/finance/page,_N_T_/seller/finance"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/c8d5b0eeefa157512ceeb200212a2afe8dda5bfd9268b64d48060ac75b88967f/$/seller/finance",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(seller)/seller/finance/page"
+    },
+    "isFallback": false
+  }
+}
