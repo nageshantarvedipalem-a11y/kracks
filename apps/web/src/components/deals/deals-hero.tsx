@@ -55,9 +55,9 @@ export function DealsHero({ maxOff, endsAt, onExplore }: { maxOff: number; endsA
         <div className="relative mx-auto h-[250px] w-full max-w-md sm:h-[320px]">
           <div className="absolute inset-0 overflow-hidden">
             <motion.img
-              src="/deals/hero-cream.jpg"
-              alt="KRACS shopping bag, gift, parcels, headphones and a sneaker"
-              className="h-full w-full origin-center scale-110 object-contain [mask-image:radial-gradient(ellipse_at_center,#000_52%,transparent_78%)]"
+              src="https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=900&q=80"
+              alt="Enamel casserole on a kitchen counter"
+              className="h-full w-full rounded-[32px] object-cover shadow-[0_20px_50px_-20px_rgba(11,26,69,0.5)]"
               animate={float(0, -8)}
               transition={floatTransition(0)}
             />

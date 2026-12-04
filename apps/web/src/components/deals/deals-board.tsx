@@ -66,7 +66,6 @@ export function DealsBoard({ products, error }: { products: CatalogCard[]; error
     }
     return map;
   }, [products]);
-  const homeImage = images.home;
 
   return (
     <div className="mx-auto max-w-[1180px] space-y-8 px-4 py-5">
@@ -102,23 +101,24 @@ export function DealsBoard({ products, error }: { products: CatalogCard[]; error
 
       <section className="grid gap-4 lg:grid-cols-2">
         <PromotionalBanner
-          title="Electronics Mega Deals"
-          offer={maxDiscount(products, "electronics") > 0 ? `Up to ${maxDiscount(products, "electronics")}% OFF` : ""}
+          title="Cooking Tools Mega Deals"
+          offer={maxDiscount(products, "cooking-tools") > 0 ? `Up to ${maxDiscount(products, "cooking-tools")}% OFF` : ""}
           action="Shop Now →"
-          className="bg-gradient-to-r from-[#5b2dff] to-[#8a4dff]"
+          className="bg-gradient-to-r from-[#0b1a45] to-[#23408f]"
+          image={images["cooking-tools"]}
           onClick={() => {
-            update({ lane: "electronics", brand: null });
+            update({ lane: "cooking-tools", brand: null });
             scrollToDeals();
           }}
         />
         <PromotionalBanner
-          title="Home & Kitchen Super Offers"
-          offer={maxDiscount(products, "home") > 0 ? `Up to ${maxDiscount(products, "home")}% OFF` : ""}
+          title="Kitchen Organizer Super Offers"
+          offer={maxDiscount(products, "kitchen-organizers") > 0 ? `Up to ${maxDiscount(products, "kitchen-organizers")}% OFF` : ""}
           action="Shop Now →"
-          className="bg-gradient-to-r from-[#1f9d55] to-[#3dce7a]"
-          image={homeImage}
+          className="bg-gradient-to-r from-[#c98500] to-[#f5b400]"
+          image={images["kitchen-organizers"]}
           onClick={() => {
-            update({ lane: "home", brand: null });
+            update({ lane: "kitchen-organizers", brand: null });
             scrollToDeals();
           }}
         />

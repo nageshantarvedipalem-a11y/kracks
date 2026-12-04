@@ -96,7 +96,7 @@ jobs:
           done
           node scripts/php-parity.mjs http://127.0.0.1:4100/api/v1 http://127.0.0.1:8080/api/v1
           status=$?
-          for page in / /p/indigo-stole/ /c/textiles/ /login/ /cart/; do
+          for page in / /p/chef-knife-set/ /c/cooking-tools/ /deals/ /login/ /cart/; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8080$page")
             echo "page $page -> $code"
             [ "$code" = "200" ] || status=1

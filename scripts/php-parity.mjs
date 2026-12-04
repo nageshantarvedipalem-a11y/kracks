@@ -36,8 +36,8 @@ async function compare(label, path, options) {
 const slug = (await call(node, "/products")).body.items[0].slug;
 for (const path of [
   "/home", "/categories", "/products", "/products?sort=popular", "/products?page=2",
-  "/products?category=textiles", "/products?min=50000&max=200000", "/search?q=SAREE", "/search?q=indigo",
-  "/search/suggest?q=cot", `/products/${slug}`, "/products/does-not-exist",
+  "/products?category=cooking-tools", "/products?min=50000&max=200000", "/search?q=CHOPPER", "/search?q=knife",
+  "/search/suggest?q=org", `/products/${slug}`, "/products/does-not-exist",
   "/delivery?pincode=560001", "/delivery?pincode=999999", "/delivery?pincode=12",
 ]) {
   await compare(`GET ${path}`, path);

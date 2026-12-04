@@ -1,6 +1,6 @@
 # KRACS
 
-Multi-vendor marketplace. One customer payment can contain goods from many sellers. Each seller fulfils only their sub-order. The API owns prices, stock, commission and payment state.
+Kitchen-only marketplace: Kitchen Hacks • Life Hacks. KRACS sells its own brand (kitchen tools, organizers, smart gadgets, premium collections) alongside third-party kitchen brands, wholesale suppliers and manufacturers. One customer payment can contain goods from many sellers. Each seller fulfils only their sub-order. The API owns prices, stock, commission and payment state.
 
 ## Run it
 
@@ -22,9 +22,10 @@ The first run writes `apps/api/.env` with `DATABASE_URL=mysql://root@127.0.0.1:3
 | Who | Email | Password |
 | --- | --- | --- |
 | Customer | kabir@kracs.test | Kracs@12345 |
-| Seller, Loom & Clay | mira@kracs.test | Kracs@12345 |
-| Seller, Spice Route | arun@kracs.test | Kracs@12345 |
-| Seller awaiting approval | leela@kracs.test | Kracs@12345 |
+| Seller, KRACS Kitchen (own brand) | ravi@kracs.test | Kracs@12345 |
+| Seller, Clay & Cast Kitchenware | mira@kracs.test | Kracs@12345 |
+| Seller, Masala Box Co. | arun@kracs.test | Kracs@12345 |
+| Seller awaiting approval (Steel Nest Wholesale) | leela@kracs.test | Kracs@12345 |
 | Admin | admin@kracs.test | Kracs@12345 |
 
 Coupon `WELCOME10` takes 10% off orders of ₹499 or more. Pincode `999999` is intentionally not serviceable.

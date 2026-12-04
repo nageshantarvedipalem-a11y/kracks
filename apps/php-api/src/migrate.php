@@ -8,7 +8,7 @@
 
 declare(strict_types=1);
 
-const BOOTSTRAP_VERSION = 1;
+const BOOTSTRAP_VERSION = 2;
 
 final class Migrator
 {
@@ -60,6 +60,8 @@ final class Migrator
     private static function apply(string $dir, string $name): void
     {
         $sql = (string) file_get_contents("$dir/$name/migration.sql");
+        // A previous attempt that failed part-way is retried; keep one record per migration, as Prisma does.
+        Db::exec('DELETE FROM `_prisma_migrations` WHERE migration_name = ? AND finished_at IS NULL', [$name]);
         $id = sprintf('%s-%s-4%s-a%s-%s', bin2hex(random_bytes(4)), bin2hex(random_bytes(2)), substr(bin2hex(random_bytes(2)), 1), substr(bin2hex(random_bytes(2)), 1), bin2hex(random_bytes(6)));
         Db::exec('INSERT INTO `_prisma_migrations` (id, checksum, migration_name, started_at, applied_steps_count) VALUES (?, ?, ?, ?, 0)', [$id, hash('sha256', $sql), $name, now()]);
         try {
@@ -123,10 +125,17 @@ final class Migrator
             if (!Db::find('AppSetting', ['key' => $key])) Db::insert('AppSetting', ['key' => $key, 'value' => $value]);
         }
         $img = fn (string $id) => "https://images.unsplash.com/$id?auto=format&fit=crop&w=1400&q=80";
+        // KRACS is kitchen-only: the nine categories of the shop menu (same slugs as apps/api/prisma/seed.ts).
         $categories = [
-            ['name' => 'Textiles', 'slug' => 'textiles', 'imageUrl' => $img('photo-1610030469983-98e550d6193c'), 'commissionRateBps' => 1000],
-            ['name' => 'Home', 'slug' => 'home', 'imageUrl' => $img('photo-1610701596007-11502861dcfa'), 'commissionRateBps' => 1000],
-            ['name' => 'Pantry', 'slug' => 'pantry', 'imageUrl' => $img('photo-1596040033229-a9821ebd058d'), 'commissionRateBps' => 800],
+            ['name' => 'Kitchen Organizers', 'slug' => 'kitchen-organizers', 'imageUrl' => $img('photo-1556910096-6f5e72db6803'), 'commissionRateBps' => 1000],
+            ['name' => 'Cooking Tools', 'slug' => 'cooking-tools', 'imageUrl' => $img('photo-1590794056226-79ef3a8147e1'), 'commissionRateBps' => 1000],
+            ['name' => 'Storage Solutions', 'slug' => 'storage-solutions', 'imageUrl' => $img('photo-1595246140625-573b715d11dc'), 'commissionRateBps' => 1000],
+            ['name' => 'Cleaning Essentials', 'slug' => 'cleaning-essentials', 'imageUrl' => $img('photo-1563453392212-326f5e854473'), 'commissionRateBps' => 1000],
+            ['name' => 'Food Choppers', 'slug' => 'food-choppers', 'imageUrl' => $img('photo-1620706857370-e1b9770e8bb1'), 'commissionRateBps' => 1000],
+            ['name' => 'Spice Racks', 'slug' => 'spice-racks', 'imageUrl' => $img('photo-1596040033229-a9821ebd058d'), 'commissionRateBps' => 1000],
+            ['name' => 'Oil Dispensers', 'slug' => 'oil-dispensers', 'imageUrl' => $img('photo-1528740561666-dc2479dc08ab'), 'commissionRateBps' => 1000],
+            ['name' => 'Sink Accessories', 'slug' => 'sink-accessories', 'imageUrl' => $img('photo-1595515106969-1ce29566ff1c'), 'commissionRateBps' => 1000],
+            ['name' => 'Home Essentials', 'slug' => 'home-essentials', 'imageUrl' => $img('photo-1612196808214-b8e1d6145a8c'), 'commissionRateBps' => 1000],
         ];
         foreach ($categories as $category) {
             if (!Db::find('Category', ['slug' => $category['slug']])) Db::insert('Category', $category);

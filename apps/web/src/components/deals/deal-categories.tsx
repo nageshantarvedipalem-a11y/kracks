@@ -1,18 +1,19 @@
 "use client";
 
-import { BookOpen, CookingPot, Dumbbell, Headphones, Puzzle, Shirt, Smartphone, Sparkles, Tag } from "lucide-react";
+import { Archive, Bath, ChefHat, Droplets, House, LayoutGrid, Salad, Soup, SprayCan, Tag } from "lucide-react";
 import type { DealLane } from "@/lib/deals";
 
 const icons = {
   all: Tag,
-  mobiles: Smartphone,
-  electronics: Headphones,
-  fashion: Shirt,
-  home: CookingPot,
-  beauty: Sparkles,
-  sports: Dumbbell,
-  books: BookOpen,
-  toys: Puzzle,
+  "kitchen-organizers": LayoutGrid,
+  "cooking-tools": ChefHat,
+  "storage-solutions": Archive,
+  "cleaning-essentials": SprayCan,
+  "food-choppers": Salad,
+  "spice-racks": Soup,
+  "oil-dispensers": Droplets,
+  "sink-accessories": Bath,
+  "home-essentials": House,
 } as const;
 
 export function DealCategories({

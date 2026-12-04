@@ -24,12 +24,12 @@ const slides = [
     image: photo("photo-1590794056226-79ef3a8147e1"),
   },
   {
-    kicker: "Fresh",
-    title: "Spice",
-    tail: "& Pantry",
-    body: ["Pantry picks from trusted", "sellers, delivered fast"],
-    href: "/c/spice-racks",
-    image: photo("photo-1596040033229-a9821ebd058d"),
+    kicker: "Everyday",
+    title: "Life Hacks",
+    tail: "For Home",
+    body: ["Sink, cleaning and home essentials", "that save time every day"],
+    href: "/c/home-essentials",
+    image: photo("photo-1595515106969-1ce29566ff1c"),
   },
 ];
 

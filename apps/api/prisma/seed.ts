@@ -78,9 +78,9 @@ async function main() {
   const loom = await prisma.seller.create({
     data: {
       userId: sellerUser.id,
-      slug: "loom-and-clay",
-      businessName: "Loom & Clay",
-      description: "Handloom cloth and small-batch ceramics from Bengaluru.",
+      slug: "clay-and-cast",
+      businessName: "Clay & Cast Kitchenware",
+      description: "Third-party brand: ceramic and cast iron cookware from a family workshop in Bengaluru.",
       status: "APPROVED",
       commissionRateBps: 800,
       gstin: "29ABCDE1234F1Z5",
@@ -89,9 +89,9 @@ async function main() {
   const spice = await prisma.seller.create({
     data: {
       userId: spiceUser.id,
-      slug: "spice-route",
-      businessName: "Spice Route",
-      description: "Single-origin spices and coffee.",
+      slug: "masala-box-co",
+      businessName: "Masala Box Co.",
+      description: "Manufacturer of spice racks and masala boxes.",
       status: "APPROVED",
       commissionRateBps: 1200,
     },
@@ -99,109 +99,23 @@ async function main() {
   await prisma.seller.create({
     data: {
       userId: pendingUser.id,
-      slug: "hill-thread",
-      businessName: "Hill Thread",
-      description: "Woollens from the Nilgiris, waiting for review.",
+      slug: "steel-nest-wholesale",
+      businessName: "Steel Nest Wholesale",
+      description: "Wholesale supplier of steel kitchen storage, waiting for review.",
       status: "PENDING",
     },
   });
 
-  const textiles = await prisma.category.create({
-    data: { name: "Textiles", slug: "textiles", imageUrl: img("photo-1610030469983-98e550d6193c"), commissionRateBps: 1000 },
-  });
-  const home = await prisma.category.create({
-    data: { name: "Home", slug: "home", imageUrl: img("photo-1610701596007-11502861dcfa"), commissionRateBps: 1000 },
-  });
-  const pantry = await prisma.category.create({
-    data: { name: "Pantry", slug: "pantry", imageUrl: img("photo-1596040033229-a9821ebd058d"), commissionRateBps: 800 },
-  });
-
-  const catalogue = [
-    {
-      sellerId: loom.id,
-      categoryId: textiles.id,
-      title: "Handloom cotton saree",
-      slug: "handloom-cotton-saree",
-      description: "A breathable cotton saree woven on a pit loom, with a narrow zari border. Each piece is finished by the same family workshop.",
-      image: img("photo-1610030469983-98e550d6193c"),
-      variants: [
-        { sku: "SAR-RED", label: "Maroon", price: 428000, mrp: 520000, stock: 8 },
-        { sku: "SAR-IND", label: "Indigo", price: 448000, mrp: 540000, stock: 5 },
-      ],
-    },
-    {
-      sellerId: loom.id,
-      categoryId: textiles.id,
-      title: "Block-print cushion cover",
-      slug: "block-print-cushion",
-      description: "Square cotton cushion cover printed with hand-cut wooden blocks. Hidden zipper, washable in cold water.",
-      image: img("photo-1584100936595-c0654b55a2e2"),
-      variants: [
-        { sku: "CUSH-SAND", label: "Sand", price: 89000, mrp: 110000, stock: 20 },
-        { sku: "CUSH-FOREST", label: "Forest", price: 89000, mrp: 110000, stock: 14 },
-      ],
-    },
-    {
-      sellerId: loom.id,
-      categoryId: textiles.id,
-      title: "Indigo stole",
-      slug: "indigo-stole",
-      description: "A light wool-cotton stole dyed in natural indigo. Soft enough for daily wear, with a raw fringe.",
-      image: img("photo-1601924994987-69e26d50dc26"),
-      variants: [{ sku: "STOLE-IND", label: "One size", price: 165000, mrp: 190000, stock: 11 }],
-    },
-    {
-      sellerId: loom.id,
-      categoryId: home.id,
-      title: "Stoneware bowl set",
-      slug: "stoneware-bowl-set",
-      description: "A set of four speckled stoneware bowls. Fired to be food safe, microwave safe and uneven in the way handmade things are.",
-      image: img("photo-1610701596007-11502861dcfa"),
-      variants: [{ sku: "BOWL-4", label: "Set of 4", price: 246000, mrp: 280000, stock: 9 }],
-    },
-    {
-      sellerId: loom.id,
-      categoryId: home.id,
-      title: "Brass diya pair",
-      slug: "brass-diya-pair",
-      description: "Two polished brass diyas with a low, steady cup. They darken beautifully with use.",
-      image: img("photo-1606293926075-69a00dbfde81"),
-      variants: [{ sku: "DIYA-2", label: "Pair", price: 76000, mrp: 98000, stock: 16 }],
-    },
-    {
-      sellerId: spice.id,
-      categoryId: pantry.id,
-      title: "Tellicherry black pepper",
-      slug: "tellicherry-black-pepper",
-      description: "Bold Malabar peppercorns, packed the week they were graded. Use whole and crush as you cook.",
-      image: img("photo-1596040033229-a9821ebd058d"),
-      variants: [
-        { sku: "PEP-100", label: "100 g", price: 24000, mrp: 28000, stock: 40 },
-        { sku: "PEP-200", label: "200 g", price: 42000, mrp: 50000, stock: 25 },
-      ],
-    },
-    {
-      sellerId: spice.id,
-      categoryId: pantry.id,
-      title: "Kashmiri chilli",
-      slug: "kashmiri-chilli",
-      description: "Mild chilli chosen for colour. It turns a gravy deep red without making it harsh.",
-      image: img("photo-1583119022894-919a68a3d0e3"),
-      variants: [{ sku: "CHILLI-100", label: "100 g", price: 18000, mrp: 22000, stock: 30 }],
-    },
-    {
-      sellerId: spice.id,
-      categoryId: pantry.id,
-      title: "Filter coffee",
-      slug: "filter-coffee",
-      description: "An 80:20 peaberry and chicory blend roasted for a South Indian filter. Chocolate, jaggery and a clean finish.",
-      image: img("photo-1447933601403-0c6688de566e"),
-      variants: [
-        { sku: "COF-250", label: "250 g", price: 32000, mrp: 38000, stock: 22 },
-        { sku: "COF-500", label: "500 g", price: 58000, mrp: 68000, stock: 12 },
-      ],
-    },
-  ];
+  const catalogue: Array<{
+    sellerId: string;
+    categoryId: string;
+    title: string;
+    slug: string;
+    description: string;
+    image: string;
+    salesCount?: number;
+    variants: Array<{ sku: string; label: string; price: number; mrp: number; stock: number }>;
+  }> = [];
 
   // Kitchen Hacks • Life Hacks catalogue (client design): one demo seller, nine categories, three products each.
   const kitchenUser = await user({ name: "Ravi Kumar", email: "ravi@kracs.test", phone: "9000000006", role: "SELLER", extraRole: "CUSTOMER" });
@@ -341,6 +255,16 @@ async function main() {
       [["HOME-LAUNDRY", "3 tier", 159900, 229900, 10]]),
   );
 
+  // KRACS Kitchen is the own brand; these come from marketplace sellers.
+  const marketplace: Record<string, string> = {
+    "ceramic-canister-set": loom.id,
+    "enamel-cast-iron-casserole": loom.id,
+    "rotating-spice-rack": spice.id,
+    "steel-masala-dabba": spice.id,
+    "wall-spice-shelf": spice.id,
+  };
+  for (const item of catalogue) if (marketplace[item.slug]) item.sellerId = marketplace[item.slug];
+
   for (const item of catalogue) {
     const product = await prisma.product.create({
       data: {
@@ -377,17 +301,17 @@ async function main() {
   await prisma.banner.createMany({
     data: [
       {
-        title: "Many makers. One checkout.",
-        subtitle: "Cloth, clay and spice from independent sellers, paid once.",
-        imageUrl: img("photo-1610030469983-98e550d6193c"),
-        href: "/c/textiles",
+        title: "Smart Kitchen Solutions",
+        subtitle: "Organizers, tools and gadgets that make the kitchen easier.",
+        imageUrl: img("photo-1556911220-bff31c812dba"),
+        href: "/c/kitchen-organizers",
         sort: 0,
       },
       {
-        title: "The pantry is open",
-        subtitle: "Pepper, chilli and filter coffee, packed this week.",
-        imageUrl: img("photo-1596040033229-a9821ebd058d"),
-        href: "/c/pantry",
+        title: "Kitchen Hacks • Life Hacks",
+        subtitle: "Everyday essentials for the sink, the counter and the home.",
+        imageUrl: img("photo-1595515106969-1ce29566ff1c"),
+        href: "/c/home-essentials",
         sort: 1,
       },
     ],

@@ -15,7 +15,18 @@ export interface CatalogCard {
   inStock: boolean;
 }
 
-export type DealLane = "all" | "mobiles" | "electronics" | "fashion" | "home" | "beauty" | "sports" | "books" | "toys";
+// Deal lanes are the shop's kitchen categories (slugs from apps/api/prisma/seed.ts).
+export type DealLane =
+  | "all"
+  | "kitchen-organizers"
+  | "cooking-tools"
+  | "storage-solutions"
+  | "cleaning-essentials"
+  | "food-choppers"
+  | "spice-racks"
+  | "oil-dispensers"
+  | "sink-accessories"
+  | "home-essentials";
 
 export const SALE_ENDS_AT = "2026-11-15T23:59:59+05:30";
 
@@ -29,30 +40,19 @@ export const PRICE_FILTERS = [
 
 export const DEAL_LANES: Array<{ id: DealLane; label: string }> = [
   { id: "all", label: "All Deals" },
-  { id: "mobiles", label: "Mobiles" },
-  { id: "electronics", label: "Electronics" },
-  { id: "fashion", label: "Fashion" },
-  { id: "home", label: "Home & Kitchen" },
-  { id: "beauty", label: "Beauty & Personal Care" },
-  { id: "sports", label: "Sports & Fitness" },
-  { id: "books", label: "Books & Stationery" },
-  { id: "toys", label: "Toys & Games" },
+  { id: "kitchen-organizers", label: "Kitchen Organizers" },
+  { id: "cooking-tools", label: "Cooking Tools" },
+  { id: "storage-solutions", label: "Storage Solutions" },
+  { id: "cleaning-essentials", label: "Cleaning Essentials" },
+  { id: "food-choppers", label: "Food Choppers" },
+  { id: "spice-racks", label: "Spice Racks" },
+  { id: "oil-dispensers", label: "Oil Dispensers" },
+  { id: "sink-accessories", label: "Sink Accessories" },
+  { id: "home-essentials", label: "Home Essentials" },
 ];
 
-export const BRANDS = [
-  { id: "apple", name: "Apple", off: 20 },
-  { id: "boat", name: "boAt", off: 60 },
-  { id: "nike", name: "Nike", off: 50 },
-  { id: "adidas", name: "adidas", off: 40 },
-  { id: "puma", name: "Puma", off: 50 },
-  { id: "samsung", name: "Samsung", off: 45 },
-  { id: "mi", name: "Mi", off: 40 },
-] as const;
-
 export function laneFor(categorySlug: string): DealLane | "other" {
-  if (categorySlug === "textiles") return "fashion";
-  if (categorySlug === "home") return "home";
-  return "other";
+  return DEAL_LANES.some((lane) => lane.id === categorySlug && lane.id !== "all") ? (categorySlug as DealLane) : "other";
 }
 
 export function discountPercent(pricePaise: number, mrpPaise: number) {
