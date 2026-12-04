@@ -68,16 +68,25 @@ jobs:
         env:
           PORT: "3100"
           WEB_ORIGIN: http://127.0.0.1:3100
+        shell: bash
         run: |
+          set +e
           node server.js > server.log 2>&1 &
-          for i in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:3100/api/v1/home && break; sleep 2; done
+          pid=$!
+          trap 'echo "----- server.log -----"; tail -n 150 server.log; kill $pid 2>/dev/null' EXIT
+          for i in $(seq 1 90); do
+            curl -sf -o /dev/null http://127.0.0.1:3100/api/v1/home && break
+            kill -0 $pid 2>/dev/null || { echo "::error::server.js exited during startup"; exit 1; }
+            sleep 2
+          done
+          fail=0
           for path in / /login /api/v1/home /docs; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:3100$path")
             echo "$path -> $code"
-            [ "$code" = "200" ] || { cat server.log; exit 1; }
+            [ "$code" = "200" ] || fail=1
           done
-          curl -s http://127.0.0.1:3100/ | grep -q "<title>KRACS</title>" || { echo "Home page did not render"; cat server.log; exit 1; }
-          kill %1 || true
+          curl -s http://127.0.0.1:3100/ | grep -q "<title>KRACS</title>" || { echo "Home page did not render"; fail=1; }
+          exit $fail
       - name: Prepare artifact
         run: rm -rf .hostinger/node_modules .hostinger/server.log
       - uses: actions/upload-artifact@v4
