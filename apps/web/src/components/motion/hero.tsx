@@ -8,7 +8,7 @@ export function Hero() {
   const { t } = useI18n();
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let revert = () => undefined;
+    let revert: () => void = () => undefined;
     let cancelled = false;
     import("gsap").then(({ default: gsap }) => {
       if (cancelled) return;

@@ -252,8 +252,8 @@ export class OrdersService {
       for (const item of sellerOrder.items) {
         if (stockDeducted && restock) {
           await tx.$executeRaw`
-            UPDATE "Inventory" SET "onHand" = "onHand" + ${item.quantity}, "updatedAt" = NOW()
-            WHERE "variantId" = ${item.variantId}
+            UPDATE Inventory SET onHand = onHand + ${item.quantity}, updatedAt = NOW()
+            WHERE variantId = ${item.variantId}
           `;
           await tx.stockMovement.create({
             data: {
@@ -270,9 +270,9 @@ export class OrdersService {
           });
         } else {
           await tx.$executeRaw`
-            UPDATE "Inventory"
-            SET "reserved" = GREATEST("reserved" - ${item.quantity}, 0), "updatedAt" = NOW()
-            WHERE "variantId" = ${item.variantId}
+            UPDATE Inventory
+            SET reserved = GREATEST(reserved - ${item.quantity}, 0), updatedAt = NOW()
+            WHERE variantId = ${item.variantId}
           `;
           await tx.stockMovement.create({
             data: {

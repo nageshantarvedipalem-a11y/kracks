@@ -354,9 +354,9 @@ export class SellersService {
     });
     if (!inventory) throw new NotFoundException("That variant was not found.");
     const updated = await this.prisma.$executeRaw`
-      UPDATE "Inventory"
-      SET "onHand" = "onHand" + ${input.onHandDelta}, "updatedAt" = NOW()
-      WHERE "id" = ${inventory.id} AND "onHand" + ${input.onHandDelta} >= "reserved"
+      UPDATE Inventory
+      SET onHand = onHand + ${input.onHandDelta}, updatedAt = NOW()
+      WHERE id = ${inventory.id} AND onHand + ${input.onHandDelta} >= reserved
     `;
     if (Number(updated) !== 1) throw new BadRequestException("That adjustment would make stock negative.");
     await this.prisma.stockMovement.create({
@@ -399,9 +399,9 @@ export class SellersService {
     });
     if (!inventory) throw new NotFoundException("That variant was not found.");
     const updated = await this.prisma.$executeRaw`
-      UPDATE "Inventory"
-      SET "onHand" = "onHand" - ${input.quantity}, "updatedAt" = NOW()
-      WHERE "id" = ${inventory.id} AND ("onHand" - "reserved") >= ${input.quantity}
+      UPDATE Inventory
+      SET onHand = onHand - ${input.quantity}, updatedAt = NOW()
+      WHERE id = ${inventory.id} AND (onHand - reserved) >= ${input.quantity}
     `;
     if (Number(updated) !== 1) throw new BadRequestException("Not enough stock for this offline sale.");
     await this.prisma.stockMovement.create({

@@ -66,16 +66,16 @@ export class CheckoutService {
       for (const line of prepared.priced.payableLines) {
         const updated = cod
           ? await tx.$executeRaw`
-              UPDATE "Inventory"
-              SET "onHand" = "onHand" - ${line.quantity}, "updatedAt" = NOW()
-              WHERE "variantId" = ${line.variantId}
-              AND ("onHand" - "reserved") >= ${line.quantity}
+              UPDATE Inventory
+              SET onHand = onHand - ${line.quantity}, updatedAt = NOW()
+              WHERE variantId = ${line.variantId}
+              AND (onHand - reserved) >= ${line.quantity}
             `
           : await tx.$executeRaw`
-              UPDATE "Inventory"
-              SET "reserved" = "reserved" + ${line.quantity}, "updatedAt" = NOW()
-              WHERE "variantId" = ${line.variantId}
-              AND ("onHand" - "reserved") >= ${line.quantity}
+              UPDATE Inventory
+              SET reserved = reserved + ${line.quantity}, updatedAt = NOW()
+              WHERE variantId = ${line.variantId}
+              AND (onHand - reserved) >= ${line.quantity}
             `;
         if (Number(updated) !== 1) throw new ConflictException(`${line.title} just sold out. Your cart was not charged.`);
         await tx.stockMovement.create({
@@ -92,9 +92,9 @@ export class CheckoutService {
 
       if (points > 0) {
         const redeemed = await tx.$executeRaw`
-          UPDATE "RewardAccount"
+          UPDATE RewardAccount
           SET balance = balance - ${points}
-          WHERE "customerId" = ${user.customerId}
+          WHERE customerId = ${user.customerId}
           AND balance >= ${points}
         `;
         if (Number(redeemed) !== 1) throw new BadRequestException("Not enough reward points.");

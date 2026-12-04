@@ -85,13 +85,13 @@ export class PaymentsService {
       const reservations = await tx.stockReservation.findMany({ where: { orderId: payment.orderId, status: "ACTIVE" } });
       for (const reservation of reservations) {
         const updated = await tx.$executeRaw`
-          UPDATE "Inventory"
-          SET "onHand" = "onHand" - ${reservation.quantity},
-              "reserved" = "reserved" - ${reservation.quantity},
-              "updatedAt" = NOW()
-          WHERE "variantId" = ${reservation.variantId}
-          AND "reserved" >= ${reservation.quantity}
-          AND "onHand" >= ${reservation.quantity}
+          UPDATE Inventory
+          SET onHand = onHand - ${reservation.quantity},
+              reserved = reserved - ${reservation.quantity},
+              updatedAt = NOW()
+          WHERE variantId = ${reservation.variantId}
+          AND reserved >= ${reservation.quantity}
+          AND onHand >= ${reservation.quantity}
         `;
         if (Number(updated) !== 1) throw new BadRequestException("Reserved stock could not be confirmed.");
         await tx.stockMovement.create({

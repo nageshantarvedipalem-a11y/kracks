@@ -31,7 +31,7 @@ const dictionaries = {
 
 type Locale = keyof typeof dictionaries;
 
-const I18nContext = createContext<{ locale: Locale; t: (typeof dictionaries)["en"]; setLocale: (locale: Locale) => void }>({
+const I18nContext = createContext<{ locale: Locale; t: { readonly [K in keyof (typeof dictionaries)["en"]]: string }; setLocale: (locale: Locale) => void }>({
   locale: "en",
   t: dictionaries.en,
   setLocale: () => undefined,

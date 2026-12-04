@@ -1,5 +1,6 @@
 import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
+import type { NestExpressApplication } from "@nestjs/platform-express";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
@@ -11,8 +12,13 @@ import { HttpExceptionFilter } from "./common/http.filter";
 
 loadEnv();
 
-async function bootstrap() {
-  const app = await NestFactory.create(AppModule, { rawBody: true });
+/**
+ * Builds the configured API app without listening.
+ * `mount` runs after the API's own middleware and before its routes are registered,
+ * so a host process (the single-server Hostinger build) can hand non-API paths to the web app.
+ */
+export async function createApp(options: { mount?: (app: NestExpressApplication) => void } = {}) {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { rawBody: true });
   app.use(helmet({ contentSecurityPolicy: false }));
   app.use(cookieParser());
   app.enableCors({
@@ -31,10 +37,16 @@ async function bootstrap() {
     .build();
   SwaggerModule.setup("docs", app, SwaggerModule.createDocument(app, config));
 
+  options.mount?.(app);
+  return app;
+}
+
+async function bootstrap() {
+  const app = await createApp();
   const port = Number(process.env.PORT || 4000);
   await app.listen(port);
   console.log(`KRACS API listening on http://localhost:${port}/api/v1`);
   console.log(`Swagger at http://localhost:${port}/docs`);
 }
 
-bootstrap();
+if (require.main === module) bootstrap();

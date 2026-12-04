@@ -89,7 +89,7 @@ export function RewardsView() {
     ["Will my reward points be reversed after a refund?", "Redeemed points used on a refunded order are restored. Points already earned on a delivered order are removed from the balance when that seller order is refunded, up to the points still available."],
   ] as const;
 
-  const rise = reduce ? {} : { initial: { opacity: 0, y: 12 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-40px" }, transition: { duration: 0.4, ease: "easeOut" } };
+  const rise = reduce ? {} : { initial: { opacity: 0, y: 12 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-40px" }, transition: { duration: 0.4, ease: "easeOut" as const } };
   const tap = reduce ? undefined : { scale: 0.98 };
   const hover = reduce ? undefined : { scale: 1.02 };
 
@@ -253,11 +253,11 @@ export function RewardsView() {
         <h2 className="text-2xl font-black">More Ways to Earn</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           {[
-            [ShoppingBag, "bg-[#fff8e4]", "Eligible purchases", ready ? earnLine(programme) : "Loading the published rate…", programme?.configured ? "Configured" : ready ? "Not configured" : ""],
-            [Users, "bg-[#f6f1ff]", "Refer friends", programme?.referralPoints ? `You and your friend each receive ${programme.referralPoints} points after their first delivered order.` : ready ? "Referral points have not been published." : "Loading…", programme?.referralPoints ? `${programme.referralPoints} points` : ready ? "Not configured" : ""],
-            [UserRound, "bg-[#fff8e4]", "Complete your profile", "A finished profile keeps orders and rewards on the right account. Profile completion does not award points.", "No points configured"],
-            [Sparkles, "bg-[#eefbf3]", "Special campaigns", "Campaign bonuses appear here only after an admin publishes them.", "None published"],
-            [Gift, "bg-[#fff1f4]", "Promotional activities", "Approved promotions can add bonus points. None are active.", "None active"],
+            [ShoppingBag, "bg-[#fff8e4]", "Eligible purchases", ready ? earnLine(programme) : "Loading the published rate…", programme?.configured ? "Configured" : ready ? "Not configured" : ""] as const,
+            [Users, "bg-[#f6f1ff]", "Refer friends", programme?.referralPoints ? `You and your friend each receive ${programme.referralPoints} points after their first delivered order.` : ready ? "Referral points have not been published." : "Loading…", programme?.referralPoints ? `${programme.referralPoints} points` : ready ? "Not configured" : ""] as const,
+            [UserRound, "bg-[#fff8e4]", "Complete your profile", "A finished profile keeps orders and rewards on the right account. Profile completion does not award points.", "No points configured"] as const,
+            [Sparkles, "bg-[#eefbf3]", "Special campaigns", "Campaign bonuses appear here only after an admin publishes them.", "None published"] as const,
+            [Gift, "bg-[#fff1f4]", "Promotional activities", "Approved promotions can add bonus points. None are active.", "None active"] as const,
           ].map(([Icon, tone, title, body, detail], index) => (
             <motion.article key={String(title)} {...rise} transition={{ delay: reduce ? 0 : index * 0.05, duration: 0.4 }} whileHover={reduce ? undefined : { y: -3 }} className={`rounded-[22px] p-5 sm:col-span-1 lg:col-span-2 ${index > 2 ? "lg:col-span-3" : ""} ${tone}`}>
               <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#e0a100]"><Icon size={18} /></span>

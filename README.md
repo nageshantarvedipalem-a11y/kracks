@@ -6,12 +6,14 @@ Multi-vendor marketplace. One customer payment can contain goods from many selle
 
 Node 20 or newer. From this folder:
 
+Needs a MySQL 8 server. Create a database (`CREATE DATABASE kracs;`), then:
+
 ```powershell
 corepack pnpm install
 corepack pnpm dev
 ```
 
-That starts a local PostgreSQL on port 5433 (no Docker required), applies the schema, seeds demo shops, and serves:
+The first run writes `apps/api/.env` with `DATABASE_URL=mysql://root@127.0.0.1:3306/kracs`. Edit it if your MySQL user, password or port differ. `pnpm dev` applies the schema, seeds demo shops, and serves:
 
 - Shop: http://localhost:3000
 - API: http://localhost:4000/api/v1
@@ -27,7 +29,7 @@ That starts a local PostgreSQL on port 5433 (no Docker required), applies the sc
 
 Coupon `WELCOME10` takes 10% off orders of ₹499 or more. Pincode `999999` is intentionally not serviceable.
 
-If Docker is available, `docker compose -f docker/docker-compose.yml up -d` starts PostgreSQL, Redis, Meilisearch and Mailpit. Point `DATABASE_URL` at port 5432 and set `REDIS_URL` and `MEILI_HOST` (see `.env.example`) to use those instead of the embedded database.
+If Docker is available, `docker compose -f docker/docker-compose.yml up -d` starts MySQL, Redis, Meilisearch and Mailpit. Use `DATABASE_URL=mysql://root:kracs@127.0.0.1:3306/kracs` and set `REDIS_URL` and `MEILI_HOST` (see `.env.example`) to use those instead of the embedded database.
 
 Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` to leave mock checkout. Until then, online orders use **Simulate payment**, which runs the same capture handler as a verified webhook.
 
@@ -36,6 +38,10 @@ Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` to leave mock checkout. Until th
 ```powershell
 corepack pnpm --filter @kracs/api test
 ```
+
+## Deploy
+
+Pushes to `main` run CI/CD and publish a single-process build to the `hostinger` branch for Hostinger Node.js hosting with MySQL. See `docs/HOSTINGER.md`.
 
 ## Layout
 

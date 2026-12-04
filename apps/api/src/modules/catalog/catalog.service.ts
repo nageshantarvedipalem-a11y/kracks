@@ -47,9 +47,9 @@ export class CatalogService {
       if (hits) where.id = { in: hits.map((hit) => hit.id) };
       else {
         where.OR = [
-          { title: { contains: query.q, mode: "insensitive" } },
-          { description: { contains: query.q, mode: "insensitive" } },
-          { brand: { name: { contains: query.q, mode: "insensitive" } } },
+          { title: { contains: query.q } },
+          { description: { contains: query.q } },
+          { brand: { name: { contains: query.q } } },
         ];
       }
     }
@@ -88,7 +88,7 @@ export class CatalogService {
       return products.map(toCard);
     }
     const rows = await this.prisma.product.findMany({
-      where: { status: "ACTIVE", deletedAt: null, seller: { status: "APPROVED" }, title: { contains: q, mode: "insensitive" } },
+      where: { status: "ACTIVE", deletedAt: null, seller: { status: "APPROVED" }, title: { contains: q } },
       take: 6,
       include: productInclude,
     });

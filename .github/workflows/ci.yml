@@ -1,26 +1,33 @@
-name: CI
+name: CI/CD
+
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
+    name: Test, build and package
     runs-on: ubuntu-latest
     services:
-      postgres:
-        image: postgres:16
+      mysql:
+        image: mysql:8.0
         env:
-          POSTGRES_USER: kracs
-          POSTGRES_PASSWORD: kracs
-          POSTGRES_DB: kracs
-        ports: ["5432:5432"]
+          MYSQL_ROOT_PASSWORD: kracs
+          MYSQL_DATABASE: kracs
+        ports: ["3306:3306"]
         options: >-
-          --health-cmd "pg_isready -U kracs"
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -pkracs"
           --health-interval 10s
           --health-timeout 5s
-          --health-retries 5
+          --health-retries 10
     env:
-      DATABASE_URL: postgresql://kracs:kracs@localhost:5432/kracs?schema=public
+      DATABASE_URL: mysql://root:kracs@127.0.0.1:3306/kracs
       JWT_ACCESS_SECRET: ci-access-secret-ci-access-secret-ci
       JWT_REFRESH_SECRET: ci-refresh-secret-ci-refresh-secret
       BANK_ENCRYPTION_KEY: 00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff
@@ -34,7 +41,95 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @kracs/types build && pnpm --filter @kracs/validation build && pnpm --filter @kracs/api-client build
-      - run: pnpm --filter @kracs/api exec prisma generate
-      - run: pnpm --filter @kracs/api test
-      - run: pnpm --filter @kracs/api exec tsc -p tsconfig.json --noEmit --pretty false
+
+      - name: Build shared packages
+        run: pnpm --filter @kracs/types build && pnpm --filter @kracs/validation build && pnpm --filter @kracs/api-client build
+      - name: Migrate and seed MySQL
+        run: |
+          pnpm --filter @kracs/api exec prisma generate
+          pnpm --filter @kracs/api exec prisma migrate deploy
+          pnpm --filter @kracs/api db:seed
+      - name: Unit tests
+        run: pnpm --filter @kracs/api test
+      - name: Typecheck
+        run: |
+          pnpm --filter @kracs/api exec tsc -p tsconfig.json --noEmit --pretty false
+          pnpm --filter @kracs/web exec tsc --noEmit --pretty false
+
+      - name: Build
+        run: pnpm build
+      - name: Package Hostinger bundle
+        run: |
+          node scripts/build-hostinger.mjs
+          cd .hostinger
+          npm install --no-audit --no-fund
+      - name: Smoke test the bundle
+        working-directory: .hostinger
+        env:
+          PORT: "3100"
+          WEB_ORIGIN: http://127.0.0.1:3100
+        run: |
+          node server.js > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:3100/api/v1/home && break; sleep 2; done
+          for path in / /login /api/v1/home /docs; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:3100$path")
+            echo "$path -> $code"
+            [ "$code" = "200" ] || { cat server.log; exit 1; }
+          done
+          curl -s http://127.0.0.1:3100/ | grep -q "<title>KRACS</title>" || { echo "Home page did not render"; cat server.log; exit 1; }
+          kill %1 || true
+      - name: Prepare artifact
+        run: rm -rf .hostinger/node_modules .hostinger/server.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hostinger-bundle
+          path: .hostinger
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy:
+    name: Deploy to Hostinger
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hostinger-bundle
+          path: bundle
+      - name: Publish bundle to the hostinger branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$remote" hostinger >/dev/null; then
+            git clone --depth 1 --branch hostinger "$remote" site
+          else
+            git init -b hostinger site && git -C site remote add origin "$remote"
+          fi
+          find site -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a bundle/. site/
+          cd site
+          git add -A
+          if git diff --cached --quiet; then echo "No changes to deploy"; exit 0; fi
+          git commit -m "Deploy ${GITHUB_SHA::7} from main"
+          git push origin hostinger
+      - name: Wait for the live site
+        if: vars.SITE_URL != ''
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          for i in $(seq 1 40); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/api/v1/home") || true
+            echo "Attempt $i: $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 15
+          done
+          echo "::warning::Site did not answer 200 within 10 minutes. Check the Node.js app in hPanel."
+          exit 1

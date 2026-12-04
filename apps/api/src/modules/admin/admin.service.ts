@@ -598,10 +598,10 @@ export class AdminService {
     const query = q.trim();
     if (query.length < 2) return { orders: [], products: [], sellers: [], customers: [] };
     const [orders, products, sellers, customers] = await Promise.all([
-      this.prisma.order.findMany({ where: { number: { contains: query, mode: "insensitive" } }, take: 8, select: { id: true, number: true, status: true, grandTotalPaise: true } }),
-      this.prisma.product.findMany({ where: { deletedAt: null, title: { contains: query, mode: "insensitive" } }, take: 8, select: { id: true, title: true, status: true } }),
-      this.prisma.seller.findMany({ where: { businessName: { contains: query, mode: "insensitive" } }, take: 8, select: { id: true, businessName: true, status: true } }),
-      this.prisma.customer.findMany({ where: { user: { name: { contains: query, mode: "insensitive" } } }, take: 8, include: { user: { select: { name: true, email: true } } } }),
+      this.prisma.order.findMany({ where: { number: { contains: query } }, take: 8, select: { id: true, number: true, status: true, grandTotalPaise: true } }),
+      this.prisma.product.findMany({ where: { deletedAt: null, title: { contains: query } }, take: 8, select: { id: true, title: true, status: true } }),
+      this.prisma.seller.findMany({ where: { businessName: { contains: query } }, take: 8, select: { id: true, businessName: true, status: true } }),
+      this.prisma.customer.findMany({ where: { user: { name: { contains: query } } }, take: 8, include: { user: { select: { name: true, email: true } } } }),
     ]);
     return { orders, products, sellers, customers: customers.map((row) => ({ id: row.id, name: row.user.name, email: row.user.email })) };
   }

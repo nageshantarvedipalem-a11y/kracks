@@ -30,9 +30,9 @@ async function expireReservations(prisma: PrismaClient) {
     await prisma.$transaction(async (tx) => {
       for (const reservation of order.reservations.filter((row) => row.status === "ACTIVE")) {
         await tx.$executeRaw`
-          UPDATE "Inventory"
-          SET "reserved" = GREATEST("reserved" - ${reservation.quantity}, 0), "updatedAt" = NOW()
-          WHERE "variantId" = ${reservation.variantId}
+          UPDATE Inventory
+          SET reserved = GREATEST(reserved - ${reservation.quantity}, 0), updatedAt = NOW()
+          WHERE variantId = ${reservation.variantId}
         `;
         await tx.stockMovement.create({
           data: {

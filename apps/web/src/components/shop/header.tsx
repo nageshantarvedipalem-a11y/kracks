@@ -110,7 +110,7 @@ export function Header() {
     return () => window.clearTimeout(timer);
   }, [onDeals, query]);
 
-  function guardPrivate(event: { preventDefault: () => void }, href: string, copy: typeof shoppingCopy.cartPage) {
+  function guardPrivate(event: { preventDefault: () => void }, href: string, copy: { readonly title: string; readonly body: string }) {
     if (auth === "in") return;
     event.preventDefault();
     void openPrivate(href, copy);
