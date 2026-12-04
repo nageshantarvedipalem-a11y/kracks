@@ -122,6 +122,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/ftpenv" && "$RUNNER_TEMP/ftpenv/bin/pip" install -q pyftpdlib
           mkdir -p "$RUNNER_TEMP/ftproot/public_html"
           echo "kept" > "$RUNNER_TEMP/ftproot/public_html/server-only.txt"
+          echo "<h1>Coming soon</h1> Hosted by Hostinger" > "$RUNNER_TEMP/ftproot/public_html/default.php"
           mkdir -p "$RUNNER_TEMP/ftproot/public_html/_next" && echo old > "$RUNNER_TEMP/ftproot/public_html/_next/stale.js"
           "$RUNNER_TEMP/ftpenv/bin/python" -m pyftpdlib -p 2121 -u ciuser -P 'ci,pa@ss' -d "$RUNNER_TEMP/ftproot" -w > "$RUNNER_TEMP/ftpd.log" 2>&1 &
           sleep 2
@@ -129,6 +130,7 @@ jobs:
           root="$RUNNER_TEMP/ftproot/public_html"
           test -f "$root/index.html" && test -f "$root/api/index.php" && test -f "$root/.htaccess" && test -f "$root/api/src/core.php"
           test -f "$root/server-only.txt" || { echo "::error::upload deleted a server-only file"; exit 1; }
+          test ! -f "$root/default.php" || { echo "::error::Hostinger placeholder default.php was not removed"; exit 1; }
           test ! -f "$root/_next/stale.js" || { echo "::error::old build assets were not cleaned"; exit 1; }
           diff -rq .php-site "$root" | grep -v "server-only.txt" && { echo "::error::uploaded files differ"; exit 1; } || true
           echo "FTP upload script verified: auto-detected public_html, uploaded everything, kept server files, cleaned old assets."

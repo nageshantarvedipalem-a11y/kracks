@@ -21,7 +21,11 @@ export default function HomePage() {
   useEffect(() => {
     api<HomePayload>("/home")
       .then(setData)
-      .catch((caught) => setError(caught instanceof Error ? caught.message : "The shop is unavailable."));
+      .catch((caught) => {
+        // Technical details go to the console; shoppers get a plain message.
+        console.error("Home data failed to load:", caught);
+        setError("Products are taking a moment to load. Please refresh the page in a little while.");
+      });
   }, []);
 
   const trending = data?.popular ?? [];

@@ -32,5 +32,11 @@ echo "Uploading $site to FTP folder: $dir"
 ftp "mirror -R --delete --parallel=4 --no-perms $site/_next $dir/_next"
 # Everything else: upload only, never delete (keeps uploads/, .migrated and any files added on the server).
 ftp "mirror -R --parallel=4 --no-perms --exclude-glob _next/ --exclude-glob api/.migrated $site $dir"
-rm -f "$rc"
+# Hostinger's "Coming soon" placeholder (default.php) can be shown instead of the shop by some browsers
+# and caches. Remove it, but only if it really is the placeholder.
+placeholder=$(mktemp)
+if ftp "get $dir/default.php -o $placeholder" > /dev/null 2>&1 && grep -qiE "coming soon|hostinger" "$placeholder"; then
+  ftp "rm $dir/default.php" && echo "Removed Hostinger's placeholder default.php."
+fi
+rm -f "$rc" "$placeholder"
 echo "Upload finished."
