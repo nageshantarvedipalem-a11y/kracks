@@ -27,7 +27,8 @@ cpSync(r("apps/api/prisma/migrations"), o("prisma/migrations"), { recursive: tru
 // Web
 cpSync(r("apps/web/.next"), o("web/.next"), { recursive: true, filter: (src) => !src.includes(`${path.sep}cache`) });
 if (existsSync(r("apps/web/public"))) cpSync(r("apps/web/public"), o("web/public"), { recursive: true });
-cpSync(r("apps/web/next.config.ts"), o("web/next.config.ts"));
+// next.config.ts needs TypeScript at runtime; ship it compiled so production needs no devDependencies.
+// (The esbuild call is below, once esbuild is resolved.)
 
 // Shared workspace packages the runtime imports
 const workspace = {};
@@ -46,6 +47,15 @@ await esbuild.build({
   outfile: o("prisma/seed.js"),
   bundle: true,
   platform: "node",
+  target: "node20",
+  packages: "external",
+});
+await esbuild.build({
+  entryPoints: [r("apps/web/next.config.ts")],
+  outfile: o("web/next.config.mjs"),
+  bundle: true,
+  platform: "node",
+  format: "esm",
   target: "node20",
   packages: "external",
 });
