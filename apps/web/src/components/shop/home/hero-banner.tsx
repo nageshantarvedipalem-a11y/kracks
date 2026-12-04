@@ -12,7 +12,7 @@ const slides = [
     title: "Kitchen",
     tail: "Solutions",
     body: ["Make Your Kitchen Easier,", "Organized & Smarter"],
-    href: "/search?q=organizer",
+    href: "/c/kitchen-organizers",
     image: photo("photo-1556911220-bff31c812dba"),
   },
   {
@@ -20,7 +20,7 @@ const slides = [
     title: "Cooking",
     tail: "Tools",
     body: ["Everyday tools that save", "time at the stove"],
-    href: "/search?q=cooking",
+    href: "/c/cooking-tools",
     image: photo("photo-1590794056226-79ef3a8147e1"),
   },
   {
@@ -28,7 +28,7 @@ const slides = [
     title: "Spice",
     tail: "& Pantry",
     body: ["Pantry picks from trusted", "sellers, delivered fast"],
-    href: "/c/pantry",
+    href: "/c/spice-racks",
     image: photo("photo-1596040033229-a9821ebd058d"),
   },
 ];

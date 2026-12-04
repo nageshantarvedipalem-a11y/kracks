@@ -203,6 +203,144 @@ async function main() {
     },
   ];
 
+  // Kitchen Hacks • Life Hacks catalogue (client design): one demo seller, nine categories, three products each.
+  const kitchenUser = await user({ name: "Ravi Kumar", email: "ravi@kracs.test", phone: "9000000006", role: "SELLER", extraRole: "CUSTOMER" });
+  await customerFor(kitchenUser.id, "RAVI10");
+  const kitchen = await prisma.seller.create({
+    data: {
+      userId: kitchenUser.id,
+      slug: "kracs-kitchen",
+      businessName: "KRACS Kitchen",
+      description: "Kitchen hacks and life hacks: organizers, tools and everyday essentials.",
+      status: "APPROVED",
+      commissionRateBps: 1000,
+    },
+  });
+  const kitchenCategories = [
+    { name: "Kitchen Organizers", slug: "kitchen-organizers", image: "photo-1556910096-6f5e72db6803" },
+    { name: "Cooking Tools", slug: "cooking-tools", image: "photo-1590794056226-79ef3a8147e1" },
+    { name: "Storage Solutions", slug: "storage-solutions", image: "photo-1595246140625-573b715d11dc" },
+    { name: "Cleaning Essentials", slug: "cleaning-essentials", image: "photo-1563453392212-326f5e854473" },
+    { name: "Food Choppers", slug: "food-choppers", image: "photo-1620706857370-e1b9770e8bb1" },
+    { name: "Spice Racks", slug: "spice-racks", image: "photo-1596040033229-a9821ebd058d" },
+    { name: "Oil Dispensers", slug: "oil-dispensers", image: "photo-1528740561666-dc2479dc08ab" },
+    { name: "Sink Accessories", slug: "sink-accessories", image: "photo-1595515106969-1ce29566ff1c" },
+    { name: "Home Essentials", slug: "home-essentials", image: "photo-1612196808214-b8e1d6145a8c" },
+  ];
+  const cat: Record<string, string> = {};
+  // Demo sales counts so "Trending" mixes categories: each category's first product sells most.
+  const seen: Record<string, number> = {};
+  const popularity = (category: string) => {
+    const rank = (seen[category] = (seen[category] ?? -1) + 1);
+    return 300 - rank * 100 - Object.keys(cat).indexOf(category) * 4;
+  };
+  for (const entry of kitchenCategories) {
+    const row = await prisma.category.create({
+      data: { name: entry.name, slug: entry.slug, imageUrl: img(entry.image), commissionRateBps: 1000 },
+    });
+    cat[entry.slug] = row.id;
+  }
+  const k = (
+    category: string,
+    title: string,
+    slug: string,
+    image: string,
+    description: string,
+    variants: Array<[sku: string, label: string, price: number, mrp: number, stock: number]>,
+  ) => ({
+    sellerId: kitchen.id,
+    salesCount: popularity(category),
+    categoryId: cat[category],
+    title,
+    slug,
+    description,
+    image: img(image),
+    variants: variants.map(([sku, label, price, mrp, stock]) => ({ sku, label, price, mrp, stock })),
+  });
+  catalogue.push(
+    k("kitchen-organizers", "Bamboo drawer organizer", "bamboo-drawer-organizer", "photo-1556910096-6f5e72db6803",
+      "Expandable bamboo tray with seven compartments for cutlery and tools. Fits most kitchen drawers.",
+      [["ORG-BAMBOO", "Expandable", 89900, 129900, 25]]),
+    k("kitchen-organizers", "3-tier counter shelf", "three-tier-counter-shelf", "photo-1556909172-54557c7e4fb7",
+      "Rust-proof metal shelf that turns one corner of the counter into three. Holds jars, mugs and small appliances.",
+      [["ORG-SHELF-BLK", "Black", 149900, 219900, 18], ["ORG-SHELF-WHT", "White", 149900, 219900, 12]]),
+    k("kitchen-organizers", "Ceramic canister set", "ceramic-canister-set", "photo-1610701596007-11502861dcfa",
+      "Three stoneware canisters with bamboo lids for tea, sugar and coffee. Airtight silicone seals.",
+      [["ORG-CAN-3", "Set of 3", 119900, 159900, 20]]),
+    k("cooking-tools", "Chef knife set with roll", "chef-knife-set", "photo-1593618998160-e34014e67546",
+      "Six stainless steel knives with wooden handles and a canvas roll to store them. Hand-sharpened edges.",
+      [["COOK-KNIFE-6", "6 pieces", 249900, 349900, 14]]),
+    k("cooking-tools", "Enamel cast iron casserole", "enamel-cast-iron-casserole", "photo-1590794056226-79ef3a8147e1",
+      "Heavy cast iron pot with a glossy enamel finish. Slow-cooks dal and biryani evenly, oven safe.",
+      [["COOK-CAST-3L", "3 litre", 389900, 499900, 9], ["COOK-CAST-5L", "5 litre", 469900, 599900, 6]]),
+    k("cooking-tools", "Non-stick cookware trio", "non-stick-cookware-trio", "photo-1556910633-5099dc3971e8",
+      "Tawa, frying pan and kadai with a PFOA-free coating. Works on gas and induction.",
+      [["COOK-TRIO", "3 pieces", 279900, 399900, 16]]),
+    k("storage-solutions", "Stackable storage boxes", "stackable-storage-boxes", "photo-1595246140625-573b715d11dc",
+      "Foldable kraft boxes with lids for shelves and wardrobes. Stack three high without sagging.",
+      [["STOR-BOX-4", "Set of 4", 69900, 99900, 30]]),
+    k("storage-solutions", "Insulated steel bottle", "insulated-steel-bottle", "photo-1589365278144-c9e705f843ba",
+      "Double-wall vacuum bottle that keeps water cold for 24 hours and chai hot for 12.",
+      [["STOR-BTL-750", "750 ml", 79900, 109900, 40], ["STOR-BTL-1L", "1 litre", 94900, 129900, 25]]),
+    k("storage-solutions", "Airtight container set", "airtight-container-set", "photo-1556911220-bff31c812dba",
+      "Six clear BPA-free containers with locking lids for pulses, rice and snacks. See what is running low.",
+      [["STOR-AIR-6", "Set of 6", 129900, 179900, 22]]),
+    k("cleaning-essentials", "Spray bottle cleaning kit", "spray-bottle-cleaning-kit", "photo-1563453392212-326f5e854473",
+      "Two trigger spray bottles, microfibre cloths and reusable gloves for kitchen counters and glass.",
+      [["CLEAN-KIT", "Kit", 59900, 89900, 35]]),
+    k("cleaning-essentials", "Eco cleaner refill pack", "eco-cleaner-refill-pack", "photo-1583947215259-38e31be8751f",
+      "Plant-based surface, glass and dish cleaners in refill bottles. No harsh fumes.",
+      [["CLEAN-ECO-3", "3 x 500 ml", 74900, 99900, 28]]),
+    k("cleaning-essentials", "Handmade dishwash soap bars", "handmade-dishwash-soap", "photo-1600857544200-b2f666a9a2ec",
+      "Coconut oil soap bars that cut grease without drying hands. Comes with a draining soap dish.",
+      [["CLEAN-SOAP-4", "Pack of 4", 39900, 59900, 50]]),
+    k("food-choppers", "Pull-cord vegetable chopper", "pull-cord-vegetable-chopper", "photo-1620706857370-e1b9770e8bb1",
+      "Chops onions, tomatoes and herbs in seconds with three sharp blades. No electricity needed.",
+      [["CHOP-PULL-500", "500 ml", 34900, 59900, 45], ["CHOP-PULL-900", "900 ml", 44900, 74900, 30]]),
+    k("food-choppers", "Salad spinner and chopper", "salad-spinner-chopper", "photo-1594834749740-74b3f6764be4",
+      "Wash, spin dry and chop greens in one bowl. Blades lift out for cleaning.",
+      [["CHOP-SALAD", "2-in-1", 89900, 129900, 20]]),
+    k("food-choppers", "Multi-blade vegetable dicer", "multi-blade-vegetable-dicer", "photo-1584269600464-37b1b58a9fe7",
+      "Dices, slices and grates with five interchangeable blades and a catch tray.",
+      [["CHOP-DICER", "5 blades", 74900, 119900, 24]]),
+    k("spice-racks", "Rotating spice rack", "rotating-spice-rack", "photo-1596040033229-a9821ebd058d",
+      "360 degree carousel with 16 glass jars and labels. Spin to the masala you need.",
+      [["SPICE-ROT-16", "16 jars", 129900, 189900, 15]]),
+    k("spice-racks", "Steel masala dabba", "steel-masala-dabba", "photo-1606787366850-de6330128bfc",
+      "Classic seven-bowl stainless steel spice box with a tight lid and a small spoon.",
+      [["SPICE-DABBA", "7 bowls", 64900, 89900, 26]]),
+    k("spice-racks", "Wall spice shelf", "wall-spice-shelf", "photo-1583119022894-919a68a3d0e3",
+      "Two-tier wooden wall shelf for spice jars. Frees up counter space next to the stove.",
+      [["SPICE-WALL", "2 tier", 79900, 109900, 18]]),
+    k("oil-dispensers", "Glass oil sprayer pair", "glass-oil-sprayer-pair", "photo-1528740561666-dc2479dc08ab",
+      "Amber glass bottles with a fine mist sprayer. Use less oil for tadka, air fryer and salads.",
+      [["OIL-SPRAY-2", "Pair", 49900, 79900, 40]]),
+    k("oil-dispensers", "Stainless oil dispenser", "stainless-oil-dispenser", "photo-1617093727343-374698b1b08d",
+      "Drip-free steel oil can with a fine spout and a mesh filter for re-used oil.",
+      [["OIL-STEEL-1L", "1 litre", 54900, 79900, 30]]),
+    k("oil-dispensers", "Olive oil cruet", "olive-oil-cruet", "photo-1556911073-52527ac43761",
+      "Clear glass cruet with a pouring cap, easy to refill. Shows exactly how much is left.",
+      [["OIL-CRUET", "500 ml", 39900, 59900, 32]]),
+    k("sink-accessories", "Sink caddy with drain", "sink-caddy-with-drain", "photo-1595515106969-1ce29566ff1c",
+      "Holds sponge, scrubber and dish soap with a tray that drains straight into the sink.",
+      [["SINK-CADDY", "One size", 44900, 69900, 35]]),
+    k("sink-accessories", "Over-the-sink dish rack", "over-the-sink-dish-rack", "photo-1581622558663-b2e33377dfb2",
+      "Adjustable steel rack that sits over the sink so dishes drip dry without taking counter space.",
+      [["SINK-RACK", "Adjustable", 189900, 259900, 12]]),
+    k("sink-accessories", "Faucet splash guard set", "faucet-splash-guard-set", "photo-1584622650111-993a426fbf0a",
+      "Silicone splash guard and faucet extender to keep counters dry. Fits most taps.",
+      [["SINK-GUARD", "Set", 29900, 49900, 40]]),
+    k("home-essentials", "Ceramic table vase", "ceramic-table-vase", "photo-1612196808214-b8e1d6145a8c",
+      "Matte white ceramic vase for fresh or dried flowers. Calm on any table.",
+      [["HOME-VASE", "Medium", 69900, 99900, 20]]),
+    k("home-essentials", "Silent wall clock", "silent-wall-clock", "photo-1563861826100-9cb868fdbe1c",
+      "Minimal 12 inch clock with a sweep movement that never ticks.",
+      [["HOME-CLOCK", "12 inch", 79900, 119900, 18]]),
+    k("home-essentials", "Laundry storage shelf", "laundry-storage-shelf", "photo-1626806787461-102c1bfaaea1",
+      "Slim bamboo shelf for detergents, baskets and towels next to the washing machine.",
+      [["HOME-LAUNDRY", "3 tier", 159900, 229900, 10]]),
+  );
+
   for (const item of catalogue) {
     const product = await prisma.product.create({
       data: {
@@ -212,6 +350,7 @@ async function main() {
         slug: item.slug,
         description: item.description,
         status: "ACTIVE",
+        salesCount: "salesCount" in item ? item.salesCount : 0,
         images: { create: { url: item.image, alt: item.title } },
         variants: {
           create: item.variants.map((variant) => ({

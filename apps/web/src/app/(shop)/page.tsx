@@ -95,7 +95,7 @@ function ProductRow({
         <p className="rounded-2xl bg-white p-5 text-sm text-[#5b6478]">Products will show here once sellers publish them.</p>
       ) : (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {products.slice(0, 12).map((product, index) => (
+          {products.slice(0, 6).map((product, index) => (
             <ProductTile key={product.id} product={product} index={index + offset} />
           ))}
         </div>

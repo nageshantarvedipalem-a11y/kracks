@@ -3,15 +3,15 @@ import Link from "next/link";
 const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=240&h=240&q=70`;
 
 const categories = [
-  { name: "Kitchen Organizers", href: "/search?q=organizer", image: photo("photo-1610701596007-11502861dcfa") },
-  { name: "Cooking Tools", href: "/search?q=cooking", image: photo("photo-1590794056226-79ef3a8147e1") },
-  { name: "Storage Solutions", href: "/search?q=storage", image: photo("photo-1595246140625-573b715d11dc") },
-  { name: "Cleaning Essentials", href: "/search?q=cleaning", image: photo("photo-1563453392212-326f5e854473") },
-  { name: "Food Choppers", href: "/search?q=chopper", image: photo("photo-1584269600464-37b1b58a9fe7") },
-  { name: "Spice Racks", href: "/c/pantry", image: photo("photo-1596040033229-a9821ebd058d") },
-  { name: "Oil Dispensers", href: "/search?q=oil", image: photo("photo-1528740561666-dc2479dc08ab") },
-  { name: "Sink Accessories", href: "/search?q=sink", image: photo("photo-1584622650111-993a426fbf0a") },
-  { name: "Home Essentials", href: "/c/home", image: photo("photo-1622372738946-62e02505feb3") },
+  { name: "Kitchen Organizers", href: "/c/kitchen-organizers", image: photo("photo-1610701596007-11502861dcfa") },
+  { name: "Cooking Tools", href: "/c/cooking-tools", image: photo("photo-1590794056226-79ef3a8147e1") },
+  { name: "Storage Solutions", href: "/c/storage-solutions", image: photo("photo-1595246140625-573b715d11dc") },
+  { name: "Cleaning Essentials", href: "/c/cleaning-essentials", image: photo("photo-1563453392212-326f5e854473") },
+  { name: "Food Choppers", href: "/c/food-choppers", image: photo("photo-1584269600464-37b1b58a9fe7") },
+  { name: "Spice Racks", href: "/c/spice-racks", image: photo("photo-1596040033229-a9821ebd058d") },
+  { name: "Oil Dispensers", href: "/c/oil-dispensers", image: photo("photo-1528740561666-dc2479dc08ab") },
+  { name: "Sink Accessories", href: "/c/sink-accessories", image: photo("photo-1584622650111-993a426fbf0a") },
+  { name: "Home Essentials", href: "/c/home-essentials", image: photo("photo-1622372738946-62e02505feb3") },
   { name: "Trending Products", href: "/deals?sort=popular", image: photo("photo-1606787366850-de6330128bfc"), badge: "NEW" },
 ];
 

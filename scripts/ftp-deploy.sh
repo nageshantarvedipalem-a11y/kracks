@@ -15,6 +15,7 @@ set ftp:passive-mode true
 set net:max-retries 3
 set net:reconnect-interval-base 5
 set net:timeout 30
+set xfer:clobber on
 EOF
 export LFTP_PASSWORD="$FTP_PASSWORD"
 # One command per connection; a failing command makes lftp exit non-zero.
