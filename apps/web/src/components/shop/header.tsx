@@ -5,44 +5,31 @@ import { usePathname, useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import {
   BadgePercent,
-  BookOpen,
-  ChevronDown,
-  CookingPot,
-  Dumbbell,
-  Flame,
   Gift,
   Heart,
-  Headphones,
   HeadphonesIcon,
-  LayoutGrid,
-  MapPin,
-  Puzzle,
+  Menu,
   Search,
   Share2,
-  Shirt,
-  ShoppingBag,
-  ShoppingBasket,
   ShoppingCart,
-  Smartphone,
-  Sparkles,
   Store,
   UserRound,
+  X,
 } from "lucide-react";
 import { AccountMenu } from "@/components/account/account-menu";
+import { BrandLogo } from "@/components/shop/brand-logo";
 import { api } from "@/lib/api";
 import { openPrivate, shoppingCopy, signedIn } from "@/lib/shopping";
 import type { CartView } from "@kracs/types";
 
-const categories = [
-  { name: "Groceries", href: "/c/pantry", icon: ShoppingBasket },
-  { name: "Mobiles", href: "/search?q=mobile", icon: Smartphone },
-  { name: "Electronics", href: "/search?q=electronics", icon: Headphones },
-  { name: "Fashion", href: "/c/textiles", icon: Shirt },
-  { name: "Home & Kitchen", href: "/c/home", icon: CookingPot },
-  { name: "Beauty & Personal Care", href: "/search?q=beauty", icon: Sparkles },
-  { name: "Sports & Fitness", href: "/search?q=fitness", icon: Dumbbell },
-  { name: "Books & Stationery", href: "/search?q=books", icon: BookOpen },
-  { name: "Toys & Games", href: "/search?q=toys", icon: Puzzle },
+import { shopMenu } from "@/lib/shop-menu";
+
+const moreLinks = [
+  { name: "Multi-Vendor", href: "/multi-vendor", icon: Store },
+  { name: "Rewards", href: "/rewards", icon: Gift },
+  { name: "Refer & Earn", href: "/refer", icon: Share2 },
+  { name: "Support", href: "/account/support", icon: HeadphonesIcon },
+  { name: "Become a Seller", href: "/register?account=seller", icon: BadgePercent },
 ];
 
 export function Header() {
@@ -50,10 +37,16 @@ export function Header() {
   const pathname = usePathname();
   const onDeals = pathname === "/deals";
   const [query, setQuery] = useState("");
-  const [open, setOpen] = useState(false);
+  const [drawer, setDrawer] = useState(false);
   const [count, setCount] = useState(0);
   const [auth, setAuth] = useState<"unknown" | "in" | "out">("unknown");
   const [suggestions, setSuggestions] = useState<Array<{ slug: string; title: string }>>([]);
+  const [current, setCurrent] = useState("/");
+
+  useEffect(() => {
+    setCurrent(`${window.location.pathname.replace(/\/$/, "") || "/"}${window.location.search}`);
+    setDrawer(false);
+  }, [pathname]);
 
   useEffect(() => {
     let live = true;
@@ -89,16 +82,12 @@ export function Header() {
   }, [auth]);
 
   useEffect(() => {
-    if (!onDeals) {
-      setSuggestions([]);
-      return;
-    }
-    const q = new URLSearchParams(window.location.search).get("q") ?? "";
-    setQuery(q);
+    if (!onDeals) return;
+    setQuery(new URLSearchParams(window.location.search).get("q") ?? "");
   }, [onDeals]);
 
   useEffect(() => {
-    if (!onDeals || query.trim().length < 2) {
+    if (query.trim().length < 2) {
       setSuggestions([]);
       return;
     }
@@ -108,7 +97,7 @@ export function Header() {
         .catch(() => setSuggestions([]));
     }, 200);
     return () => window.clearTimeout(timer);
-  }, [onDeals, query]);
+  }, [query]);
 
   function guardPrivate(event: { preventDefault: () => void }, href: string, copy: { readonly title: string; readonly body: string }) {
     if (auth === "in") return;
@@ -131,160 +120,154 @@ export function Header() {
     router.push(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : "/search");
   }
 
-  return (
-    <header className="sticky top-0 z-30 border-b border-[#eee] bg-white">
-      <div className="mx-auto flex max-w-[1180px] items-center gap-4 px-4 py-3">
-        <Link href="/" className="flex shrink-0 items-center gap-2">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFC107] text-[#1a1a1a]">
-            <ShoppingBag size={20} strokeWidth={2.4} />
-          </span>
-          <span className="leading-tight">
-            <span className="block text-[22px] font-extrabold tracking-tight text-[#1a1a1a]">KRACS</span>
-            <span className="block text-[11px] font-medium text-[#8a8a8a]">Multi-Vendor Marketplace</span>
-          </span>
-        </Link>
+  const isActive = (href: string) => current === href;
 
-        <button type="button" className="hidden items-center gap-2 rounded-full px-2 py-1 text-left lg:flex">
-          <MapPin size={18} className="text-[#F5B400]" />
-          <span className="leading-tight">
-            <span className="block text-[11px] text-[#8d8d8d]">Deliver to</span>
-            <span className="flex items-center gap-1 text-sm font-semibold text-[#222]">
-              Hyderabad, 500081 <ChevronDown size={14} />
-            </span>
-          </span>
+  return (
+    <header className="sticky top-0 z-30 bg-[#0b1a45] text-white shadow-[0_6px_24px_-12px_rgba(3,10,35,0.8)]">
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-5 md:flex-nowrap">
+        <button
+          type="button"
+          aria-label="Open menu"
+          onClick={() => setDrawer(true)}
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white/90 hover:bg-white/10"
+        >
+          <Menu size={26} />
         </button>
 
-        <form onSubmit={onSearch} className="relative min-w-0 flex-1">
-          <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#9a9a9a]" />
+        <BrandLogo className="shrink-0" />
+
+        <form onSubmit={onSearch} className="relative order-last w-full min-w-0 basis-full md:order-none md:basis-auto md:flex-1">
+          <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#5b6478]" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={onDeals ? "Search for deals, offers, brands..." : "Search for products, brands and more..."}
-            className="h-11 w-full rounded-full border border-[#ececec] bg-[#fafafa] pl-10 pr-4 text-sm outline-none ring-[#FFC107] focus:ring-2"
+            placeholder="Search for kitchen hacks, organizers, daily essentials..."
+            className="h-12 w-full rounded-full border-2 border-transparent bg-white pl-11 pr-16 text-sm text-[#1b2238] outline-none placeholder:text-[#7a8194] focus:border-[#f5b400]"
           />
+          <button
+            type="submit"
+            aria-label="Search"
+            className="absolute right-1.5 top-1/2 grid h-9 w-12 -translate-y-1/2 place-items-center rounded-full bg-gradient-to-b from-[#ffd23f] to-[#f5a800] text-[#0b1a45] shadow-inner"
+          >
+            <Search size={18} strokeWidth={2.6} />
+          </button>
           {suggestions.length > 0 ? (
-            <div className="absolute left-0 right-0 top-12 z-40 overflow-hidden rounded-2xl border border-[#eee] bg-white shadow-xl">
+            <div className="absolute left-0 right-0 top-14 z-40 overflow-hidden rounded-2xl border border-[#e8e8ef] bg-white text-[#1b2238] shadow-2xl">
               {suggestions.map((item) => (
-                <button
+                <Link
                   key={item.slug}
-                  type="button"
+                  href={`/p/${item.slug}`}
                   onClick={() => {
-                    setQuery(item.title);
+                    setQuery("");
                     setSuggestions([]);
-                    const next = new URLSearchParams(window.location.search);
-                    next.set("q", item.title);
-                    router.push(`/deals?${next.toString()}`);
                   }}
-                  className="block w-full px-4 py-2 text-left text-sm hover:bg-[#fff8e1]"
+                  className="block px-4 py-2.5 text-sm hover:bg-[#fff6d6]"
                 >
                   {item.title}
-                </button>
+                </Link>
               ))}
             </div>
           ) : null}
         </form>
 
-        <nav className="hidden items-center gap-4 text-[13px] font-medium text-[#3a3a3a] lg:flex">
-          <Link href="/deals" className="flex flex-col items-center gap-1">
-            <BadgePercent size={18} />
-            Offers
-          </Link>
-          <Link href="/account/support" className="flex flex-col items-center gap-1">
-            <HeadphonesIcon size={18} />
-            Support
-          </Link>
-          {auth === "in" ? <AccountMenu /> : (
-            <button type="button" onClick={() => void openPrivate("/account", shoppingCopy.login)} className="flex flex-col items-center gap-1">
-              <UserRound size={18} />
-              Login
-            </button>
+        <nav className="ml-auto flex items-center gap-1 sm:gap-3 md:ml-0">
+          {auth === "in" ? (
+            <span className="[&_*]:!text-white"><AccountMenu compact /></span>
+          ) : (
+            <HeaderIcon label="Login / Signup" onClick={() => void openPrivate("/account", shoppingCopy.login)}>
+              <UserRound size={24} />
+            </HeaderIcon>
           )}
-          <Link href="/wishlist" onClick={(event) => guardPrivate(event, "/wishlist", shoppingCopy.wishlist)} className="flex flex-col items-center gap-1">
-            <Heart size={18} />
-            Wishlist
-          </Link>
-          <Link href="/cart" onClick={(event) => guardPrivate(event, "/cart", shoppingCopy.cartPage)} className="relative flex flex-col items-center gap-1">
-            <ShoppingCart size={18} />
-            Cart
-            {count > 0 ? (
-              <span className="absolute -right-2 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-[#ff4d4f] px-1 text-[10px] font-bold text-white">
+          <HeaderIcon label="Wishlist" href="/wishlist" onClick={(event) => guardPrivate(event, "/wishlist", shoppingCopy.wishlist)}>
+            <Heart size={24} />
+          </HeaderIcon>
+          <HeaderIcon label="Cart" href="/cart" onClick={(event) => guardPrivate(event, "/cart", shoppingCopy.cartPage)}>
+            <span className="relative">
+              <ShoppingCart size={24} />
+              <span className="absolute -right-2.5 -top-2.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#f5b400] px-1 text-[11px] font-extrabold text-[#0b1a45]">
                 {count}
               </span>
-            ) : null}
-          </Link>
-        </nav>
-        <span className="lg:hidden">{auth === "in" ? <AccountMenu compact /> : <button type="button" aria-label="Login" onClick={() => void openPrivate("/account", shoppingCopy.login)} className="grid h-10 w-10 place-items-center"><UserRound size={20} /></button>}</span>
-        <Link href="/wishlist" onClick={(event) => guardPrivate(event, "/wishlist", shoppingCopy.wishlist)} className="lg:hidden" aria-label="Wishlist">
-          <Heart size={20} />
-        </Link>
-        <Link href="/cart" onClick={(event) => guardPrivate(event, "/cart", shoppingCopy.cartPage)} className="relative lg:hidden" aria-label="Cart">
-          <ShoppingCart size={20} />
-          {count > 0 ? (
-            <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-[#ff4d4f] px-1 text-[10px] font-bold text-white">
-              {count}
             </span>
-          ) : null}
-        </Link>
+          </HeaderIcon>
+        </nav>
       </div>
 
-      <div className="border-t border-[#f3f3f3]">
-        <div className="mx-auto flex max-w-[1180px] items-center gap-2 px-4 py-2.5">
-          <div className="relative shrink-0">
-            <button
-              type="button"
-              onClick={() => setOpen((value) => !value)}
-              className="flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#FFC107] px-3 py-2 text-sm font-bold text-[#1a1a1a]"
-            >
-              <LayoutGrid size={16} /> All Categories <ChevronDown size={14} />
-            </button>
-            {open ? (
-              <div className="absolute left-0 top-12 z-40 w-64 rounded-2xl border border-[#eee] bg-white p-2 shadow-xl">
-                {categories.map((category) => (
-                  <Link
-                    key={category.name}
-                    href={category.href}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-[#fff8e1]"
-                  >
-                    <category.icon size={16} /> {category.name}
-                  </Link>
-                ))}
-              </div>
-            ) : null}
-          </div>
-          <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
-            <NavLink href="/deals" icon={onDeals ? Flame : BadgePercent} dot active={onDeals}>Deals</NavLink>
-            <NavLink href="/multi-vendor" icon={Store} active={pathname === "/multi-vendor"}>Multi-Vendor</NavLink>
-            <NavLink href="/rewards" icon={Gift} active={pathname === "/rewards"}>Rewards</NavLink>
-            <NavLink href="/refer" icon={Share2} active={pathname === "/refer"}>Refer & Earn</NavLink>
-            <Link href="/register?account=seller" className="ml-auto whitespace-nowrap rounded-full border border-[#ececec] bg-white px-4 py-2 text-sm font-semibold">
-              Become a Seller
-            </Link>
-          </div>
-        </div>
+      <div className="border-t border-white/10 bg-[#0d1f52]">
+        <nav className="mx-auto flex max-w-[1280px] items-center gap-1 overflow-x-auto px-4 [scrollbar-width:none] lg:justify-between lg:px-8">
+          {shopMenu.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative whitespace-nowrap px-3 py-3 text-[15px] font-medium transition-colors hover:text-[#ffc928] ${active ? "text-[#ffc928]" : "text-white/90"}`}
+              >
+                {item.name}
+                {active ? <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-[#ffc928]" /> : null}
+              </Link>
+            );
+          })}
+        </nav>
       </div>
+
+      {drawer ? (
+        <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Menu">
+          <button type="button" aria-label="Close menu" className="absolute inset-0 bg-[#030a23]/60" onClick={() => setDrawer(false)} />
+          <aside className="absolute inset-y-0 left-0 flex w-[300px] max-w-[85vw] flex-col overflow-y-auto bg-[#0b1a45] p-5 shadow-2xl">
+            <div className="flex items-center justify-between">
+              <BrandLogo />
+              <button type="button" aria-label="Close menu" onClick={() => setDrawer(false)} className="grid h-9 w-9 place-items-center rounded-lg hover:bg-white/10">
+                <X size={22} />
+              </button>
+            </div>
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#ffc928]">Shop</p>
+            {shopMenu.map((item) => (
+              <Link key={item.name} href={item.href} className="mt-1 rounded-lg px-2 py-2 text-[15px] hover:bg-white/10">
+                {item.name}
+              </Link>
+            ))}
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#ffc928]">More</p>
+            {moreLinks.map((item) => (
+              <Link key={item.name} href={item.href} className="mt-1 flex items-center gap-2 rounded-lg px-2 py-2 text-[15px] hover:bg-white/10">
+                <item.icon size={17} className="text-[#ffc928]" /> {item.name}
+              </Link>
+            ))}
+          </aside>
+        </div>
+      ) : null}
     </header>
   );
 }
 
-function NavLink({
+function HeaderIcon({
+  label,
   href,
+  onClick,
   children,
-  dot,
-  icon: Icon,
-  active,
 }: {
-  href: string;
+  label: string;
+  href?: string;
+  onClick?: (event: React.MouseEvent) => void;
   children: React.ReactNode;
-  dot?: boolean;
-  icon?: React.ComponentType<{ size?: number | string }>;
-  active?: boolean;
 }) {
-  return (
-    <Link href={href} aria-current={active ? "page" : undefined} className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium hover:bg-[#fff4cc] ${active ? "bg-[#FFC107] font-bold text-[#1a1a1a]" : "text-[#333]"}`}>
-      {Icon ? <Icon size={15} /> : null}
+  const className = "flex min-w-11 flex-col items-center gap-1 rounded-xl px-2 py-1 text-[13px] font-medium text-white/95 hover:text-[#ffc928]";
+  const content = (
+    <>
       {children}
-      {dot ? <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d4f]" /> : null}
-    </Link>
+      <span className="hidden whitespace-nowrap sm:block">{label}</span>
+    </>
+  );
+  if (href) {
+    return (
+      <Link href={href} onClick={onClick} aria-label={label} className={className}>
+        {content}
+      </Link>
+    );
+  }
+  return (
+    <button type="button" onClick={onClick} aria-label={label} className={className}>
+      {content}
+    </button>
   );
 }
