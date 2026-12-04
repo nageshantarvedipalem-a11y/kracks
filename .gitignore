@@ -1,0 +1,14 @@
+node_modules
+dist
+.next
+.turbo
+.data
+uploads
+.env
+.env.local
+*.log
+coverage
+.expo
+ios
+android
+_spec.txt

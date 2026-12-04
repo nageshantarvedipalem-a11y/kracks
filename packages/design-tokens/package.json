@@ -1,0 +1,13 @@
+{
+  "name": "@kracs/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/tokens.css",
+  "exports": {
+    "./tokens.css": "./src/tokens.css",
+    "./preset": "./src/preset.cjs"
+  },
+  "scripts": {
+    "build": "node -e \"process.exit(0)\""
+  }
+}

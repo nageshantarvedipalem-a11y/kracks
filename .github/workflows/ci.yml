@@ -1,0 +1,40 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: kracs
+          POSTGRES_PASSWORD: kracs
+          POSTGRES_DB: kracs
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kracs"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://kracs:kracs@localhost:5432/kracs?schema=public
+      JWT_ACCESS_SECRET: ci-access-secret-ci-access-secret-ci
+      JWT_REFRESH_SECRET: ci-refresh-secret-ci-refresh-secret
+      BANK_ENCRYPTION_KEY: 00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.18.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @kracs/types build && pnpm --filter @kracs/validation build && pnpm --filter @kracs/api-client build
+      - run: pnpm --filter @kracs/api exec prisma generate
+      - run: pnpm --filter @kracs/api test
+      - run: pnpm --filter @kracs/api exec tsc -p tsconfig.json --noEmit --pretty false

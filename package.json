@@ -1,0 +1,26 @@
+{
+  "name": "kracs",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.18.2",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "pnpm -r --filter @kracs/types --filter @kracs/validation --filter @kracs/api-client --filter @kracs/design-tokens build && pnpm --filter @kracs/api build && pnpm --filter @kracs/web build",
+    "test": "pnpm --filter @kracs/api test",
+    "db:seed": "pnpm --filter @kracs/api db:seed",
+    "typecheck": "pnpm -r --if-present typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@embedded-postgres/windows-x64",
+      "@prisma/client",
+      "@prisma/engines",
+      "esbuild",
+      "prisma",
+      "msgpackr-extract"
+    ]
+  }
+}

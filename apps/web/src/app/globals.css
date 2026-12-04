@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-text), sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), serif;
+}
+
+.market h1,
+.market h2,
+.market h3,
+.market {
+  font-family: var(--font-text), sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 30%, white);
+}
+
+.order-overview {
+  container-type: inline-size;
+}
+
+.order-overview-body {
+  display: grid;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+@container (min-width: 22rem) {
+  .order-overview-body {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+}
+
+.kracs-loader {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 4.5rem 1rem 3rem;
+}
+
+.kracs-loader-bar {
+  position: relative;
+  width: 7rem;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f3efe4;
+}
+
+.kracs-loader-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  background: #f6b423;
+  animation: kracs-load 0.9s ease-in-out infinite;
+}
+
+@keyframes kracs-load {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(260%); }
+}
+
+.kracs-reveal {
+  animation: kracs-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes kracs-rise {
+  from { transform: translateY(10px); }
+}
+
+.kracs-card,
+.kracs-icon > span:first-child,
+.kracs-zoom,
+input,
+select,
+textarea,
+a {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity, filter;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .kracs-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(28, 28, 28, 0.08);
+  }
+
+  .kracs-icon:hover > span:first-child {
+    transform: translateY(-2px);
+  }
+
+  .kracs-card:hover .kracs-zoom,
+  .group:hover > .kracs-zoom,
+  .group:hover .kracs-zoom {
+    transform: scale(1.04);
+  }
+
+  .desk-motion a.rounded-3xl:hover {
+    transform: translateY(-2px);
+  }
+
+  .desk-motion tbody tr:hover {
+    background: #fffaf0;
+  }
+}
+
+button:active:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.desk-motion tbody tr,
+.desk-motion a.rounded-3xl {
+  transition: background-color 160ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+.kracs-pop {
+  transform-origin: top right;
+  animation: kracs-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes kracs-pop {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.kracs-overlay {
+  animation: kracs-fade 0.28s ease;
+}
+
+@keyframes kracs-fade {
+  from { opacity: 0; }
+}
+
+.kracs-heart {
+  animation: kracs-heart 0.35s ease;
+}
+
+@keyframes kracs-heart {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+.kracs-line {
+  fill: none;
+}
+
+.kracs-arc {
+  stroke-dasharray: var(--arc) 264;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kracs-line {
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: kracs-line 0.8s ease forwards;
+  }
+
+  .kracs-arc {
+    stroke-dasharray: 0 264;
+    animation: kracs-arc 0.7s ease forwards;
+  }
+}
+
+@keyframes kracs-line {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes kracs-arc {
+  to { stroke-dasharray: var(--arc) 264; }
+}
+
+.kracs-bar {
+  transform-origin: left center;
+  animation: kracs-bar 0.6s ease;
+}
+
+@keyframes kracs-bar {
+  from { transform: scaleX(0); }
+}
+
+.kracs-shimmer {
+  background: linear-gradient(90deg, #fff 0%, #fff4cc 48%, #fff 100%);
+  background-size: 200% 100%;
+  animation: kracs-shimmer 1.15s ease infinite;
+}
+
+@keyframes kracs-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

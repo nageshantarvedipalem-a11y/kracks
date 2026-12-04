@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "KRACS",
+    "slug": "kracs",
+    "scheme": "kracs",
+    "plugins": ["expo-router", "expo-secure-store"],
+    "experiments": { "typedRoutes": false }
+  }
+}
