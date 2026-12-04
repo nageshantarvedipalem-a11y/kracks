@@ -1,0 +1,174 @@
+<?php
+// Database setup for hosting without Node.js:
+//  1. applies apps/api/prisma/migrations/*/migration.sql in order, recorded in Prisma's own
+//     _prisma_migrations table (same checksums), so Prisma and PHP agree on what is applied;
+//  2. optionally loads the demo catalogue (demo.sql, built by CI) into an empty shop;
+//  3. inserts the rows the shop cannot work without (roles, permissions, settings, delivery rules, categories).
+// Runs automatically on the first API request after a deploy, under a MySQL lock.
+
+declare(strict_types=1);
+
+const BOOTSTRAP_VERSION = 1;
+
+final class Migrator
+{
+    public static function ensure(string $migrationsDir, string $stateFile, ?string $demoFile): void
+    {
+        $names = self::migrationNames($migrationsDir);
+        $wantDemo = Config::get('SEED_DEMO') === 'true' && $demoFile && is_file($demoFile);
+        $fingerprint = sha1(implode(',', $names) . '|' . BOOTSTRAP_VERSION . '|' . ($wantDemo ? 'demo' : ''));
+        if (is_file($stateFile) && trim((string) file_get_contents($stateFile)) === $fingerprint) return;
+
+        if ((int) Db::value("SELECT GET_LOCK('kracs_migrate', 60)") !== 1) fail(503, 'The shop is updating. Try again in a minute.');
+        try {
+            self::createMigrationsTable();
+            $applied = array_column(Db::all('SELECT migration_name FROM `_prisma_migrations` WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL'), 'migration_name');
+            foreach ($names as $name) {
+                if (!in_array($name, $applied, true)) self::apply($migrationsDir, $name);
+            }
+            if ($wantDemo) self::loadDemo($demoFile);
+            self::bootstrap();
+            @file_put_contents($stateFile, $fingerprint);
+        } finally {
+            Db::value("SELECT RELEASE_LOCK('kracs_migrate')");
+        }
+    }
+
+    private static function migrationNames(string $dir): array
+    {
+        $names = array_map('basename', glob($dir . '/*', GLOB_ONLYDIR) ?: []);
+        $names = array_values(array_filter($names, fn ($n) => is_file("$dir/$n/migration.sql")));
+        sort($names, SORT_STRING);
+        return $names;
+    }
+
+    private static function createMigrationsTable(): void
+    {
+        // Same definition Prisma uses for MySQL.
+        Db::exec('CREATE TABLE IF NOT EXISTS `_prisma_migrations` (
+            `id` VARCHAR(36) PRIMARY KEY NOT NULL,
+            `checksum` VARCHAR(64) NOT NULL,
+            `finished_at` DATETIME(3),
+            `migration_name` VARCHAR(255) NOT NULL,
+            `logs` TEXT,
+            `rolled_back_at` DATETIME(3),
+            `started_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+            `applied_steps_count` INTEGER UNSIGNED NOT NULL DEFAULT 0
+        ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
+    }
+
+    private static function apply(string $dir, string $name): void
+    {
+        $sql = (string) file_get_contents("$dir/$name/migration.sql");
+        $id = sprintf('%s-%s-4%s-a%s-%s', bin2hex(random_bytes(4)), bin2hex(random_bytes(2)), substr(bin2hex(random_bytes(2)), 1), substr(bin2hex(random_bytes(2)), 1), bin2hex(random_bytes(6)));
+        Db::exec('INSERT INTO `_prisma_migrations` (id, checksum, migration_name, started_at, applied_steps_count) VALUES (?, ?, ?, ?, 0)', [$id, hash('sha256', $sql), $name, now()]);
+        try {
+            foreach (split_sql($sql) as $statement) Db::$pdo->exec($statement);
+        } catch (Throwable $error) {
+            Db::exec('UPDATE `_prisma_migrations` SET logs = ? WHERE id = ?', [$error->getMessage(), $id]);
+            throw new RuntimeException("Migration $name failed: " . $error->getMessage(), 0, $error);
+        }
+        Db::exec('UPDATE `_prisma_migrations` SET finished_at = ?, applied_steps_count = 1 WHERE id = ?', [now(), $id]);
+    }
+
+    private static function loadDemo(string $file): void
+    {
+        $users = (int) Db::value('SELECT COUNT(*) FROM `User`');
+        $products = (int) Db::value('SELECT COUNT(*) FROM `Product`');
+        if ($users > 0 || $products > 0) {
+            error_log('[kracs] SEED_DEMO is on but the shop already has users or products; demo data was not loaded.');
+            return;
+        }
+        // Only setup rows can exist here; clear them so the demo rows (with their own ids) fit.
+        Db::$pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
+        try {
+            foreach (['RolePermission', 'Role', 'Permission', 'DeliveryRule', 'AppSetting', 'Category'] as $table) {
+                Db::$pdo->exec("DELETE FROM `$table`");
+            }
+            foreach (split_sql((string) file_get_contents($file)) as $statement) Db::$pdo->exec($statement);
+        } finally {
+            Db::$pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
+        }
+    }
+
+    /** Rows the shop needs to work. Mirrors the setup part of apps/api/prisma/seed.ts; only adds what is missing. */
+    private static function bootstrap(): void
+    {
+        $permissions = ['orders.refund', 'payouts.manage', 'catalog.moderate', 'sellers.review'];
+        foreach ($permissions as $key) {
+            if (!Db::find('Permission', ['key' => $key])) Db::insert('Permission', ['key' => $key]);
+        }
+        foreach (['CUSTOMER', 'SELLER', 'ADMIN_STAFF', 'SUPER_ADMIN'] as $name) {
+            $role = Db::find('Role', ['name' => $name]) ?? Db::insert('Role', ['name' => $name]);
+            if ($name !== 'SUPER_ADMIN' && $name !== 'ADMIN_STAFF') continue;
+            foreach (Db::findAll('Permission') as $permission) {
+                if ($name === 'ADMIN_STAFF' && $permission['key'] === 'payouts.manage') continue;
+                if (!Db::find('RolePermission', ['roleId' => $role['id'], 'permissionId' => $permission['id']])) {
+                    Db::insert('RolePermission', ['roleId' => $role['id'], 'permissionId' => $permission['id']]);
+                }
+            }
+        }
+        $rules = [
+            ['pincode' => '*', 'serviceable' => true, 'chargePaise' => 4900, 'freeAbovePaise' => 49900, 'codAllowed' => true],
+            ['pincode' => '999999', 'serviceable' => false, 'chargePaise' => 0, 'freeAbovePaise' => 0, 'codAllowed' => false],
+        ];
+        foreach ($rules as $rule) {
+            if (!Db::find('DeliveryRule', ['pincode' => $rule['pincode']])) Db::insert('DeliveryRule', $rule);
+        }
+        $settings = [
+            'defaultCommissionBps' => 1000, 'gstBps' => 500, 'returnWindowDays' => 7, 'pointValuePaise' => 10,
+            'pointsPerHundredRupees' => 1, 'rewardCapBps' => 2000, 'reservationMinutes' => 15, 'referralPoints' => 100,
+        ];
+        foreach ($settings as $key => $value) {
+            if (!Db::find('AppSetting', ['key' => $key])) Db::insert('AppSetting', ['key' => $key, 'value' => $value]);
+        }
+        $img = fn (string $id) => "https://images.unsplash.com/$id?auto=format&fit=crop&w=1400&q=80";
+        $categories = [
+            ['name' => 'Textiles', 'slug' => 'textiles', 'imageUrl' => $img('photo-1610030469983-98e550d6193c'), 'commissionRateBps' => 1000],
+            ['name' => 'Home', 'slug' => 'home', 'imageUrl' => $img('photo-1610701596007-11502861dcfa'), 'commissionRateBps' => 1000],
+            ['name' => 'Pantry', 'slug' => 'pantry', 'imageUrl' => $img('photo-1596040033229-a9821ebd058d'), 'commissionRateBps' => 800],
+        ];
+        foreach ($categories as $category) {
+            if (!Db::find('Category', ['slug' => $category['slug']])) Db::insert('Category', $category);
+        }
+    }
+}
+
+/** Splits a SQL script into statements on ";" outside quotes and comments (handles mysqldump output). */
+function split_sql(string $sql): array
+{
+    $statements = [];
+    $current = '';
+    $length = strlen($sql);
+    $quote = null;
+    for ($i = 0; $i < $length; $i++) {
+        $char = $sql[$i];
+        if ($quote !== null) {
+            $current .= $char;
+            if ($char === '\\' && $quote !== '`' && $i + 1 < $length) {
+                $current .= $sql[++$i];
+            } elseif ($char === $quote) {
+                if ($i + 1 < $length && $sql[$i + 1] === $quote) $current .= $sql[++$i];
+                else $quote = null;
+            }
+            continue;
+        }
+        if ($char === "'" || $char === '"' || $char === '`') {
+            $quote = $char;
+            $current .= $char;
+        } elseif ($char === '-' && substr($sql, $i, 3) === '-- ' || $char === '#') {
+            $end = strpos($sql, "\n", $i);
+            $i = $end === false ? $length : $end;
+        } elseif ($char === '/' && substr($sql, $i, 2) === '/*' && substr($sql, $i, 3) !== '/*!') {
+            $end = strpos($sql, '*/', $i + 2);
+            $i = $end === false ? $length : $end + 1;
+        } elseif ($char === ';') {
+            if (trim($current) !== '') $statements[] = trim($current);
+            $current = '';
+        } else {
+            $current .= $char;
+        }
+    }
+    if (trim($current) !== '') $statements[] = trim($current);
+    return $statements;
+}

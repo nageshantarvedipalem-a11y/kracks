@@ -41,8 +41,8 @@ corepack pnpm --filter @kracs/api test
 
 ## Deploy
 
-Pushes to `main` run CI/CD and publish a single-process build to the `hostinger` branch for Hostinger Node.js hosting with MySQL. See `docs/HOSTINGER.md`.
+The live site runs on FTP + MySQL hosting (Hostinger) with no Node.js: the shop is exported as static files and `apps/php-api` (a PHP port of the API) serves `/api/v1`. Pushes to `main` run CI/CD, which tests the PHP API against the NestJS API and uploads over FTP. See `docs/HOSTINGER.md`.
 
 ## Layout
 
-`apps/web`, `apps/api`, `apps/mobile`, and shared packages under `packages/`. See `docs/ARCHITECTURE.md`.
+`apps/web`, `apps/api` (NestJS, reference API), `apps/php-api` (PHP API for FTP hosting), `apps/mobile`, and shared packages under `packages/`. See `docs/ARCHITECTURE.md`.

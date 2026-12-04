@@ -1,0 +1,57 @@
+# public_html/.htaccess for the KRACS static shop + PHP API (Hostinger / Apache with mod_rewrite).
+# Deployed by CI/CD. Edit this file in the repo (deploy/php/.htaccess), not on the server.
+
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Pass the Authorization header through to PHP.
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Force HTTPS.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # API: everything under /api/v1 goes to the PHP front controller.
+  RewriteRule ^api/v1(/.*)?$ api/index.php [L,QSA]
+
+  # Old vendor URLs (were Next.js redirects).
+  RewriteRule ^vendor/login/?$ /login/?next=/seller [R=302,L]
+  RewriteRule ^vendor/?$ /seller/ [R=302,L]
+  RewriteRule ^vendor/(.*)$ /seller/$1 [R=302,L]
+
+  # Dynamic pages: the static build has one shell per route (as "_"); serve it for every value.
+  # index.txt is the page data Next.js fetches for in-app navigation; the page reads the real value from the URL.
+  RewriteRule ^(p|c|ref)/[^/]+/index\.txt$ $1/_/index.txt [L]
+  RewriteRule ^account/orders/[^/]+/index\.txt$ account/orders/_/index.txt [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^p/[^/]+/?$ p/_/index.html [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^c/[^/]+/?$ c/_/index.html [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^account/orders/[^/]+/?$ account/orders/_/index.html [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ref/[^/]+/?$ ref/_/index.html [L]
+
+  # Pages are folders with index.html (trailingSlash build); add the slash when it is missing.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Hashed build assets never change; cache them for a year. HTML is always revalidated.
+  <FilesMatch "\.(js|css|woff2?|png|jpg|jpeg|svg|webp|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

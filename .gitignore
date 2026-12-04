@@ -14,3 +14,8 @@ android
 _spec.txt
 .hostinger
 *.tsbuildinfo
+.php-site
+apps/php-api/public/config.php
+apps/php-api/public/.migrated
+apps/php-api/demo.sql
+apps/web/out

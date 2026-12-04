@@ -1,0 +1,8 @@
+# public_html/api/.htaccess
+Options -Indexes
+
+# Only index.php is meant to be requested. Block config templates, state files, SQL and source folders.
+<FilesMatch "(^\.|\.sql$|^config\.example\.php$)">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/api/(src|migrations)(/|$)

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import {
   BookOpen,
   CookingPot,
@@ -16,7 +19,7 @@ import {
 import { Reveal } from "@/components/motion/reveal";
 import { DealCard } from "@/components/shop/deal-card";
 import { HomeHeroCarousel } from "@/components/shop/home-hero-carousel";
-import { serverGet } from "@/lib/api";
+import { api } from "@/lib/api";
 
 interface Product {
   id: string;
@@ -50,14 +53,14 @@ const iconRow = [
   { name: "More", href: "/search", icon: LayoutGrid, bg: "bg-[#f2f2f2]" },
 ];
 
-export default async function HomePage() {
-  let data: HomePayload | null = null;
-  let error = "";
-  try {
-    data = await serverGet<HomePayload>("/home");
-  } catch (caught) {
-    error = caught instanceof Error ? caught.message : "The shop is unavailable.";
-  }
+export default function HomePage() {
+  const [data, setData] = useState<HomePayload | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    api<HomePayload>("/home")
+      .then(setData)
+      .catch((caught) => setError(caught instanceof Error ? caught.message : "The shop is unavailable."));
+  }, []);
 
   const products = data ? [...data.fresh, ...data.popular.filter((item) => !data!.fresh.some((fresh) => fresh.id === item.id))] : [];
   const deals = products.slice(0, 6);
