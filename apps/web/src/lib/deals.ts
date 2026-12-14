@@ -48,7 +48,7 @@ export const DEAL_LANES: Array<{ id: DealLane; label: string }> = [
   { id: "spice-racks", label: "Spice Racks" },
   { id: "oil-dispensers", label: "Oil Dispensers" },
   { id: "sink-accessories", label: "Sink Accessories" },
-  { id: "home-essentials", label: "Home Essentials" },
+  { id: "home-essentials", label: "Kitchen Essentials" },
 ];
 
 export function laneFor(categorySlug: string): DealLane | "other" {

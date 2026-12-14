@@ -135,7 +135,7 @@ final class Migrator
             ['name' => 'Spice Racks', 'slug' => 'spice-racks', 'imageUrl' => $img('photo-1596040033229-a9821ebd058d'), 'commissionRateBps' => 1000],
             ['name' => 'Oil Dispensers', 'slug' => 'oil-dispensers', 'imageUrl' => $img('photo-1528740561666-dc2479dc08ab'), 'commissionRateBps' => 1000],
             ['name' => 'Sink Accessories', 'slug' => 'sink-accessories', 'imageUrl' => $img('photo-1595515106969-1ce29566ff1c'), 'commissionRateBps' => 1000],
-            ['name' => 'Home Essentials', 'slug' => 'home-essentials', 'imageUrl' => $img('photo-1612196808214-b8e1d6145a8c'), 'commissionRateBps' => 1000],
+            ['name' => 'Kitchen Essentials', 'slug' => 'home-essentials', 'imageUrl' => $img('photo-1633536705119-bcc37bf6c84e'), 'commissionRateBps' => 1000],
         ];
         foreach ($categories as $category) {
             if (!Db::find('Category', ['slug' => $category['slug']])) Db::insert('Category', $category);

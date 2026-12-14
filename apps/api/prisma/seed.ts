@@ -139,7 +139,7 @@ async function main() {
     { name: "Spice Racks", slug: "spice-racks", image: "photo-1596040033229-a9821ebd058d" },
     { name: "Oil Dispensers", slug: "oil-dispensers", image: "photo-1528740561666-dc2479dc08ab" },
     { name: "Sink Accessories", slug: "sink-accessories", image: "photo-1595515106969-1ce29566ff1c" },
-    { name: "Home Essentials", slug: "home-essentials", image: "photo-1612196808214-b8e1d6145a8c" },
+    { name: "Kitchen Essentials", slug: "home-essentials", image: "photo-1633536705119-bcc37bf6c84e" },
   ];
   const cat: Record<string, string> = {};
   // Demo sales counts so "Trending" mixes categories: each category's first product sells most.
@@ -244,15 +244,15 @@ async function main() {
     k("sink-accessories", "Faucet splash guard set", "faucet-splash-guard-set", "photo-1584622650111-993a426fbf0a",
       "Silicone splash guard and faucet extender to keep counters dry. Fits most taps.",
       [["SINK-GUARD", "Set", 29900, 49900, 40]]),
-    k("home-essentials", "Ceramic table vase", "ceramic-table-vase", "photo-1612196808214-b8e1d6145a8c",
-      "Matte white ceramic vase for fresh or dried flowers. Calm on any table.",
-      [["HOME-VASE", "Medium", 69900, 99900, 20]]),
-    k("home-essentials", "Silent wall clock", "silent-wall-clock", "photo-1563861826100-9cb868fdbe1c",
-      "Minimal 12 inch clock with a sweep movement that never ticks.",
-      [["HOME-CLOCK", "12 inch", 79900, 119900, 18]]),
-    k("home-essentials", "Laundry storage shelf", "laundry-storage-shelf", "photo-1626806787461-102c1bfaaea1",
-      "Slim bamboo shelf for detergents, baskets and towels next to the washing machine.",
-      [["HOME-LAUNDRY", "3 tier", 159900, 229900, 10]]),
+    k("home-essentials", "Cotton kitchen towel set", "cotton-kitchen-towel-set", "photo-1766727923634-39d57e8d7538",
+      "Four absorbent cotton kitchen towels with hanging loops. Dry dishes, hands and counters without leaving lint.",
+      [["KIT-TOWEL-4", "Pack of 4", 49900, 79900, 20]]),
+    k("home-essentials", "Silicone utensil set with holder", "silicone-utensil-set", "photo-1587742378970-0c834078a7ce",
+      "Six heat-safe silicone spatulas, ladles and tongs in a countertop holder. Gentle on non-stick pans.",
+      [["KIT-UTENSIL-6", "6 tools + holder", 89900, 139900, 18]]),
+    k("home-essentials", "Wall utensil hanging rail", "wall-utensil-rail", "photo-1633536705119-bcc37bf6c84e",
+      "Stainless steel rail with eight sliding S-hooks. Keeps ladles, whisks and strainers within reach of the stove.",
+      [["KIT-RAIL-60", "60 cm, 8 hooks", 64900, 99900, 10]]),
   );
 
   // KRACS Kitchen is the own brand; these come from marketplace sellers.
@@ -309,7 +309,7 @@ async function main() {
       },
       {
         title: "Kitchen Hacks • Life Hacks",
-        subtitle: "Everyday essentials for the sink, the counter and the home.",
+        subtitle: "Everyday kitchen essentials for the sink, the counter and the stove.",
         imageUrl: img("photo-1595515106969-1ce29566ff1c"),
         href: "/c/home-essentials",
         sort: 1,

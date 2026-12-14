@@ -11,13 +11,25 @@ export function CategoryView() {
   const slug = useRouteParam("slug", 1);
   const [items, setItems] = useState<TileProduct[] | null>(null);
   const [error, setError] = useState("");
-  const name = slug ? slug.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ") : "";
+  const [realName, setRealName] = useState<{ slug: string; name: string } | null>(null);
+  // The category's own name from the shop (slugs can outlive names, e.g. home-essentials is "Kitchen Essentials").
+  const name =
+    realName?.slug === slug ? realName.name : slug ? slug.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ") : "";
+
+  useEffect(() => {
+    if (name) document.title = `${name} · KRACS`;
+  }, [name]);
 
   useEffect(() => {
     if (!slug) return;
     setItems(null);
     setError("");
-    document.title = `${slug.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")} · KRACS`;
+    api<Array<{ slug: string; name: string }>>("/categories")
+      .then((rows) => {
+        const match = rows.find((row) => row.slug === slug);
+        if (match) setRealName({ slug, name: match.name });
+      })
+      .catch(() => undefined);
     api<{ items: TileProduct[] }>(`/products?category=${encodeURIComponent(slug)}`)
       .then((data) => setItems(data.items))
       .catch((caught) => {

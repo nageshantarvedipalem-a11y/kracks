@@ -1,25 +1,29 @@
 import Link from "next/link";
 
-/** KRACS logo (client artwork in public/brand) with the wordmark and tagline. */
-export function BrandLogo({ className = "", size = 52, tagline = true }: { className?: string; size?: number; tagline?: boolean }) {
+/**
+ * KRACS gold cart logo (client artwork, transparent background, in public/brand) with the tagline under it.
+ * The cart already spells KRACS, so there is no separate wordmark.
+ */
+export function BrandLogo({ className = "", size = 72, tagline = true }: { className?: string; size?: number; tagline?: boolean }) {
+  // Artwork is 440x290 (aspect 1.517).
+  const width = Math.round(size * 1.517);
   return (
-    <Link href="/" aria-label="KRACS home" className={`flex items-center gap-2.5 ${className}`}>
+    <Link href="/" aria-label="KRACS home" className={`flex flex-col items-center ${className}`}>
       <img
-        src="/brand/kracs-logo-192.png"
+        src="/brand/kracs-cart-logo-header.png"
         alt=""
-        width={size}
+        width={width}
         height={size}
-        className="rounded-[14px] shadow-[0_0_18px_rgba(255,190,40,0.35)]"
-        style={{ width: size, height: size }}
+        className="drop-shadow-[0_0_10px_rgba(255,190,40,0.35)]"
+        style={{ width, height: size }}
       />
-      <span className="hidden leading-none sm:block">
-        <span className="block bg-gradient-to-b from-[#ffe27a] via-[#ffc928] to-[#d98e00] bg-clip-text text-[26px] font-black tracking-wide text-transparent [text-shadow:0_1px_0_rgba(0,0,0,0.15)]">
-          KRACS
+      {tagline ? (
+        <span className="mt-0.5 hidden items-center gap-1.5 whitespace-nowrap text-[11px] font-semibold text-white/90 sm:flex">
+          <span className="h-px w-3 bg-[#ffc928]" />
+          Kitchen Hacks <span className="text-[#ffc928]">•</span> Life Hacks
+          <span className="h-px w-3 bg-[#ffc928]" />
         </span>
-        {tagline ? (
-          <span className="mt-1 block whitespace-nowrap text-[11px] font-semibold text-white/85">Kitchen Hacks • Life Hacks</span>
-        ) : null}
-      </span>
+      ) : null}
     </Link>
   );
 }
