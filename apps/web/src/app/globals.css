@@ -20,8 +20,34 @@ h1, h2, h3, .font-display {
 .market h1,
 .market h2,
 .market h3,
+.market .font-display,
 .market {
   font-family: var(--font-text), sans-serif;
+}
+
+/* Shop colours: the client's navy and gold. Admin and seller panels keep the base tokens. */
+.market {
+  --background: #f5f6fa;
+  --foreground: #1b2238;
+  --card: #ffffff;
+  --card-foreground: #1b2238;
+  --primary: #0b1a45;
+  --primary-foreground: #ffffff;
+  --accent: #f5b400;
+  --accent-foreground: #0b1a45;
+  --muted: #eef0f6;
+  --muted-foreground: #5b6478;
+  --border: #e3e6ee;
+  --danger: #e5262c;
+  --warning: #b45309;
+  --success: #16a34a;
+  --ring: #f5b400;
+  --gold: #f5b400;
+}
+
+.market ::selection {
+  background: #ffe27a;
+  color: #0b1a45;
 }
 
 ::selection {
@@ -58,7 +84,7 @@ h1, h2, h3, .font-display {
   height: 3px;
   overflow: hidden;
   border-radius: 999px;
-  background: #f3efe4;
+  background: #eceef4;
 }
 
 .kracs-loader-bar::after {
@@ -66,7 +92,7 @@ h1, h2, h3, .font-display {
   position: absolute;
   inset: 0 auto 0 0;
   width: 42%;
-  background: #f6b423;
+  background: #f5b400;
   animation: kracs-load 0.9s ease-in-out infinite;
 }
 
@@ -203,6 +229,433 @@ button:active:not(:disabled) {
 @keyframes kracs-shimmer {
   from { background-position: 100% 0; }
   to { background-position: -100% 0; }
+}
+
+/* ───────────── KRACS shop motion ───────────── */
+
+/* Scroll reveal: sections rise in; children of .kx-stagger follow one after another (--i = order). */
+.kx-pending {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.kx-in {
+  animation: kx-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kx-stagger > * {
+  animation: kx-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.kx-stagger > :nth-child(2) { --i: 1; }
+.kx-stagger > :nth-child(3) { --i: 2; }
+.kx-stagger > :nth-child(4) { --i: 3; }
+.kx-stagger > :nth-child(5) { --i: 4; }
+.kx-stagger > :nth-child(6) { --i: 5; }
+.kx-stagger > :nth-child(7) { --i: 6; }
+.kx-stagger > :nth-child(8) { --i: 7; }
+.kx-stagger > :nth-child(9) { --i: 8; }
+.kx-stagger > :nth-child(10) { --i: 9; }
+.kx-stagger > :nth-child(11) { --i: 10; }
+.kx-stagger > :nth-child(12) { --i: 11; }
+
+.kx-pending .kx-stagger > *,
+.kx-pending.kx-stagger > * {
+  animation: none;
+}
+
+@keyframes kx-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes kx-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Section heading underline grows in, "View All" arrow nudges. */
+.kx-in .kx-underline,
+.kx-underline {
+  transform-origin: left center;
+  animation: kx-grow 0.8s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes kx-grow {
+  from { transform: scaleX(0); }
+}
+
+.kx-more svg {
+  transition: transform 0.25s ease;
+}
+
+.kx-more:hover svg {
+  transform: translateX(4px);
+}
+
+/* Gold buttons everywhere in the shop: lift, glow and a light sweep on hover. */
+/* :where keeps this weaker than Tailwind's own position classes (e.g. the absolute search button). */
+:where(.market :is(a, button)[class*="from-[#ffd23f]"]) {
+  position: relative;
+}
+
+.market :is(a, button)[class*="from-[#ffd23f]"] {
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.market :is(a, button)[class*="from-[#ffd23f]"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.65) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+@media (hover: hover) {
+  .market :is(a, button)[class*="from-[#ffd23f]"]:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -10px rgba(245, 168, 0, 0.85);
+  }
+
+  .market :is(a, button)[class*="from-[#ffd23f]"]:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+/* Header: gold underline grows under nav links; icons bounce. */
+.kx-navlink::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.45rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ffd23f, #f5a800);
+  transform: scaleX(0);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kx-navlink:not([aria-current="page"]):hover::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .kx-icon:hover svg {
+    animation: kx-bounce 0.5s ease;
+  }
+}
+
+@keyframes kx-bounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+  70% { transform: translateY(1px); }
+}
+
+.kx-badge-pop {
+  animation: kx-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ───── Hero carousel ───── */
+.kx-slide .kx-photo {
+  transform: scale(1.12);
+}
+
+.kx-slide.is-active .kx-photo {
+  animation: kx-kenburns 7s ease-out forwards;
+}
+
+@keyframes kx-kenburns {
+  from { transform: scale(1.12) translateX(2%); }
+  to { transform: scale(1) translateX(0); }
+}
+
+.kx-slide.is-active .kx-logo {
+  animation: kx-logo-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, kx-float 4.5s 0.9s ease-in-out infinite;
+}
+
+@keyframes kx-logo-in {
+  from { opacity: 0; transform: translateY(-18px) scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes kx-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.kx-slide.is-active .kx-line {
+  animation: kx-slide-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.15s + var(--i, 0) * 0.12s);
+}
+
+@keyframes kx-slide-in {
+  from { opacity: 0; transform: translateX(48px); }
+  to { opacity: 1; transform: none; }
+}
+
+.kx-slide.is-active .kx-perk {
+  animation: kx-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.45s + var(--i, 0) * 0.1s);
+}
+
+.kx-slide.is-active .kx-cta {
+  animation: kx-rise 0.6s 0.8s cubic-bezier(0.22, 1, 0.36, 1) both, kx-glow 2.4s 1.6s ease-in-out infinite;
+}
+
+@keyframes kx-glow {
+  0%, 100% { box-shadow: 0 10px 30px -8px rgba(245, 168, 0, 0.8); }
+  50% { box-shadow: 0 10px 42px -4px rgba(255, 201, 40, 1); }
+}
+
+.kx-headline-gold {
+  background-size: 100% 220%;
+  animation: kx-gold-shift 3s ease-in-out infinite alternate;
+}
+
+@keyframes kx-gold-shift {
+  from { background-position: 0 0; }
+  to { background-position: 0 100%; }
+}
+
+/* Dot of the active slide stretches and fills over the slide's time. */
+.kx-dot {
+  position: relative;
+  overflow: hidden;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.kx-dot[aria-current="true"] {
+  width: 2.25rem;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.kx-dot[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #ffc928;
+  transform-origin: left center;
+  animation: kx-progress 6s linear both;
+}
+
+.kx-paused .kx-dot::after {
+  animation-play-state: paused;
+}
+
+@keyframes kx-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ───── Category circles ───── */
+.kx-cat .kx-cat-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  background: conic-gradient(from 0deg, #ffd23f, #f5a800, #0b1a45, #ffd23f);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.kx-cat .kx-cat-wrap {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kx-cat .kx-cat-photo {
+  transition: box-shadow 0.35s ease;
+}
+
+.kx-cat img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kx-cat .kx-cat-label {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.kx-cat .kx-cat-label::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: #f5b400;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+  .kx-cat:hover .kx-cat-ring {
+    opacity: 1;
+    animation: kx-spin 2.4s linear infinite;
+  }
+
+  .kx-cat:hover .kx-cat-wrap {
+    transform: translateY(-6px);
+  }
+
+  .kx-cat:hover .kx-cat-photo {
+    box-shadow: 0 18px 30px -14px rgba(11, 26, 69, 0.6);
+  }
+
+  .kx-cat:hover img {
+    transform: scale(1.18) rotate(-4deg);
+  }
+
+  .kx-cat:hover .kx-cat-label {
+    color: #b07800;
+  }
+
+  .kx-cat:hover .kx-cat-label::after {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes kx-spin {
+  to { transform: rotate(360deg); }
+}
+
+.kx-wiggle {
+  animation: kx-wiggle 2.6s ease-in-out infinite;
+  transform-origin: bottom left;
+}
+
+@keyframes kx-wiggle {
+  0%, 80%, 100% { transform: rotate(0); }
+  85% { transform: rotate(-10deg) scale(1.1); }
+  90% { transform: rotate(8deg) scale(1.1); }
+  95% { transform: rotate(-4deg); }
+}
+
+/* ───── Product cards ───── */
+.kx-card {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.kx-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, #ffd23f, #f5a800 40%, transparent 60%, #ffd23f);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.kx-card .kx-card-media {
+  position: relative;
+}
+
+.kx-card .kx-card-media img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light sweep across the photo. */
+.kx-card .kx-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+.kx-card .kx-quick {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kx-card .kx-cart-btn {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.kx-card .kx-price {
+  transition: color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .kx-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 26px 46px -22px rgba(11, 26, 69, 0.55);
+  }
+
+  .kx-card:hover::before {
+    opacity: 1;
+  }
+
+  .kx-card:hover .kx-card-media img {
+    transform: scale(1.1);
+  }
+
+  .kx-card:hover .kx-card-media::after {
+    transform: translateX(130%);
+    transition: transform 0.9s ease;
+  }
+
+  .kx-card:hover .kx-quick {
+    opacity: 1;
+    transform: none;
+  }
+
+  .kx-card:hover .kx-cart-btn:not(:disabled) {
+    transform: scale(1.12) rotate(-8deg);
+    box-shadow: 0 8px 18px -6px rgba(245, 168, 0, 0.9);
+  }
+
+  .kx-card:hover .kx-price {
+    color: #b07800;
+  }
+}
+
+.kx-added {
+  animation: kx-added 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes kx-added {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.8) rotate(10deg); }
+  60% { transform: scale(1.25) rotate(-8deg); }
+  100% { transform: scale(1); }
+}
+
+.kx-badge {
+  background-image: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: kx-badge-shine 3.2s ease-in-out infinite;
+}
+
+@keyframes kx-badge-shine {
+  0%, 60% { background-position: 150% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* Tiles, cards and panels on other shop pages: gentle lift. */
+@media (hover: hover) {
+  .market .kx-lift {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  }
+
+  .market .kx-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 38px -20px rgba(11, 26, 69, 0.45);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -32,12 +32,12 @@ export function OrderView() {
   return (
     <div>
       <p className="text-xs uppercase tracking-[0.2em] text-accent">{titleCase(order.status)}</p>
-      <h1 className="font-display text-5xl">{order.number}</h1>
+      <h1 className="text-[30px] font-black text-[#0b1a45] sm:text-[36px]">{order.number}</h1>
       <p className="mt-2">{inr(order.grandTotalPaise)} · {order.paymentMethod}</p>
       {order.sellerOrders.map((part) => (
         <section key={part.id} className="mt-6 rounded-[24px] border border-border bg-card p-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-2xl">{part.seller.businessName}</h2>
+            <h2 className="text-xl font-bold text-[#0b1a45]">{part.seller.businessName}</h2>
             <span className="text-sm">{titleCase(part.status)}</span>
           </div>
           {part.items.map((item) => <p key={item.id} className="mt-2 text-sm">{item.title} × {item.quantity} · {inr(item.unitPricePaise * item.quantity)}</p>)}

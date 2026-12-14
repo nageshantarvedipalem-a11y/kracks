@@ -117,12 +117,12 @@ export function ReferView() {
         <div className="grid items-center gap-4 p-5 sm:p-7 lg:grid-cols-[0.9fr_1fr_150px] lg:p-8">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#8a6500]"><Users size={14} /> KRACS Refer & Earn</p>
-            <h1 className="mt-4 max-w-xl text-[2rem] font-black leading-[1.08] tracking-tight text-[#1a1a1a] sm:text-5xl">
+            <h1 className="mt-4 max-w-xl text-[2rem] font-black leading-[1.08] tracking-tight text-[#0b1a45] sm:text-5xl">
               Refer KRACS to Your Friends & Earn <span className="bg-[#ffe14a] px-1">Reward Points!</span>
             </h1>
-            <p className="mt-4 max-w-md text-sm leading-6 text-[#5c5344] sm:text-base">Invite your friends to shop on KRACS and get rewarded when they place their first order.</p>
+            <p className="mt-4 max-w-md text-sm leading-6 text-[#5b6478] sm:text-base">Invite your friends to shop on KRACS and get rewarded when they place their first order.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <motion.a href="#referral-link" whileHover={reduce ? undefined : { scale: 1.03 }} whileTap={reduce ? undefined : { scale: 0.98 }} className="rounded-full bg-[#f6b423] px-5 py-3 text-sm font-bold text-[#1a1a1a]">Refer Now →</motion.a>
+              <motion.a href="#referral-link" whileHover={reduce ? undefined : { scale: 1.03 }} whileTap={reduce ? undefined : { scale: 0.98 }} className="rounded-full bg-[#f5b400] px-5 py-3 text-sm font-bold text-[#0b1a45]">Refer Now →</motion.a>
               <motion.a href="#how-refer-works" whileHover={reduce ? undefined : { scale: 1.03 }} whileTap={reduce ? undefined : { scale: 0.98 }} className="rounded-full border border-[#ead9a4] bg-white px-5 py-3 text-sm font-bold">How It Works</motion.a>
             </div>
           </div>
@@ -145,7 +145,7 @@ export function ReferView() {
       </motion.section>
 
       <section>
-        <h2 className="text-center text-2xl font-black sm:text-left"><Sparkles className="mr-2 inline text-[#e0a100]" size={18} />Why Refer & Earn on KRACS?</h2>
+        <h2 className="text-center text-2xl font-black sm:text-left"><Sparkles className="mr-2 inline text-[#e39a00]" size={18} />Why Refer & Earn on KRACS?</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_1.25fr]">
           {[
             { icon: Coins, tone: "bg-[#fff8e4]", title: "Earn Rewards", body: "for Every Referral" },
@@ -154,7 +154,7 @@ export function ReferView() {
             { icon: Zap, tone: "bg-[#fff8e4]", title: "Easy, Fast", body: "and Transparent" },
           ].map((item, index) => (
             <motion.article key={item.title} {...rise} transition={{ delay: reduce ? 0 : index * 0.06 }} whileHover={reduce ? undefined : { y: -4 }} className={`rounded-[22px] p-4 text-center ${item.tone}`}>
-              <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-white text-[#e0a100]"><item.icon size={18} /></span>
+              <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-white text-[#e39a00]"><item.icon size={18} /></span>
               <h3 className="mt-3 text-sm font-black leading-5">{item.title}</h3>
               <p className="text-sm text-[#666]">{item.body}</p>
             </motion.article>
@@ -178,7 +178,7 @@ export function ReferView() {
               <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#fff4cc] text-[#c48a00]"><Icon size={24} /></span>
               <h3 className="mt-3 font-black">{String(title)}</h3>
               <p className="mx-auto mt-1 max-w-[16rem] text-sm leading-6 text-[#666]">{String(body)}</p>
-              {index < 2 ? <span className="absolute -right-1 top-5 hidden text-2xl font-black text-[#f6b423] md:block" aria-hidden>›</span> : null}
+              {index < 2 ? <span className="absolute -right-1 top-5 hidden text-2xl font-black text-[#f5b400] md:block" aria-hidden>›</span> : null}
             </motion.li>
           ))}
         </ol>
@@ -187,7 +187,7 @@ export function ReferView() {
       <section id="referral-link" className="scroll-mt-24 rounded-[28px] bg-[#fff8df] p-4 sm:p-5">
         <div className="grid items-center gap-4 lg:grid-cols-[1.35fr_auto_0.8fr]">
           <div>
-            <h2 className="flex items-center gap-2 text-sm font-black"><Link2 size={16} className="text-[#e0a100]" /> Your Referral Link</h2>
+            <h2 className="flex items-center gap-2 text-sm font-black"><Link2 size={16} className="text-[#e39a00]" /> Your Referral Link</h2>
             {link ? (
               <div className="mt-3 flex items-center gap-2 rounded-full border border-[#f0e2b8] bg-white px-4 py-2">
                 <input id="referral-url" readOnly value={link} className="min-w-0 flex-1 bg-transparent text-sm outline-none" />
@@ -196,7 +196,7 @@ export function ReferView() {
             ) : (
               <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-sm">
                 <p>Sign in to get a personal referral link.</p>
-                <Link href="/login" className="rounded-full bg-[#f6b423] px-4 py-2 text-sm font-bold">Login to Refer</Link>
+                <Link href="/login" className="rounded-full bg-[#f5b400] px-4 py-2 text-sm font-bold">Login to Refer</Link>
               </div>
             )}
             {copied ? <p className="mt-2 text-sm font-semibold text-[#067647]" role="status">{copied}</p> : null}
@@ -217,7 +217,7 @@ export function ReferView() {
 
       <section>
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="flex items-center gap-2 text-2xl font-black"><BarChart3 size={18} className="text-[#e0a100]" /> Your Referral Summary</h2>
+          <h2 className="flex items-center gap-2 text-2xl font-black"><BarChart3 size={18} className="text-[#e39a00]" /> Your Referral Summary</h2>
           {summary ? <button type="button" onClick={() => setShowHistory(true)} className="rounded-full border border-[#eee] bg-white px-4 py-2 text-sm font-bold">View Full History →</button> : null}
         </div>
         {summary ? (
@@ -229,7 +229,7 @@ export function ReferView() {
               { icon: Gift, tone: "bg-[#fff0f4]", value: valuePaise === null ? "—" : money(valuePaise), label: "Points Value" },
             ].map((item) => (
               <motion.article key={item.label} whileHover={reduce ? undefined : { y: -3 }} className={`flex items-center gap-3 rounded-[22px] px-4 py-4 ${item.tone}`}>
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/80 text-[#e0a100]"><item.icon size={18} /></span>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/80 text-[#e39a00]"><item.icon size={18} /></span>
                 <span>
                   <span className="block text-2xl font-black leading-none">{item.value}</span>
                   <span className="mt-1 block text-xs font-semibold text-[#555]">{item.label}</span>
@@ -249,7 +249,7 @@ export function ReferView() {
           <h2 className="text-xl font-black">Referral History</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {(["ALL", "PENDING", "REWARDED"] as const).map((item) => (
-              <button key={item} type="button" onClick={() => setFilter(item)} className={`rounded-full px-3 py-1 text-xs font-bold ${filter === item ? "bg-[#1a1a1a] text-white" : "bg-[#f6f6f6]"}`}>{item === "ALL" ? "All" : item === "PENDING" ? "Pending" : "Rewarded"}</button>
+              <button key={item} type="button" onClick={() => setFilter(item)} className={`rounded-full px-3 py-1 text-xs font-bold ${filter === item ? "bg-[#0b1a45] text-white" : "bg-[#f6f6f6]"}`}>{item === "ALL" ? "All" : item === "PENDING" ? "Pending" : "Rewarded"}</button>
             ))}
           </div>
           <p className="mt-2 text-xs text-[#888]">Expired referrals are not tracked because no expiry period is configured.</p>
@@ -288,9 +288,9 @@ export function ReferView() {
             ))}
           </ul>
         </article>
-        <article className="rounded-[28px] border border-[#f3f3f3] bg-white p-6">
+        <article className="rounded-[28px] border border-[#eceef4] bg-white p-6">
           <h2 className="font-black">Frequently Asked Questions</h2>
-          <div className="mt-2 divide-y divide-[#f3f3f3]">
+          <div className="mt-2 divide-y divide-[#eceef4]">
             {visibleFaqs.map(([question, answer], index) => {
               const active = open === index;
               return (
@@ -316,7 +316,7 @@ export function ReferView() {
           <h2 className="text-2xl font-black sm:text-3xl">Start Referring & Earning Today!</h2>
           <p className="mt-1 text-sm leading-6 text-[#4d4330]">Invite your friends, help them discover KRACS and get rewarded together.</p>
         </div>
-        <motion.a href="#referral-link" whileHover={reduce ? undefined : { scale: 1.03 }} whileTap={reduce ? undefined : { scale: 0.98 }} className="inline-flex justify-center rounded-full bg-[#1a1a1a] px-5 py-3 text-sm font-bold text-white">Refer Now →</motion.a>
+        <motion.a href="#referral-link" whileHover={reduce ? undefined : { scale: 1.03 }} whileTap={reduce ? undefined : { scale: 0.98 }} className="inline-flex justify-center rounded-full bg-[#0b1a45] px-5 py-3 text-sm font-bold text-white">Refer Now →</motion.a>
       </section>
     </div>
   );

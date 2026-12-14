@@ -89,7 +89,7 @@ export function WishlistButton({
       onClick={toggle}
       aria-pressed={saved}
       aria-label={saved ? `Remove ${title} from wishlist` : `Save ${title} to wishlist`}
-      className={`grid h-8 w-8 place-items-center rounded-full border border-[#f0f0f0] bg-white shadow-sm transition active:scale-90 ${className}`}
+      className={`grid h-8 w-8 place-items-center rounded-full border border-[#eceef4] bg-white shadow-sm transition active:scale-90 ${className}`}
     >
       <Heart size={15} className={saved ? "kracs-heart fill-[#e11d48] text-[#e11d48]" : "text-[#b0b0b0]"} />
     </button>

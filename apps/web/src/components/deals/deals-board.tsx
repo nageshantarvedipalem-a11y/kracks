@@ -85,7 +85,7 @@ export function DealsBoard({ products, error }: { products: CatalogCard[]; error
               <select
                 value={sort}
                 onChange={(event) => update({ sort: event.target.value === "featured" ? null : event.target.value })}
-                className="h-9 rounded-full bg-white px-3 text-sm font-semibold ring-1 ring-[#ececec] outline-none focus:ring-2 focus:ring-[#FFC107]"
+                className="h-9 rounded-full bg-white px-3 text-sm font-semibold ring-1 ring-[#ececec] outline-none focus:ring-2 focus:ring-[#ffc928]"
               >
                 {DEAL_SORTS.map((item) => (
                   <option key={item.id} value={item.id}>{item.label}</option>

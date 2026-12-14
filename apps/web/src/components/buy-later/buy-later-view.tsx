@@ -112,9 +112,9 @@ export function BuyLaterView() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#8a6500]"><CalendarDays size={14} /> KRACS Buy Later</p>
             <h1 className="mt-4 max-w-xl text-[2rem] font-black leading-[1.08] tracking-tight sm:text-5xl">Shop Now, Pay Later on KRACS</h1>
-            <p className="mt-4 max-w-md text-sm leading-6 text-[#5c5344] sm:text-base">Get what you love today and pay for it later in easy and flexible payment options.</p>
+            <p className="mt-4 max-w-md text-sm leading-6 text-[#5b6478] sm:text-base">Get what you love today and pay for it later in easy and flexible payment options.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <motion.button type="button" onClick={() => scrollTo("activate-buy-later")} whileHover={hover} whileTap={tap} className="rounded-full bg-[#f6b423] px-5 py-3 text-sm font-bold">Activate Buy Later →</motion.button>
+              <motion.button type="button" onClick={() => scrollTo("activate-buy-later")} whileHover={hover} whileTap={tap} className="rounded-full bg-[#f5b400] px-5 py-3 text-sm font-bold">Activate Buy Later →</motion.button>
               <motion.button type="button" onClick={() => scrollTo("how-buy-later-works")} whileHover={hover} whileTap={tap} className="rounded-full border border-[#ead9a4] bg-white px-5 py-3 text-sm font-bold">How It Works</motion.button>
             </div>
           </div>
@@ -137,7 +137,7 @@ export function BuyLaterView() {
       </motion.section>
 
       <section>
-        <h2 className="text-2xl font-black"><Sparkles className="mr-2 inline text-[#e0a100]" size={18} />Why Use Buy Later on KRACS?</h2>
+        <h2 className="text-2xl font-black"><Sparkles className="mr-2 inline text-[#e39a00]" size={18} />Why Use Buy Later on KRACS?</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_1.25fr]">
           {[
             [Zap, "bg-[#fff8e4]", "Eligibility Review", "A provider reviews each request. Approval is not guaranteed."],
@@ -146,7 +146,7 @@ export function BuyLaterView() {
             [ShieldCheck, "bg-[#fff8e4]", "Secure Requests", "Requests stay on your KRACS account."],
           ].map(([Icon, tone, title, body], index) => (
             <motion.article key={String(title)} {...rise} transition={{ delay: reduce ? 0 : index * 0.06 }} whileHover={reduce ? undefined : { y: -4 }} className={`rounded-[22px] p-4 text-center ${tone}`}>
-              <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-white text-[#e0a100]"><Icon size={18} /></span>
+              <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-white text-[#e39a00]"><Icon size={18} /></span>
               <h3 className="mt-3 text-sm font-black leading-5">{String(title)}</h3>
               <p className="text-sm leading-5 text-[#666]">{String(body)}</p>
             </motion.article>
@@ -172,7 +172,7 @@ export function BuyLaterView() {
               <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#fff4cc] text-[#c48a00]"><Icon size={22} /></span>
               <h3 className="mt-3 font-black">{String(title)}</h3>
               <p className="mx-auto mt-1 max-w-[14rem] text-sm leading-6 text-[#666]">{String(body)}</p>
-              {index < 3 ? <span className="absolute -right-1 top-5 hidden text-2xl font-black text-[#f6b423] md:block" aria-hidden>›</span> : null}
+              {index < 3 ? <span className="absolute -right-1 top-5 hidden text-2xl font-black text-[#f5b400] md:block" aria-hidden>›</span> : null}
             </motion.li>
           ))}
         </ol>
@@ -197,7 +197,7 @@ export function BuyLaterView() {
                 </div>
               ))}
             </dl>
-            <button type="button" onClick={() => scrollTo("activate-buy-later")} className="mt-4 rounded-full bg-[#1a1a1a] px-4 py-2.5 text-sm font-bold">Check Eligibility →</button>
+            <button type="button" onClick={() => scrollTo("activate-buy-later")} className="mt-4 rounded-full bg-[#0b1a45] px-4 py-2.5 text-sm font-bold">Check Eligibility →</button>
           </div>
           <img src="/buy-later/wallet.jpg" alt="Purple wallet and a rupee coin" className="mt-4 h-36 w-full rounded-2xl object-cover sm:mt-0 sm:h-40" />
         </article>
@@ -232,7 +232,7 @@ export function BuyLaterView() {
         {account === "guest" ? (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#fffaf0] px-4 py-3">
             <p className="text-sm">Sign in to see your Buy Later status. A sample limit is not shown.</p>
-            <Link href="/login" className="rounded-full bg-[#f6b423] px-4 py-2 text-sm font-bold">Login to Continue</Link>
+            <Link href="/login" className="rounded-full bg-[#f5b400] px-4 py-2 text-sm font-bold">Login to Continue</Link>
           </div>
         ) : null}
         {account === "member" && profile ? (
@@ -248,7 +248,7 @@ export function BuyLaterView() {
                   <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1" />
                   I understand this request does not approve a spending limit, set an interest rate, or create a repayment plan.
                 </label>
-                <button type="submit" disabled={sending || !consent || programme?.enabled === false || !profile.emailOnFile} className="rounded-full bg-[#1a1a1a] px-5 py-3 text-sm font-bold text-white disabled:opacity-40">
+                <button type="submit" disabled={sending || !consent || programme?.enabled === false || !profile.emailOnFile} className="rounded-full bg-[#0b1a45] px-5 py-3 text-sm font-bold text-white disabled:opacity-40">
                   {sending ? "Saving…" : "Submit request"}
                 </button>
               </>
@@ -261,7 +261,7 @@ export function BuyLaterView() {
 
       <section className="grid gap-4 lg:grid-cols-2">
         <article className="rounded-[28px] bg-[#fffaf0] p-6">
-          <h2 className="flex items-center gap-2 font-black"><ShoppingBag size={18} className="text-[#e0a100]" /> Key Benefits</h2>
+          <h2 className="flex items-center gap-2 font-black"><ShoppingBag size={18} className="text-[#e39a00]" /> Key Benefits</h2>
           <ul className="mt-4 divide-y divide-[#f3e7c8] text-sm">
             {["Spend only within a limit a provider has approved.", "Choose from repayment options when a provider publishes them.", "Buy Later will be offered only on eligible products.", "Fees, interest and the schedule are shown before you confirm.", "Payments go through the provider’s approved method, not a card stored by KRACS."].map((line) => (
               <li key={line} className="flex gap-3 py-3"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[#c48a00]"><Check size={14} /></span><span className="pt-1">{line}</span></li>
@@ -270,7 +270,7 @@ export function BuyLaterView() {
         </article>
         <article className="rounded-[28px] bg-white p-6 shadow-[0_8px_24px_rgba(0,0,0,0.04)]">
           <h2 className="font-black">Frequently Asked Questions</h2>
-          <div className="mt-2 divide-y divide-[#f3f3f3]">
+          <div className="mt-2 divide-y divide-[#eceef4]">
             {visible.map(([question, answer], index) => {
               const active = open === index;
               return (
@@ -300,7 +300,7 @@ export function BuyLaterView() {
           <h2 className="text-2xl font-black sm:text-3xl">Activate Buy Later Today!</h2>
           <p className="mt-1 text-sm leading-6 text-[#4d4330]">Shop your favourite products now and pay later with flexible options on KRACS.</p>
         </div>
-        <motion.button type="button" onClick={() => scrollTo("activate-buy-later")} whileHover={hover} whileTap={tap} className="rounded-full bg-[#1a1a1a] px-5 py-3 text-sm font-bold text-white">Activate Now →</motion.button>
+        <motion.button type="button" onClick={() => scrollTo("activate-buy-later")} whileHover={hover} whileTap={tap} className="rounded-full bg-[#0b1a45] px-5 py-3 text-sm font-bold text-white">Activate Now →</motion.button>
       </section>
     </div>
   );

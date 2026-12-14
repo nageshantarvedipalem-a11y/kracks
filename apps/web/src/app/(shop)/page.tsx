@@ -74,13 +74,13 @@ function ProductRow({
   return (
     <section id={id} className="mx-auto max-w-[1280px] px-4">
       <div className="mb-5 flex items-end justify-between gap-4">
-        <h2 className="text-[22px] font-black text-[#0b1a45] sm:text-[26px]">
+        <h2 className="text-[24px] font-black text-[#0b1a45] sm:text-[28px]">
           {title}
-          <span className="mt-1.5 block h-1 w-16 rounded-full bg-gradient-to-r from-[#f5b400] to-[#ffd23f]" />
+          <span className="kx-underline mt-1.5 block h-1 w-16 rounded-full bg-gradient-to-r from-[#f5b400] to-[#ffd23f]" />
         </h2>
         <Link
           href={href}
-          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#f5d27a] bg-[#fff8e6] px-4 py-2 text-sm font-bold text-[#7a5200] hover:bg-[#ffefc2]"
+          className="kx-more inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#f5d27a] bg-[#fff8e6] px-4 py-2 text-sm font-bold text-[#7a5200] transition-colors hover:border-[#f5b400] hover:bg-[#ffd23f] hover:text-[#0b1a45]"
         >
           View All <ArrowRight size={16} />
         </Link>
@@ -88,13 +88,13 @@ function ProductRow({
       {loading ? (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="aspect-[3/4] animate-pulse rounded-2xl bg-white ring-1 ring-[#eceef4]" />
+            <div key={i} className="kracs-shimmer aspect-[3/4] rounded-2xl ring-1 ring-[#eceef4]" />
           ))}
         </div>
       ) : products.length === 0 ? (
         <p className="rounded-2xl bg-white p-5 text-sm text-[#5b6478]">Products will show here once sellers publish them.</p>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="kx-stagger grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {products.slice(0, 6).map((product, index) => (
             <ProductTile key={product.id} product={product} index={index + offset} />
           ))}

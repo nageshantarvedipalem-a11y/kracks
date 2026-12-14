@@ -34,7 +34,7 @@ export default function CartPage() {
   return (
     <div className="grid gap-8 lg:grid-cols-[1.4fr_0.6fr]">
       <div>
-        <h1 className="font-display text-5xl">Cart</h1>
+        <h1 className="text-[30px] font-black text-[#0b1a45] sm:text-[36px]">Cart</h1>
         {empty ? <p className="mt-6">Your cart is empty. <Link href="/" className="underline">Continue browsing.</Link></p> : null}
         {cart.groups.map((group) => (
           <section key={group.sellerId} className="mt-8">
@@ -44,7 +44,7 @@ export default function CartPage() {
                 <article key={item.id} className="flex gap-4 rounded-2xl border border-border bg-card p-3">
                   {item.imageUrl ? <img src={item.imageUrl} alt="" className="h-24 w-20 rounded-xl object-cover" /> : null}
                   <div className="min-w-0 flex-1">
-                    <Link href={`/p/${item.productSlug}`} className="font-display text-xl">{item.title}</Link>
+                    <Link href={`/p/${item.productSlug}`} className="text-base font-bold text-[#1b2238] transition-colors hover:text-[#b07800]">{item.title}</Link>
                     <p className="text-sm text-[var(--muted-foreground)]">{item.variantLabel}</p>
                     {item.issue ? <p className="text-sm text-danger">{item.issue}</p> : null}
                     <div className="mt-2 flex items-center gap-3">
@@ -63,7 +63,7 @@ export default function CartPage() {
         ))}
       </div>
       <aside className="h-fit rounded-[24px] border border-border bg-card p-5 shadow-brand">
-        <h2 className="font-display text-2xl">Summary</h2>
+        <h2 className="text-xl font-black text-[#0b1a45]">Summary</h2>
         <Row label="Items" value={inr(cart.subtotalPaise)} />
         <Row label="Discount" value={inr(cart.discountPaise)} />
         <Row label="Delivery" value={inr(cart.deliveryPaise)} />

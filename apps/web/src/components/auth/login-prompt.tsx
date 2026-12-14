@@ -64,7 +64,7 @@ export function LoginPrompt() {
             initial={reduce ? undefined : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? undefined : { opacity: 0 }}
-            className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#1a1a1a] px-4 py-2 text-sm font-semibold text-white shadow-lg"
+            className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#0b1a45] px-4 py-2 text-sm font-semibold text-white shadow-lg"
           >
             {notice}
           </motion.p>
@@ -88,7 +88,7 @@ export function LoginPrompt() {
               exit={reduce ? undefined : { opacity: 0, y: 12 }}
               transition={{ duration: 0.2 }}
               onMouseDown={(event) => event.stopPropagation()}
-              className="w-full max-w-md rounded-[28px] bg-white p-6 text-[#1a1a1a] shadow-[0_24px_60px_rgba(0,0,0,0.18)]"
+              className="w-full max-w-md rounded-[28px] bg-white p-6 text-[#0b1a45] shadow-[0_24px_60px_rgba(0,0,0,0.18)]"
             >
               <div className="flex items-start justify-between gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#fff4cc] text-[#8a6500]">
@@ -99,11 +99,11 @@ export function LoginPrompt() {
                 </button>
               </div>
               <h2 id="login-prompt-title" className="mt-4 text-2xl font-black leading-tight">{copy.title}</h2>
-              <p className="mt-2 text-sm leading-6 text-[#5c5344]">{copy.body}</p>
+              <p className="mt-2 text-sm leading-6 text-[#5b6478]">{copy.body}</p>
               <div className="mt-5">
                 <PhoneAuth embedded onSuccess={signedIn} />
               </div>
-              <button type="button" onClick={close} className="mt-2 min-h-11 w-full rounded-full px-5 py-3 text-sm font-bold text-[#5c5344] hover:bg-[#fafafa]">
+              <button type="button" onClick={close} className="mt-2 min-h-11 w-full rounded-full px-5 py-3 text-sm font-bold text-[#5b6478] hover:bg-[#f5f6fa]">
                 Continue Browsing
               </button>
             </motion.div>

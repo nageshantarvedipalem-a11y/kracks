@@ -143,9 +143,9 @@ export function MultiVendorView() {
         <div>
           <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#8a6500]"><Store size={14} /> KRACS Multi-Vendor Marketplace</p>
           <h1 className="mt-4 max-w-xl text-[2rem] font-black leading-[1.08] tracking-tight sm:text-5xl">A Marketplace for Multiple Sellers</h1>
-          <p className="mt-4 max-w-lg text-sm leading-6 text-[#5c5344] sm:text-base">Shop from a wide range of trusted sellers, discover unique products, and enjoy great prices — all in one place.</p>
+          <p className="mt-4 max-w-lg text-sm leading-6 text-[#5b6478] sm:text-base">Shop from a wide range of trusted sellers, discover unique products, and enjoy great prices — all in one place.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/" className="rounded-full bg-[#f6b423] px-5 py-3 text-sm font-bold text-[#1a1a1a]">Shop Now →</Link>
+            <Link href="/" className="rounded-full bg-[#f5b400] px-5 py-3 text-sm font-bold text-[#0b1a45]">Shop Now →</Link>
             <Link href="/register?account=seller" className="rounded-full border border-[#ead9a4] bg-white px-5 py-3 text-sm font-bold">Become a Seller →</Link>
           </div>
         </div>
@@ -189,7 +189,7 @@ export function MultiVendorView() {
               <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#fff4cc] text-[#c48a00]"><step.icon size={22} /></span>
               <p className="mt-3 text-sm font-black">{step.title}</p>
               <p className="mt-1 text-sm leading-5 text-[#666]">{step.body}</p>
-              {index < steps.length - 1 ? <span className="absolute -right-1 top-5 hidden text-2xl font-black text-[#f6b423] md:block" aria-hidden>›</span> : null}
+              {index < steps.length - 1 ? <span className="absolute -right-1 top-5 hidden text-2xl font-black text-[#f5b400] md:block" aria-hidden>›</span> : null}
             </motion.li>
           ))}
         </ol>
@@ -203,7 +203,7 @@ export function MultiVendorView() {
             [UserRound, stats.customers, "Customer accounts"] as const,
           ].map(([Icon, value, label]) => (
             <div key={String(label)} className="flex items-center justify-center gap-3 py-2">
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-[#e0a100]"><Icon size={20} /></span>
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-[#e39a00]"><Icon size={20} /></span>
               <span>
                 <span className="block text-2xl font-black">{count.format(Number(value))}</span>
                 <span className="block text-xs text-[#777]">{String(label)}</span>
@@ -218,13 +218,13 @@ export function MultiVendorView() {
           <div>
             <h2 className="text-3xl font-black leading-tight">Become a Seller on KRACS</h2>
             <p className="mt-3 text-sm leading-6 text-white/80">List your products, reach customers shopping on KRACS, and grow your business online.</p>
-            <Link href="/register?account=seller" className="mt-5 inline-flex rounded-full bg-[#f6b423] px-5 py-3 text-sm font-bold text-[#1a1a1a]">Register as a Seller →</Link>
+            <Link href="/register?account=seller" className="mt-5 inline-flex rounded-full bg-[#f5b400] px-5 py-3 text-sm font-bold text-[#0b1a45]">Register as a Seller →</Link>
           </div>
           <img src="/multi-vendor/seller-desk.jpg" alt="KRACS seller panel on a laptop beside a packed order" className="aspect-[16/10] w-full rounded-2xl object-cover" />
         </article>
-        <article className="rounded-[28px] border border-[#f0f0f0] bg-white p-6">
+        <article className="rounded-[28px] border border-[#eceef4] bg-white p-6">
           <h2 className="text-xl font-black">Frequently Asked Questions</h2>
-          <div className="mt-2 divide-y divide-[#f3f3f3]">
+          <div className="mt-2 divide-y divide-[#eceef4]">
             {faqs.map((item, index) => {
               const active = open === index;
               return (
@@ -251,13 +251,13 @@ export function MultiVendorView() {
         <div className="p-6 lg:p-8">
           <p className="text-sm font-semibold text-[#8a6a12]">Get in Touch</p>
           <h2 className="mt-2 text-4xl font-black">Contact Us</h2>
-          <p className="mt-3 max-w-sm text-sm leading-6 text-[#5c5344]">Have a question, suggestion or need support? Our team is here to help you.</p>
+          <p className="mt-3 max-w-sm text-sm leading-6 text-[#5b6478]">Have a question, suggestion or need support? Our team is here to help you.</p>
           <ul className="mt-6 space-y-3 text-sm font-semibold">
             <li className="flex items-center gap-2"><Phone size={16} /> +91 79930 26544</li>
             <li className="flex items-center gap-2"><Mail size={16} /> support@kracs.in</li>
             <li className="flex items-center gap-2"><MapPin size={16} /> Hyderabad, Telangana – 500081</li>
           </ul>
-          <Headphones className="mt-8 text-[#1a1a1a]" size={72} />
+          <Headphones className="mt-8 text-[#0b1a45]" size={72} />
         </div>
         <form onSubmit={onSubmit} noValidate className="m-3 rounded-[24px] bg-white p-5 shadow-sm lg:m-4">
           <div className="grid gap-3 sm:grid-cols-2">
@@ -267,7 +267,7 @@ export function MultiVendorView() {
             <label className="text-sm font-semibold">
               Subject *
               <span className="relative mt-1 block">
-                <select name="subject" defaultValue="" required className="h-11 w-full appearance-none rounded-xl border border-[#eee] bg-[#fafafa] px-3 text-sm font-medium outline-none focus:border-[#f6b423] focus:ring-2 focus:ring-[#ffe9a3]">
+                <select name="subject" defaultValue="" required className="h-11 w-full appearance-none rounded-xl border border-[#eee] bg-[#f5f6fa] px-3 text-sm font-medium outline-none focus:border-[#f5b400] focus:ring-2 focus:ring-[#ffe9a3]">
                   <option value="" disabled>Select a subject</option>
                   {subjects.map((subject) => <option key={subject}>{subject}</option>)}
                 </select>
@@ -279,12 +279,12 @@ export function MultiVendorView() {
             Your Message *
             <span className="relative mt-1 block">
               <MessageSquare size={16} className="pointer-events-none absolute left-3 top-3 text-[#b9b9b9]" />
-              <textarea name="message" required minLength={4} rows={4} placeholder="Write your message here..." className="w-full rounded-xl border border-[#eee] bg-[#fafafa] py-2 pl-10 pr-3 text-sm font-medium outline-none focus:border-[#f6b423] focus:ring-2 focus:ring-[#ffe9a3]" />
+              <textarea name="message" required minLength={4} rows={4} placeholder="Write your message here..." className="w-full rounded-xl border border-[#eee] bg-[#f5f6fa] py-2 pl-10 pr-3 text-sm font-medium outline-none focus:border-[#f5b400] focus:ring-2 focus:ring-[#ffe9a3]" />
             </span>
           </label>
           {error ? <p className="mt-2 text-sm text-[#b42318]" role="alert">{error} {error.startsWith("Sign in") ? <Link href="/login" className="font-bold underline">Sign in</Link> : null}</p> : null}
           {sent ? <p className="mt-2 text-sm font-semibold text-[#067647]" role="status">{sent}</p> : null}
-          <button type="submit" disabled={pending} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#f6b423] py-3 text-sm font-bold disabled:opacity-60">
+          <button type="submit" disabled={pending} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#f5b400] py-3 text-sm font-bold disabled:opacity-60">
             <Send size={15} /> {pending ? "Sending…" : "Send Message"}
           </button>
         </form>
@@ -308,7 +308,7 @@ function Field({ label, name, placeholder, type = "text", autoComplete, icon: Ic
       {label}
       <span className="relative mt-1 block">
         <Icon size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#b9b9b9]" />
-        <input name={name} type={type} required={label.includes("*")} autoComplete={autoComplete} placeholder={placeholder} className="h-11 w-full rounded-xl border border-[#eee] bg-[#fafafa] pl-10 pr-3 text-sm font-medium outline-none focus:border-[#f6b423] focus:ring-2 focus:ring-[#ffe9a3]" />
+        <input name={name} type={type} required={label.includes("*")} autoComplete={autoComplete} placeholder={placeholder} className="h-11 w-full rounded-xl border border-[#eee] bg-[#f5f6fa] pl-10 pr-3 text-sm font-medium outline-none focus:border-[#f5b400] focus:ring-2 focus:ring-[#ffe9a3]" />
       </span>
     </label>
   );

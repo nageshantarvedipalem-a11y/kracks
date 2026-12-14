@@ -47,7 +47,7 @@ export function CategoryView() {
       </nav>
       <h1 className="mt-3 text-[30px] font-black text-[#0b1a45] sm:text-[36px]">
         {name}
-        <span className="mt-2 block h-1 w-20 rounded-full bg-gradient-to-r from-[#f5b400] to-[#ffd23f]" />
+        <span className="kx-underline mt-2 block h-1 w-20 rounded-full bg-gradient-to-r from-[#f5b400] to-[#ffd23f]" />
       </h1>
       {error ? <p className="mt-8 rounded-2xl bg-white p-5 text-sm">{error}</p> : null}
       {items === null && !error ? (
@@ -59,7 +59,7 @@ export function CategoryView() {
       ) : null}
       {items?.length === 0 ? <p className="mt-8 rounded-2xl bg-white p-5 text-sm text-[#5b6478]">No products in this category yet.</p> : null}
       {items && items.length > 0 ? (
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="kx-stagger mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {items.map((product, index) => (
             <ProductTile key={product.id} product={product} index={index} />
           ))}

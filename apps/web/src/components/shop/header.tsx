@@ -184,7 +184,7 @@ export function Header() {
           <HeaderIcon label="Cart" href="/cart" onClick={(event) => guardPrivate(event, "/cart", shoppingCopy.cartPage)}>
             <span className="relative">
               <ShoppingCart size={24} />
-              <span className="absolute -right-2.5 -top-2.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#f5b400] px-1 text-[11px] font-extrabold text-[#0b1a45]">
+              <span key={count} className="kx-badge-pop absolute -right-2.5 -top-2.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#f5b400] px-1 text-[11px] font-extrabold text-[#0b1a45]">
                 {count}
               </span>
             </span>
@@ -201,7 +201,7 @@ export function Header() {
                 key={item.name}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative whitespace-nowrap px-3 py-3 text-[15px] font-medium transition-colors hover:text-[#ffc928] ${active ? "text-[#ffc928]" : "text-white/90"}`}
+                className={`kx-navlink relative whitespace-nowrap px-3 py-3 text-[15px] font-medium transition-colors hover:text-[#ffc928] ${active ? "text-[#ffc928]" : "text-white/90"}`}
               >
                 {item.name}
                 {active ? <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-[#ffc928]" /> : null}
@@ -251,7 +251,7 @@ function HeaderIcon({
   onClick?: (event: React.MouseEvent) => void;
   children: React.ReactNode;
 }) {
-  const className = "flex min-w-11 flex-col items-center gap-1 rounded-xl px-2 py-1 text-[13px] font-medium text-white/95 hover:text-[#ffc928]";
+  const className = "kx-icon flex min-w-11 flex-col items-center gap-1 rounded-xl px-2 py-1 text-[13px] font-medium text-white/95 hover:text-[#ffc928]";
   const content = (
     <>
       {children}

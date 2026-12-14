@@ -28,7 +28,7 @@ function RegisterForm() {
 
   return (
     <form onSubmit={onSubmit} className="mx-auto max-w-md space-y-3">
-      <h1 className="font-display text-5xl">Join KRACS</h1>
+      <h1 className="text-[30px] font-black text-[#0b1a45] sm:text-[36px]">Join KRACS</h1>
       {form.referralCode ? <p className="text-sm">Referral code <span className="font-bold">{form.referralCode}</span> will be attached to this new account.</p> : null}
       <input required placeholder="Name" className="w-full rounded-2xl border border-border bg-card px-3 py-2" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} />
       <input required type="email" placeholder="Email" className="w-full rounded-2xl border border-border bg-card px-3 py-2" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} />

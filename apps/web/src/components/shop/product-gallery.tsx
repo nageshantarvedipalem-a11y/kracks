@@ -89,7 +89,7 @@ export function ProductGallery({
                 setIndex(imageIndex);
               }}
               aria-label={`Show image ${imageIndex + 1}`}
-              className={`h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 bg-white ${imageIndex === index ? "border-[#f6b423]" : "border-transparent"}`}
+              className={`h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 bg-white ${imageIndex === index ? "border-[#f5b400]" : "border-transparent"}`}
             >
               <img src={image.url} alt="" className="h-full w-full object-contain" />
             </button>

@@ -128,7 +128,7 @@ export function PhoneAuth({
     <div className={embedded ? "" : "mx-auto w-full max-w-md rounded-[28px] bg-white p-6 shadow-[0_18px_50px_rgba(80,60,0,0.08)] sm:p-8"}>
       {!embedded && step !== "staff" ? (
         <div className="flex items-center gap-3">
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#FFC107] text-[#1a1a1a]">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#ffc928] text-[#0b1a45]">
             <ShoppingBag size={22} />
           </span>
           <span className="text-lg font-black tracking-tight">KRACS</span>
@@ -147,12 +147,12 @@ export function PhoneAuth({
         <form onSubmit={sendCode} className={embedded ? "" : "mt-6"}>
           {embedded ? null : (
             <>
-              <h1 className="text-3xl font-black tracking-tight text-[#1a1a1a]">Welcome to KRACS!</h1>
-              <p className="mt-2 text-sm leading-6 text-[#5c5344]">Enter your mobile number to continue shopping.</p>
+              <h1 className="text-3xl font-black tracking-tight text-[#0b1a45]">Welcome to KRACS!</h1>
+              <p className="mt-2 text-sm leading-6 text-[#5b6478]">Enter your mobile number to continue shopping.</p>
             </>
           )}
           <label className="mt-6 block text-xs font-bold text-[#3d3424]" htmlFor="kracs-phone">Mobile number</label>
-          <div className="mt-2 flex overflow-hidden rounded-2xl border border-[#ead9a4] bg-[#fffdf6] shadow-sm focus-within:ring-2 focus-within:ring-[#f6b423]">
+          <div className="mt-2 flex overflow-hidden rounded-2xl border border-[#ead9a4] bg-[#fffdf6] shadow-sm focus-within:ring-2 focus-within:ring-[#f5b400]">
             <label className="sr-only" htmlFor="kracs-country">Country</label>
             <select id="kracs-country" defaultValue="+91" className="bg-transparent px-3 text-sm font-semibold outline-none">
               <option value="+91">India +91</option>
@@ -175,10 +175,10 @@ export function PhoneAuth({
             autoComplete="name"
             placeholder="Optional if you already shop with us"
             onChange={(event) => setName(event.target.value)}
-            className="mt-2 h-12 w-full rounded-2xl border border-[#ead9a4] bg-[#fffdf6] px-3 text-base outline-none focus:ring-2 focus:ring-[#f6b423]"
+            className="mt-2 h-12 w-full rounded-2xl border border-[#ead9a4] bg-[#fffdf6] px-3 text-base outline-none focus:ring-2 focus:ring-[#f5b400]"
           />
           {error ? <p className="mt-3 text-sm font-medium text-[#b42318]" role="alert">{error}</p> : null}
-          <button type="submit" disabled={busy} className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#f6b423] text-sm font-bold text-[#1a1a1a] transition hover:bg-[#ffb300] disabled:opacity-60">
+          <button type="submit" disabled={busy} className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#f5b400] text-sm font-bold text-[#0b1a45] transition hover:bg-[#ffb300] disabled:opacity-60">
             {busy ? "Please wait…" : "Continue"}
           </button>
         </form>
@@ -186,8 +186,8 @@ export function PhoneAuth({
 
       {step === "code" ? (
         <form onSubmit={(event) => void verify(event)} className="mt-6">
-          <h1 className="text-3xl font-black tracking-tight text-[#1a1a1a]">Verify your mobile number.</h1>
-          <p className="mt-2 text-sm leading-6 text-[#5c5344]">Enter the 6-digit OTP sent to {masked || `+91 ${national()}`}.</p>
+          <h1 className="text-3xl font-black tracking-tight text-[#0b1a45]">Verify your mobile number.</h1>
+          <p className="mt-2 text-sm leading-6 text-[#5b6478]">Enter the 6-digit OTP sent to {masked || `+91 ${national()}`}.</p>
           <div className="mt-6 flex justify-between gap-2">
             {digits.map((digit, index) => (
               <input
@@ -211,7 +211,7 @@ export function PhoneAuth({
                   event.preventDefault();
                   fillCode(event.clipboardData.getData("text"), 0);
                 }}
-                className={`h-12 w-11 rounded-2xl border bg-[#fffdf6] text-center text-lg font-bold outline-none transition-[border-color,box-shadow] duration-200 focus:border-[#f6b423] focus:ring-2 focus:ring-[#f6b423] sm:w-12 ${digit ? "border-[#f6b423]" : "border-[#ead9a4]"}`}
+                className={`h-12 w-11 rounded-2xl border bg-[#fffdf6] text-center text-lg font-bold outline-none transition-[border-color,box-shadow] duration-200 focus:border-[#f5b400] focus:ring-2 focus:ring-[#f5b400] sm:w-12 ${digit ? "border-[#f5b400]" : "border-[#ead9a4]"}`}
               />
             ))}
           </div>
@@ -222,7 +222,7 @@ export function PhoneAuth({
           ) : null}
           {error ? <p className="mt-3 text-sm font-medium text-[#b42318]" role="alert">{error}</p> : null}
           {notice ? <p className="mt-3 text-sm font-medium text-[#067647]" role="status">{notice}</p> : null}
-          <button type="submit" disabled={busy} className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#f6b423] text-sm font-bold text-[#1a1a1a] transition hover:bg-[#ffb300] disabled:opacity-60">
+          <button type="submit" disabled={busy} className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#f5b400] text-sm font-bold text-[#0b1a45] transition hover:bg-[#ffb300] disabled:opacity-60">
             {busy ? "Please wait…" : "Verify & Login"}
           </button>
           <div className="mt-4 flex items-center justify-between text-sm font-semibold">
@@ -237,7 +237,7 @@ export function PhoneAuth({
             >
               {wait > 0 ? `Resend code in ${wait}s` : "Resend code"}
             </button>
-            <button type="button" onClick={() => { setStep("phone"); setError(""); setNotice(""); }} className="text-[#5c5344]">
+            <button type="button" onClick={() => { setStep("phone"); setError(""); setNotice(""); }} className="text-[#5b6478]">
               Change number
             </button>
           </div>
@@ -247,11 +247,11 @@ export function PhoneAuth({
       {step === "staff" ? (
         <form onSubmit={staffSignIn} className="mt-2">
           <h1 className="text-3xl font-black tracking-tight">Seller or staff sign in</h1>
-          <p className="mt-2 text-sm leading-6 text-[#5c5344]">Customers use a mobile code. Platform admin: admin@kracs.test. Seller: mira@kracs.test. Password Kracs@12345.</p>
-          <input value={email} onChange={(event) => setEmail(event.target.value)} type="email" autoComplete="username" placeholder="Email" className="mt-5 h-12 w-full rounded-2xl border border-[#ead9a4] px-3 outline-none focus:ring-2 focus:ring-[#f6b423]" />
-          <input value={password} onChange={(event) => setPassword(event.target.value)} type="password" autoComplete="current-password" placeholder="Password" className="mt-3 h-12 w-full rounded-2xl border border-[#ead9a4] px-3 outline-none focus:ring-2 focus:ring-[#f6b423]" />
+          <p className="mt-2 text-sm leading-6 text-[#5b6478]">Customers use a mobile code. Platform admin: admin@kracs.test. Seller: mira@kracs.test. Password Kracs@12345.</p>
+          <input value={email} onChange={(event) => setEmail(event.target.value)} type="email" autoComplete="username" placeholder="Email" className="mt-5 h-12 w-full rounded-2xl border border-[#ead9a4] px-3 outline-none focus:ring-2 focus:ring-[#f5b400]" />
+          <input value={password} onChange={(event) => setPassword(event.target.value)} type="password" autoComplete="current-password" placeholder="Password" className="mt-3 h-12 w-full rounded-2xl border border-[#ead9a4] px-3 outline-none focus:ring-2 focus:ring-[#f5b400]" />
           {error ? <p className="mt-3 text-sm font-medium text-[#b42318]" role="alert">{error}</p> : null}
-          <button type="submit" disabled={busy} className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#1a1a1a] text-sm font-bold text-white disabled:opacity-60">
+          <button type="submit" disabled={busy} className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#0b1a45] text-sm font-bold text-white disabled:opacity-60">
             {busy ? "Please wait…" : "Sign in"}
           </button>
         </form>
@@ -263,7 +263,7 @@ export function PhoneAuth({
         By continuing you agree to the <Link href="/terms" className="font-semibold underline">Terms</Link> and <Link href="/privacy" className="font-semibold underline">Privacy Policy</Link>.
       </p>
       {!embedded ? (
-        <button type="button" onClick={() => { setStep(step === "staff" ? "phone" : "staff"); setError(""); }} className="mt-3 w-full text-center text-sm font-semibold text-[#5c5344] underline">
+        <button type="button" onClick={() => { setStep(step === "staff" ? "phone" : "staff"); setError(""); }} className="mt-3 w-full text-center text-sm font-semibold text-[#5b6478] underline">
           {step === "staff" ? "Use a mobile number" : "Seller or staff sign in"}
         </button>
       ) : null}

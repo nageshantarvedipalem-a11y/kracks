@@ -36,25 +36,25 @@ export function DealCard({
   }
 
   return (
-    <article className="kracs-card group relative rounded-2xl border border-[#f0f0f0] bg-white p-3 shadow-[0_8px_24px_rgba(20,20,20,0.04)]">
+    <article className="kracs-card group relative rounded-2xl border border-[#eceef4] bg-white p-3 shadow-[0_8px_24px_rgba(20,20,20,0.04)]">
       <WishlistButton variantId={product.variantId} title={product.title} className="absolute right-2 top-2 z-10" />
       <Link href={`/p/${product.slug}`} className="block">
-        <div className="grid aspect-square place-items-center rounded-xl bg-[#fafafa]">
+        <div className="grid aspect-square place-items-center rounded-xl bg-[#f5f6fa]">
           {product.imageUrl ? <img src={product.imageUrl} alt="" className="kracs-zoom h-28 w-28 object-contain" /> : null}
         </div>
         <p className="mt-3 flex items-center gap-1 text-xs text-[#666]">
-          <Star size={12} className="fill-[#FFC107] text-[#FFC107]" />
+          <Star size={12} className="fill-[#ffc928] text-[#ffc928]" />
           <span className="font-semibold text-[#222]">{product.sellerName}</span>
         </p>
         <h3 className="mt-1 line-clamp-2 min-h-10 text-sm font-semibold text-[#222]">{product.title}</h3>
       </Link>
       <div className="mt-2 flex items-end justify-between gap-2">
         <div>
-          <p className="text-base font-extrabold text-[#1a1a1a]">{inr(product.pricePaise)}</p>
-          {off > 0 ? <p className="text-xs text-[#9a9a9a] line-through">{inr(product.mrpPaise)}</p> : null}
+          <p className="text-base font-extrabold text-[#0b1a45]">{inr(product.pricePaise)}</p>
+          {off > 0 ? <p className="text-xs text-[#8a90a3] line-through">{inr(product.mrpPaise)}</p> : null}
           {off > 0 ? <p className="text-xs font-bold text-[#1aa34a]">{off}% OFF</p> : null}
         </div>
-        <button type="button" onClick={add} aria-label={`Add ${product.title}`} className="grid h-8 w-8 place-items-center rounded-full bg-[#FFC107] text-[#1a1a1a]">
+        <button type="button" onClick={add} aria-label={`Add ${product.title}`} className="grid h-8 w-8 place-items-center rounded-full bg-[#ffc928] text-[#0b1a45]">
           <Plus size={16} strokeWidth={3} />
         </button>
       </div>

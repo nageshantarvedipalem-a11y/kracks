@@ -68,7 +68,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="font-display text-5xl">Checkout</h1>
+      <h1 className="text-[30px] font-black text-[#0b1a45] sm:text-[36px]">Checkout</h1>
       <p className="mt-2 text-sm text-[var(--muted-foreground)]">Totals are calculated again on the server. The amounts on this page are only a preview.</p>
       {account?.customer?.addresses?.length ? (
         <label className="mt-6 block text-sm">

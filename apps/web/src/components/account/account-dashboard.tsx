@@ -96,7 +96,7 @@ export function AccountDashboard() {
     return (
       <div className="rounded-3xl bg-white p-8 shadow-sm">
         <p>{error}</p>
-        <Link href="/login" className="mt-3 inline-flex rounded-full bg-[#FFC107] px-4 py-2 text-sm font-bold">Sign in</Link>
+        <Link href="/login" className="mt-3 inline-flex rounded-full bg-[#ffc928] px-4 py-2 text-sm font-bold">Sign in</Link>
       </div>
     );
   }
@@ -104,7 +104,7 @@ export function AccountDashboard() {
 
   return (
     <div className="overflow-hidden rounded-3xl border border-[#eee] bg-white shadow-[0_10px_30px_rgba(20,20,20,0.04)]">
-      <div className="flex gap-2 overflow-x-auto border-b border-[#f2f2f2] p-3 lg:hidden">
+      <div className="flex gap-2 overflow-x-auto border-b border-[#eceef4] p-3 lg:hidden">
         {tabs.map((item) => (
           <button key={item.id} type="button" onClick={() => select(item.id)} className={`shrink-0 rounded-full px-3 py-2 text-sm font-semibold ${tab === item.id ? "bg-[#fff4cc]" : "bg-[#f7f7f7]"}`}>
             {item.label}
@@ -112,14 +112,14 @@ export function AccountDashboard() {
         ))}
       </div>
       <div className="lg:grid lg:grid-cols-[240px_1fr]">
-        <aside className="hidden border-r border-[#f2f2f2] p-4 lg:block">
+        <aside className="hidden border-r border-[#eceef4] p-4 lg:block">
           <p className="px-3 text-sm font-bold">{formatPhone(account.user.phone) || account.user.name}</p>
           <p className="px-3 text-xs text-[#888]">{account.user.email}</p>
           <nav className="mt-4 space-y-1">
             {tabs.map((item) => {
               const active = tab === item.id;
               return (
-                <button key={item.id} type="button" onClick={() => select(item.id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm ${active ? "bg-[#fff6cc] font-bold" : "hover:bg-[#fafafa]"}`}>
+                <button key={item.id} type="button" onClick={() => select(item.id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm ${active ? "bg-[#fff6cc] font-bold" : "hover:bg-[#f5f6fa]"}`}>
                   <item.icon size={16} /> {item.label}
                 </button>
               );
@@ -143,7 +143,7 @@ export function AccountDashboard() {
             <h2 className="text-lg font-bold">Log out of KRACS?</h2>
             <div className="mt-4 flex justify-end gap-2">
               <button type="button" onClick={() => setConfirmLogout(false)} className="rounded-full px-4 py-2 text-sm font-semibold">Cancel</button>
-              <button type="button" disabled={pending} onClick={logout} className="rounded-full bg-[#1a1a1a] px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{pending ? "Signing out…" : "Log out"}</button>
+              <button type="button" disabled={pending} onClick={logout} className="rounded-full bg-[#0b1a45] px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{pending ? "Signing out…" : "Log out"}</button>
             </div>
           </div>
         </div>
@@ -163,7 +163,7 @@ function Orders({ orders }: { orders: OrderRow[] }) {
           <Package className="mx-auto text-[#f0b429]" size={56} />
           <h1 className="mt-4 text-2xl font-black">My Orders</h1>
           <p className="mt-2 text-sm text-[#666]">Oops, you haven&apos;t placed an order yet.</p>
-          <Link href="/" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[#FFC107] px-5 text-sm font-bold">Shop Now</Link>
+          <Link href="/" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[#ffc928] px-5 text-sm font-bold">Shop Now</Link>
         </div>
       </div>
     );
@@ -178,8 +178,8 @@ function Orders({ orders }: { orders: OrderRow[] }) {
           const quantity = order.sellerOrders.reduce((sum, part) => sum + part.items.reduce((inner, row) => inner + row.quantity, 0), 0);
           const payment = order.payments[0]?.status;
           return (
-            <article key={order.id} className="flex flex-col gap-3 rounded-2xl border border-[#f0f0f0] p-3 sm:flex-row sm:items-center">
-              <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#fafafa]">
+            <article key={order.id} className="flex flex-col gap-3 rounded-2xl border border-[#eceef4] p-3 sm:flex-row sm:items-center">
+              <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#f5f6fa]">
                 {image ? <img src={image} alt="" className="h-full w-full object-contain" /> : <Package size={20} className="text-[#ccc]" />}
               </div>
               <div className="min-w-0 flex-1">
@@ -245,12 +245,12 @@ function Addresses({ account, onChange }: { account: Account; onChange: () => vo
     <div>
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-black">Saved Addresses</h1>
-        <button type="button" onClick={() => { setEditing(null); setForm(emptyAddress); }} className="rounded-full bg-[#FFC107] px-4 py-2 text-sm font-bold">Add New Address</button>
+        <button type="button" onClick={() => { setEditing(null); setForm(emptyAddress); }} className="rounded-full bg-[#ffc928] px-4 py-2 text-sm font-bold">Add New Address</button>
       </div>
       {rows.length === 0 && !form ? <p className="mt-6 text-sm text-[#666]">No addresses saved yet.</p> : null}
       <div className="mt-4 space-y-3">
         {rows.map((address) => (
-          <article key={address.id} className="rounded-2xl border border-[#f0f0f0] p-4">
+          <article key={address.id} className="rounded-2xl border border-[#eceef4] p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-sm font-bold">{account.user.name} <span className="ml-2 rounded-full bg-[#fff6cc] px-2 py-0.5 text-xs">{address.label}</span> {address.isDefault ? <span className="text-xs text-[#1f9d55]">Default</span> : null}</p>
@@ -267,7 +267,7 @@ function Addresses({ account, onChange }: { account: Account; onChange: () => vo
         ))}
       </div>
       {form ? (
-        <form onSubmit={save} className="mt-4 grid gap-3 rounded-2xl bg-[#fafafa] p-4 sm:grid-cols-2">
+        <form onSubmit={save} className="mt-4 grid gap-3 rounded-2xl bg-[#f5f6fa] p-4 sm:grid-cols-2">
           <label className="text-sm font-semibold">Type
             <select value={form.label} onChange={(event) => setForm({ ...form, label: event.target.value })} className="mt-1 h-11 w-full rounded-xl border border-[#eee] bg-white px-3">
               <option>Home</option>
@@ -298,7 +298,7 @@ function Addresses({ account, onChange }: { account: Account; onChange: () => vo
           </label>
           {message ? <p className="text-sm text-[#b42318] sm:col-span-2" role="alert">{message}</p> : null}
           <div className="flex gap-2 sm:col-span-2">
-            <button type="submit" disabled={busy} className="rounded-full bg-[#FFC107] px-4 py-2 text-sm font-bold disabled:opacity-60">{busy ? "Saving…" : "Save address"}</button>
+            <button type="submit" disabled={busy} className="rounded-full bg-[#ffc928] px-4 py-2 text-sm font-bold disabled:opacity-60">{busy ? "Saving…" : "Save address"}</button>
             <button type="button" onClick={() => { setForm(null); setEditing(null); }} className="rounded-full px-4 py-2 text-sm font-semibold">Cancel</button>
           </div>
         </form>
@@ -337,7 +337,7 @@ function Privacy({ account, onChange }: { account: Account; onChange: () => void
         </select>
       </label>
       {note ? <p className="mt-2 text-sm" role="status">{note}</p> : null}
-      <div className="mt-6 space-y-2 rounded-2xl bg-[#fafafa] p-4 text-sm text-[#555]">
+      <div className="mt-6 space-y-2 rounded-2xl bg-[#f5f6fa] p-4 text-sm text-[#555]">
         <p className="flex items-center gap-2 font-semibold text-[#222]"><Lock size={15} /> Security</p>
         <p>Password changes are not available from this page yet. KRACS never shows your password.</p>
         <p>Account deletion is not available yet. Contact support if you need the account closed.</p>

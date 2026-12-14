@@ -117,13 +117,13 @@ export function RewardsView() {
         <div className="grid items-center gap-6 p-5 sm:p-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:p-10">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#8a6500]"><Gift size={14} /> KRACS Rewards</p>
-            <h1 className="mt-4 max-w-xl text-[2rem] font-black leading-[1.08] tracking-tight text-[#1a1a1a] sm:text-5xl">
+            <h1 className="mt-4 max-w-xl text-[2rem] font-black leading-[1.08] tracking-tight text-[#0b1a45] sm:text-5xl">
               Shop • Earn • Redeem with <span className="box-decoration-clone bg-[#ffe14a] px-1">KRACS Rewards</span>
             </h1>
-            <p className="mt-4 max-w-lg text-sm leading-6 text-[#5c5344] sm:text-base">Get rewarded for every purchase, unlock exclusive offers and save more on your next order.</p>
+            <p className="mt-4 max-w-lg text-sm leading-6 text-[#5b6478] sm:text-base">Get rewarded for every purchase, unlock exclusive offers and save more on your next order.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <motion.div whileHover={hover} whileTap={tap}>
-                <Link href="/" className="inline-flex rounded-full bg-[#f6b423] px-5 py-3 text-sm font-bold text-[#1a1a1a]">Start Earning Now →</Link>
+                <Link href="/" className="inline-flex rounded-full bg-[#f5b400] px-5 py-3 text-sm font-bold text-[#0b1a45]">Start Earning Now →</Link>
               </motion.div>
               <motion.button type="button" onClick={() => scrollTo("how-rewards-work")} whileHover={hover} whileTap={tap} className="rounded-full border border-[#ead9a4] bg-white px-5 py-3 text-sm font-bold">
                 How It Works
@@ -150,7 +150,7 @@ export function RewardsView() {
                   transition={reduce ? undefined : { duration: 4.8, repeat: Infinity, ease: "easeInOut", delay: index * 0.3 }}
                   className="flex items-center gap-1.5 rounded-2xl bg-white px-3 py-2 text-[11px] font-bold shadow-[0_8px_20px_rgba(80,50,0,0.08)]"
                 >
-                  <Icon size={14} className="text-[#e0a100]" /> {String(label)}
+                  <Icon size={14} className="text-[#e39a00]" /> {String(label)}
                 </motion.p>
               ))}
             </div>
@@ -162,7 +162,7 @@ export function RewardsView() {
               [Crown, "Exclusive Offers"],
             ].map(([Icon, label]) => (
               <p key={String(label)} className="flex items-center justify-center gap-2 rounded-2xl bg-white px-3 py-2.5 text-xs font-bold shadow-sm">
-                <Icon size={15} className="text-[#e0a100]" /> {String(label)}
+                <Icon size={15} className="text-[#e39a00]" /> {String(label)}
               </p>
             ))}
           </div>
@@ -207,7 +207,7 @@ export function RewardsView() {
               <h3 className="text-xl font-black">Sign in to see your points</h3>
               <p className="mt-2 max-w-xl text-sm leading-6 text-[#666]">Balances, savings and reward history stay on your account. This page will not show a sample balance.</p>
             </div>
-            <Link href="/login" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[#f6b423] px-5 py-3 text-sm font-bold sm:mt-0">Login to View Rewards</Link>
+            <Link href="/login" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[#f5b400] px-5 py-3 text-sm font-bold sm:mt-0">Login to View Rewards</Link>
           </div>
         ) : null}
       </section>
@@ -225,7 +225,7 @@ export function RewardsView() {
               <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#fff4cc] text-[#c48a00]"><Icon size={22} /></span>
               <h3 className="mt-3 font-black">{String(title)}</h3>
               <p className="mx-auto mt-1 max-w-[16rem] text-sm leading-6 text-[#666]">{String(body)}</p>
-              {index < 3 ? <span className="absolute -right-1 top-5 hidden text-2xl font-black text-[#f6b423] md:block" aria-hidden>›</span> : null}
+              {index < 3 ? <span className="absolute -right-1 top-5 hidden text-2xl font-black text-[#f5b400] md:block" aria-hidden>›</span> : null}
             </motion.li>
           ))}
         </ol>
@@ -260,7 +260,7 @@ export function RewardsView() {
             [Gift, "bg-[#fff1f4]", "Promotional activities", "Approved promotions can add bonus points. None are active.", "None active"] as const,
           ].map(([Icon, tone, title, body, detail], index) => (
             <motion.article key={String(title)} {...rise} transition={{ delay: reduce ? 0 : index * 0.05, duration: 0.4 }} whileHover={reduce ? undefined : { y: -3 }} className={`rounded-[22px] p-5 sm:col-span-1 lg:col-span-2 ${index > 2 ? "lg:col-span-3" : ""} ${tone}`}>
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#e0a100]"><Icon size={18} /></span>
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#e39a00]"><Icon size={18} /></span>
               <h3 className="mt-3 font-black">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-[#666]">{body}</p>
               {detail ? <p className="mt-3 text-xs font-bold uppercase tracking-wide text-[#8a6500]">{detail}</p> : null}
@@ -290,7 +290,7 @@ export function RewardsView() {
 
       <section className="rounded-[28px] bg-white p-6 shadow-[0_8px_24px_rgba(0,0,0,0.04)]">
         <h2 className="text-2xl font-black">Rewards FAQ</h2>
-        <div className="mt-2 divide-y divide-[#f3f3f3]">
+        <div className="mt-2 divide-y divide-[#eceef4]">
           {faqs.map(([question, answer], index) => {
             const active = open === index;
             return (
@@ -355,7 +355,7 @@ export function RewardsView() {
           <p className="mt-1 text-sm leading-6 text-[#4d4330]">Shop, collect reward points and enjoy bigger savings on KRACS.</p>
         </div>
         <motion.div whileHover={hover} whileTap={tap}>
-          <Link href="/" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1a1a1a] px-5 py-3 text-sm font-bold text-white"><ShoppingBag size={16} /> Shop & Earn Now</Link>
+          <Link href="/" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0b1a45] px-5 py-3 text-sm font-bold text-white"><ShoppingBag size={16} /> Shop & Earn Now</Link>
         </motion.div>
       </section>
       <p className="flex items-center gap-2 text-xs text-[#888]"><Clock3 size={14} /> Points, discounts and history on this page come from your KRACS account and the published reward settings.</p>

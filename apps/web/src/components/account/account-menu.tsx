@@ -98,13 +98,13 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
             transition={{ duration: 0.16 }}
             className="absolute right-0 top-full z-50 mt-2 w-[260px] overflow-hidden rounded-b-2xl rounded-t-xl border border-[#eee] bg-white text-[#333] shadow-[0_16px_40px_rgba(0,0,0,0.12)]"
           >
-            <div className="border-b border-[#f2f2f2] px-4 py-3">
+            <div className="border-b border-[#eceef4] px-4 py-3">
               <p className="text-sm font-bold">My Account</p>
               <p className="mt-0.5 text-xs text-[#777]">{formatPhone(profile.user.phone) || "No mobile number saved"}</p>
             </div>
             <div className="py-1">
               {items.map((item) => (
-                <Link key={item.label} href={item.href} role="menuitem" onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-[#fafafa]">
+                <Link key={item.label} href={item.href} role="menuitem" onClick={() => setOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-[#f5f6fa]">
                   <item.icon size={16} className="text-[#666]" />
                   {item.label}
                 </Link>
@@ -123,7 +123,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
             <p className="mt-1 text-sm text-[#666]">You can sign in again with the same account.</p>
             <div className="mt-4 flex justify-end gap-2">
               <button type="button" onClick={() => setConfirm(false)} className="rounded-full px-4 py-2 text-sm font-semibold">Cancel</button>
-              <button type="button" disabled={pending} onClick={logout} className="rounded-full bg-[#1a1a1a] px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{pending ? "Signing out…" : "Log out"}</button>
+              <button type="button" disabled={pending} onClick={logout} className="rounded-full bg-[#0b1a45] px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{pending ? "Signing out…" : "Log out"}</button>
             </div>
           </div>
         </div>

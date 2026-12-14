@@ -49,12 +49,12 @@ export function DealCategories({
             >
               <span
                 className={`grid h-16 w-16 place-items-center overflow-hidden rounded-2xl border-2 transition ${
-                  active ? "border-[#FFC107] bg-[#fff6cc] shadow-md" : "border-transparent bg-[#f4f5f7] hover:-translate-y-0.5 hover:shadow"
+                  active ? "border-[#ffc928] bg-[#fff6cc] shadow-md" : "border-transparent bg-[#f4f5f7] hover:-translate-y-0.5 hover:shadow"
                 }`}
               >
                 <Icon size={26} />
               </span>
-              <span className={`text-[11px] font-semibold leading-tight ${active ? "text-[#1a1a1a]" : "text-[#444]"}`}>{lane.label}</span>
+              <span className={`text-[11px] font-semibold leading-tight ${active ? "text-[#0b1a45]" : "text-[#444]"}`}>{lane.label}</span>
             </button>
           );
         })}

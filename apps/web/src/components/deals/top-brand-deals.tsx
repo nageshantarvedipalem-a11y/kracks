@@ -50,13 +50,13 @@ function BrandCard({ name, logo, offer, active, onClick }: { name: string; logo?
       aria-pressed={active}
       onClick={onClick}
       className={`w-[140px] shrink-0 rounded-2xl border bg-white px-3 py-4 text-center shadow-sm transition hover:-translate-y-0.5 ${
-        active ? "border-[#FFC107] bg-[#fff8e1]" : "border-[#f0f0f0]"
+        active ? "border-[#ffc928] bg-[#fff8e1]" : "border-[#eceef4]"
       }`}
     >
       <span className="mx-auto grid h-10 w-full place-items-center">
         {logo ? <img src={logo} alt="" className="h-8 max-w-[72px] object-contain" /> : <span className="text-lg font-black">{name.split(/[^A-Za-z]+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("")}</span>}
       </span>
-      <span className="mt-2 block truncate text-sm font-bold tracking-tight text-[#1a1a1a]">{name}</span>
+      <span className="mt-2 block truncate text-sm font-bold tracking-tight text-[#0b1a45]">{name}</span>
       <span className="mt-2 block text-xs font-semibold text-[#666]">{offer > 0 ? `Up to ${offer}% OFF` : "No listed deals"}</span>
     </button>
   );

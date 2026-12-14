@@ -16,7 +16,7 @@ export function FlashSaleBanner({ endsAt, onView }: { endsAt: string; onView: ()
         </div>
       </div>
       <CountdownTimer endsAt={endsAt} />
-      <button type="button" onClick={onView} className="shrink-0 rounded-full bg-[#FFC107] px-4 py-2.5 text-sm font-bold text-[#1a1a1a]">
+      <button type="button" onClick={onView} className="shrink-0 rounded-full bg-[#ffc928] px-4 py-2.5 text-sm font-bold text-[#0b1a45]">
         View All Flash Deals →
       </button>
     </section>

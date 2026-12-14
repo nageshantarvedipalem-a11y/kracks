@@ -30,7 +30,7 @@ export function ProductCard({
       <div className="mt-3 flex items-start justify-between gap-3">
         <div>
           <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted-foreground)]">{product.sellerName}</p>
-          <h3 className="mt-1 font-display text-xl leading-tight">{product.title}</h3>
+          <h3 className="mt-1 text-[15px] font-bold leading-snug text-[#1b2238]">{product.title}</h3>
         </div>
         <div className="text-right">
           <p className="font-medium">{inr(product.pricePaise)}</p>

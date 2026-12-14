@@ -74,8 +74,8 @@ function SlidePanel({ slide, active }: { slide: Slide; active: boolean }) {
   return (
     <div className="relative min-h-[430px] overflow-hidden">
       {/* Kitchen photo on the right, fading into navy on the left. */}
-      <div className="absolute inset-y-0 right-0 w-full lg:w-[62%]">
-        <img src={slide.image} alt="" className="h-full w-full object-cover" style={{ objectPosition: slide.focus ?? "center" }} />
+      <div className="absolute inset-y-0 right-0 w-full overflow-hidden lg:w-[62%]">
+        <img src={slide.image} alt="" className="kx-photo h-full w-full object-cover" style={{ objectPosition: slide.focus ?? "center" }} />
         <div
           className="absolute inset-0 hidden lg:block"
           style={{ background: "linear-gradient(90deg, #0b1a45 0%, rgba(11,26,69,0.7) 22%, rgba(11,26,69,0) 48%)" }}
@@ -91,11 +91,11 @@ function SlidePanel({ slide, active }: { slide: Slide; active: boolean }) {
             alt="KRACS, Kitchen Hacks • Life Hacks"
             width={560}
             height={375}
-            className="h-auto w-[240px] drop-shadow-[0_0_40px_rgba(255,190,40,0.3)] sm:w-[320px] lg:w-[330px] xl:w-[420px] 2xl:w-[460px]"
+            className="kx-logo h-auto w-[240px] drop-shadow-[0_0_40px_rgba(255,190,40,0.3)] sm:w-[320px] lg:w-[330px] xl:w-[420px] 2xl:w-[460px]"
           />
           <ul className="mt-4 hidden flex-wrap justify-center gap-x-5 gap-y-3 sm:flex xl:flex-nowrap">
             {perks.map((perk) => (
-              <li key={perk.label[0]} className="flex shrink-0 items-center gap-2 text-left">
+              <li key={perk.label[0]} className="kx-perk flex shrink-0 items-center gap-2 text-left" style={{ "--i": perks.indexOf(perk) } as React.CSSProperties}>
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-b from-[#ffd23f] to-[#e39a00] text-[#0b1a45]">
                   <perk.icon size={20} strokeWidth={2.4} />
                 </span>
@@ -110,7 +110,7 @@ function SlidePanel({ slide, active }: { slide: Slide; active: boolean }) {
           <Link
             href={slide.href}
             tabIndex={active ? 0 : -1}
-            className="mt-5 hidden items-center gap-2 rounded-full bg-gradient-to-b from-[#ffd23f] to-[#f5a800] px-10 py-3 text-lg font-extrabold text-[#0b1a45] shadow-[0_10px_30px_-8px_rgba(245,168,0,0.8)] transition-transform hover:-translate-y-0.5 lg:inline-flex"
+            className="kx-cta mt-5 hidden items-center gap-2 rounded-full bg-gradient-to-b from-[#ffd23f] to-[#f5a800] px-10 py-3 text-lg font-extrabold text-[#0b1a45] shadow-[0_10px_30px_-8px_rgba(245,168,0,0.8)] transition-transform hover:-translate-y-0.5 lg:inline-flex"
           >
             Shop Now <ChevronRight size={20} strokeWidth={3} />
           </Link>
@@ -119,11 +119,15 @@ function SlidePanel({ slide, active }: { slide: Slide; active: boolean }) {
         {/* Middle: headline over the photo's fade. */}
         <div className="text-center lg:text-left">
           <h2 className="text-[40px] font-black uppercase leading-[0.95] tracking-tight sm:text-[52px] lg:text-[46px] xl:text-[56px]">
-            <span className="block">{slide.kicker}</span>
-            <span className="block bg-gradient-to-b from-[#ffe27a] via-[#ffc928] to-[#e39a00] bg-clip-text text-transparent">{slide.title}</span>
-            <span className="block">{slide.tail}</span>
+            <span className="kx-line block">{slide.kicker}</span>
+            <span className="kx-line block" style={{ "--i": 1 } as React.CSSProperties}>
+              <span className="kx-headline-gold bg-gradient-to-b from-[#ffe27a] via-[#ffc928] to-[#e39a00] bg-clip-text text-transparent">{slide.title}</span>
+            </span>
+            <span className="kx-line block" style={{ "--i": 2 } as React.CSSProperties}>
+              {slide.tail}
+            </span>
           </h2>
-          <p className="mt-4 text-lg leading-snug text-white/90 sm:text-xl">
+          <p className="kx-line mt-4 text-lg leading-snug text-white/90 sm:text-xl" style={{ "--i": 3 } as React.CSSProperties}>
             {slide.body[0]}
             <br />
             {slide.body[1]}
@@ -131,7 +135,7 @@ function SlidePanel({ slide, active }: { slide: Slide; active: boolean }) {
           <Link
             href={slide.href}
             tabIndex={active ? 0 : -1}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#ffd23f] to-[#f5a800] px-8 py-3 text-lg font-extrabold text-[#0b1a45] shadow-[0_10px_30px_-8px_rgba(245,168,0,0.8)] lg:hidden"
+            className="kx-cta mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#ffd23f] to-[#f5a800] px-8 py-3 text-lg font-extrabold text-[#0b1a45] shadow-[0_10px_30px_-8px_rgba(245,168,0,0.8)] lg:hidden"
           >
             Shop Now <ChevronRight size={20} strokeWidth={3} />
           </Link>
@@ -159,23 +163,23 @@ export function HeroBanner() {
       aria-label="Featured"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative overflow-hidden bg-[#0b1a45] text-white"
+      className={`relative overflow-hidden bg-[#0b1a45] text-white ${paused ? "kx-paused" : ""}`}
     >
       {slides.map((slide, i) => (
         <div
           key={slide.key}
           aria-hidden={i !== index}
           aria-roledescription="slide"
-          className={`transition-opacity duration-700 ${i === index ? "relative opacity-100" : "pointer-events-none absolute inset-0 opacity-0"}`}
+          className={`kx-slide transition-opacity duration-700 ${i === index ? "is-active relative opacity-100" : "pointer-events-none absolute inset-0 opacity-0"}`}
         >
           <SlidePanel slide={slide} active={i === index} />
         </div>
       ))}
 
-      <button type="button" aria-label="Previous slide" onClick={() => go(-1)} className="absolute left-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-[#030a23]/70 text-white hover:bg-[#030a23] sm:grid">
+      <button type="button" aria-label="Previous slide" onClick={() => go(-1)} className="absolute left-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-[#030a23]/70 text-white transition-transform hover:scale-110 hover:bg-[#030a23] sm:grid">
         <ChevronLeft size={22} />
       </button>
-      <button type="button" aria-label="Next slide" onClick={() => go(1)} className="absolute right-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-[#030a23]/70 text-white hover:bg-[#030a23] sm:grid">
+      <button type="button" aria-label="Next slide" onClick={() => go(1)} className="absolute right-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-[#030a23]/70 text-white transition-transform hover:scale-110 hover:bg-[#030a23] sm:grid">
         <ChevronRight size={22} />
       </button>
       <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-2">
@@ -186,7 +190,7 @@ export function HeroBanner() {
             aria-label={`Show slide ${i + 1}`}
             aria-current={i === index}
             onClick={() => setIndex(i)}
-            className={`h-3 w-3 rounded-full transition-colors ${i === index ? "bg-[#ffc928]" : "bg-white/70"}`}
+            className="kx-dot h-3 w-3 rounded-full bg-white/70 hover:bg-white"
           />
         ))}
       </div>

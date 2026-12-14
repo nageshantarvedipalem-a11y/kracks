@@ -34,18 +34,18 @@ export function DealsHero({ maxOff, endsAt, onExplore }: { maxOff: number; endsA
           <motion.p {...rise(0.05)} className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#8a6500]">
             <Flame size={14} /> KRACS MEGA DEALS FESTIVAL
           </motion.p>
-          <motion.h1 {...rise(0.1)} className="mt-4 max-w-xl text-[2rem] font-black leading-[1.08] tracking-tight text-[#1a1a1a] sm:text-5xl">
+          <motion.h1 {...rise(0.1)} className="mt-4 max-w-xl text-[2rem] font-black leading-[1.08] tracking-tight text-[#0b1a45] sm:text-5xl">
             BIG DEALS. BIGGER <span className="box-decoration-clone bg-[#ffe14a] px-1">SAVINGS!</span>
           </motion.h1>
-          <motion.p {...rise(0.16)} className="mt-4 max-w-lg text-sm leading-6 text-[#5c5344] sm:text-base">
+          <motion.p {...rise(0.16)} className="mt-4 max-w-lg text-sm leading-6 text-[#5b6478] sm:text-base">
             Discover amazing offers, exclusive discounts and unbeatable deals across your favourite categories on KRACS.
           </motion.p>
           <motion.div {...rise(0.22)} className="mt-6 flex flex-wrap gap-3">
-            <motion.button type="button" onClick={onExplore} whileHover={hover} whileTap={tap} className="inline-flex min-h-11 items-center rounded-full bg-[#f6b423] px-5 py-3 text-sm font-bold text-[#1a1a1a]">
+            <motion.button type="button" onClick={onExplore} whileHover={hover} whileTap={tap} className="inline-flex min-h-11 items-center rounded-full bg-[#f5b400] px-5 py-3 text-sm font-bold text-[#0b1a45]">
               Explore Deals →
             </motion.button>
             <motion.div whileHover={hover} whileTap={tap}>
-              <Link href="/" className="inline-flex min-h-11 items-center rounded-full border border-[#ead9a4] bg-white px-5 py-3 text-sm font-bold text-[#1a1a1a]">
+              <Link href="/" className="inline-flex min-h-11 items-center rounded-full border border-[#ead9a4] bg-white px-5 py-3 text-sm font-bold text-[#0b1a45]">
                 Shop Now →
               </Link>
             </motion.div>
@@ -69,7 +69,7 @@ export function DealsHero({ maxOff, endsAt, onExplore }: { maxOff: number; endsA
                 transition={floatTransition(0.15)}
                 className="flex items-center gap-1.5 rounded-2xl bg-white px-3 py-2 text-[11px] font-bold shadow-[0_8px_20px_rgba(80,50,0,0.08)]"
               >
-                <BadgePercent size={14} className="text-[#e0a100]" /> Up to {maxOff}% off
+                <BadgePercent size={14} className="text-[#e39a00]" /> Up to {maxOff}% off
               </motion.p>
             ) : null}
             {limited ? (
@@ -78,7 +78,7 @@ export function DealsHero({ maxOff, endsAt, onExplore }: { maxOff: number; endsA
                 transition={floatTransition(0.35)}
                 className="ml-auto flex items-center gap-1.5 rounded-2xl bg-white px-3 py-2 text-[11px] font-bold shadow-[0_8px_20px_rgba(80,50,0,0.08)]"
               >
-                <Clock3 size={14} className="text-[#e0a100]" /> Limited Time Deals
+                <Clock3 size={14} className="text-[#e39a00]" /> Limited Time Deals
               </motion.p>
             ) : null}
           </div>
@@ -93,7 +93,7 @@ export function DealsHero({ maxOff, endsAt, onExplore }: { maxOff: number; endsA
             ) : null}
             {limited ? (
               <p className="flex items-center justify-center gap-2 rounded-2xl bg-white px-3 py-2.5 text-xs font-bold shadow-sm">
-                <Clock3 size={15} className="text-[#e0a100]" /> Limited Time Deals
+                <Clock3 size={15} className="text-[#e39a00]" /> Limited Time Deals
               </p>
             ) : null}
           </div>
