@@ -6,8 +6,20 @@ import { BadgeCheck, ChevronLeft, ChevronRight, Headset, IndianRupee, Truck } fr
 
 const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=80`;
 
-const slides = [
+type TextSlide = { kind: "text"; kicker: string; title: string; tail: string; body: [string, string]; href: string; image: string };
+/** Client artwork with its own text baked in: shown whole, never cropped. */
+type ArtSlide = { kind: "art"; title: string; alt: string; href: string; image: string };
+
+const slides: (TextSlide | ArtSlide)[] = [
   {
+    kind: "art",
+    title: "Happy Kitchen",
+    alt: "KRACS, Kitchen Hacks • Life Hacks: If the Kitchen is Happy, the Home is Happy.",
+    href: "/deals",
+    image: "/brand/banner-happy-kitchen.jpg",
+  },
+  {
+    kind: "text",
     kicker: "Smart",
     title: "Kitchen",
     tail: "Solutions",
@@ -16,6 +28,7 @@ const slides = [
     image: photo("photo-1556911220-bff31c812dba"),
   },
   {
+    kind: "text",
     kicker: "Clever",
     title: "Cooking",
     tail: "Tools",
@@ -24,6 +37,7 @@ const slides = [
     image: photo("photo-1590794056226-79ef3a8147e1"),
   },
   {
+    kind: "text",
     kicker: "Everyday",
     title: "Life Hacks",
     tail: "For Home",
@@ -60,7 +74,29 @@ export function HeroBanner() {
       onMouseLeave={() => setPaused(false)}
       className="relative overflow-hidden bg-[#0b1a45] text-white"
     >
-      {slides.map((slide, i) => (
+      {slides.map((slide, i) =>
+        slide.kind === "art" ? (
+          <div
+            key={slide.title}
+            aria-hidden={i !== index}
+            className={`min-h-[430px] overflow-hidden transition-opacity duration-700 ${i === index ? "relative opacity-100" : "pointer-events-none absolute inset-0 opacity-0"}`}
+          >
+            {/* Blurred copy fills the sides, so the artwork itself is never cropped. */}
+            <img src={slide.image} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl" />
+            <div className="absolute inset-0 bg-[#0b1a45]/40" />
+            <Link
+              href={slide.href}
+              tabIndex={i === index ? 0 : -1}
+              className="relative z-10 flex min-h-[430px] items-center justify-center px-4 py-6 sm:px-16"
+            >
+              <img
+                src={slide.image}
+                alt={slide.alt}
+                className="max-h-[400px] w-full max-w-[600px] rounded-2xl object-contain shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)]"
+              />
+            </Link>
+          </div>
+        ) : (
         <div
           key={slide.title}
           aria-hidden={i !== index}
@@ -72,16 +108,16 @@ export function HeroBanner() {
             <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, #0b1a45 0%, rgba(11,26,69,0.85) 22%, rgba(11,26,69,0.35) 55%, rgba(11,26,69,0) 80%)" }} />
           </div>
 
-          <div className="relative z-10 flex flex-col justify-center gap-6 px-6 py-10 sm:px-14 lg:flex-row lg:items-center lg:gap-10 lg:px-16">
-            <div className="hidden shrink-0 flex-col items-center sm:flex">
+          <div className="relative z-10 flex flex-col justify-center gap-6 px-6 py-10 sm:px-16 lg:col-span-2 lg:flex-row lg:items-center lg:justify-start lg:gap-10 lg:px-20">
+            <div className="hidden shrink-0 sm:block">
+              {/* Client mascot logo, transparent background; its tagline is part of the artwork. */}
               <img
-                src="/brand/kracs-logo.webp"
-                alt="KRACS"
-                className="h-36 w-36 rounded-[28px] shadow-[0_0_60px_rgba(255,190,40,0.45)] sm:h-44 sm:w-44"
+                src="/brand/kracs-mascot-logo.png"
+                alt="KRACS, Kitchen Hacks • Life Hacks"
+                width={560}
+                height={375}
+                className="h-auto w-[220px] drop-shadow-[0_0_30px_rgba(255,190,40,0.35)] xl:w-[250px]"
               />
-              <p className="mt-4 flex items-center gap-2 text-lg font-bold">
-                <span className="h-px w-6 bg-white/70" /> Kitchen Hacks • Life Hacks <span className="h-px w-6 bg-white/70" />
-              </p>
             </div>
             <div>
               <h2 className="text-[40px] font-black uppercase leading-[0.95] tracking-tight sm:text-[56px]">
@@ -104,7 +140,8 @@ export function HeroBanner() {
             </div>
           </div>
         </div>
-      ))}
+        ),
+      )}
 
       <ul className="relative z-10 mx-auto -mt-2 flex max-w-[1280px] flex-wrap gap-x-8 gap-y-3 px-6 pb-10 sm:px-14 lg:px-16">
         {perks.map((perk) => (
