@@ -1,16 +1,16 @@
 import Link from "next/link";
 
 /**
- * KRACS gold cart logo (client artwork, transparent background, in public/brand) with the tagline under it.
- * The cart already spells KRACS, so there is no separate wordmark.
+ * KRACS mascot logo (client artwork: the girl in the gold KRACS cart, transparent background, in public/brand)
+ * with the tagline under it. The cart already spells KRACS, so there is no separate wordmark.
  */
-export function BrandLogo({ className = "", size = 72, tagline = true }: { className?: string; size?: number; tagline?: boolean }) {
-  // Artwork is 440x290 (aspect 1.517).
-  const width = Math.round(size * 1.517);
+export function BrandLogo({ className = "", size = 76, tagline = true }: { className?: string; size?: number; tagline?: boolean }) {
+  // Artwork is 329x200 (aspect 1.645).
+  const width = Math.round(size * 1.645);
   return (
     <Link href="/" aria-label="KRACS home" className={`flex flex-col items-center ${className}`}>
       <img
-        src="/brand/kracs-cart-logo-header.png"
+        src="/brand/kracs-mascot-header.png"
         alt=""
         width={width}
         height={size}
