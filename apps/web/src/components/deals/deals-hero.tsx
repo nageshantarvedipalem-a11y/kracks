@@ -27,17 +27,17 @@ export function DealsHero({ maxOff, endsAt, onExplore }: { maxOff: number; endsA
       initial={reduce ? undefined : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="overflow-hidden rounded-[28px] bg-[linear-gradient(100deg,#fff6d4_0%,#ffe9a3_100%)]"
+      className="overflow-hidden rounded-[28px] bg-[linear-gradient(100deg,#0b1a45_0%,#2d4583_100%)]"
     >
       <div className="grid items-center gap-6 p-5 sm:p-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:p-10">
         <div>
-          <motion.p {...rise(0.05)} className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#8a6500]">
+          <motion.p {...rise(0.05)} className="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#ffd23f] ring-1 ring-inset ring-white/25">
             <Flame size={14} /> KRACS MEGA DEALS FESTIVAL
           </motion.p>
-          <motion.h1 {...rise(0.1)} className="mt-4 max-w-xl text-[2rem] font-black leading-[1.08] tracking-tight text-[#0b1a45] sm:text-5xl">
-            BIG DEALS. BIGGER <span className="box-decoration-clone bg-[#ffe14a] px-1">SAVINGS!</span>
+          <motion.h1 {...rise(0.1)} className="mt-4 max-w-xl text-[2rem] font-black leading-[1.08] tracking-tight text-white sm:text-5xl">
+            BIG DEALS. BIGGER <span className="box-decoration-clone bg-[#ffd23f] px-1 text-[#0b1a45]">SAVINGS!</span>
           </motion.h1>
-          <motion.p {...rise(0.16)} className="mt-4 max-w-lg text-sm leading-6 text-[#5b6478] sm:text-base">
+          <motion.p {...rise(0.16)} className="mt-4 max-w-lg text-sm leading-6 text-white/85 sm:text-base">
             Discover amazing offers, exclusive discounts and unbeatable deals across your favourite categories on KRACS.
           </motion.p>
           <motion.div {...rise(0.22)} className="mt-6 flex flex-wrap gap-3">
@@ -45,7 +45,7 @@ export function DealsHero({ maxOff, endsAt, onExplore }: { maxOff: number; endsA
               Explore Deals →
             </motion.button>
             <motion.div whileHover={hover} whileTap={tap}>
-              <Link href="/trending" className="inline-flex min-h-11 items-center rounded-full border border-[#ead9a4] bg-white px-5 py-3 text-sm font-bold text-[#0b1a45]">
+              <Link href="/trending" className="inline-flex min-h-11 items-center rounded-full border border-white/45 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10">
                 Trending Products →
               </Link>
             </motion.div>
@@ -72,18 +72,18 @@ export function DealsHero({ maxOff, endsAt, onExplore }: { maxOff: number; endsA
               <motion.p
                 animate={float(0.15, -5)}
                 transition={floatTransition(0.15)}
-                className="flex items-center gap-1.5 rounded-2xl bg-white px-3 py-2 text-[11px] font-bold shadow-[0_8px_20px_rgba(80,50,0,0.08)]"
+                className="flex items-center gap-1.5 rounded-2xl bg-white px-3 py-2 text-[11px] font-bold text-[#0b1a45] shadow-[0_8px_20px_rgba(3,10,35,0.35)]"
               >
-                <BadgePercent size={14} className="text-[#e39a00]" /> Up to {maxOff}% off
+                <BadgePercent size={14} className="text-[#f5b400]" /> Up to {maxOff}% off
               </motion.p>
             ) : null}
             {limited ? (
               <motion.p
                 animate={float(0.35, 5)}
                 transition={floatTransition(0.35)}
-                className="ml-auto flex items-center gap-1.5 rounded-2xl bg-white px-3 py-2 text-[11px] font-bold shadow-[0_8px_20px_rgba(80,50,0,0.08)]"
+                className="ml-auto flex items-center gap-1.5 rounded-2xl bg-white px-3 py-2 text-[11px] font-bold text-[#0b1a45] shadow-[0_8px_20px_rgba(3,10,35,0.35)]"
               >
-                <Clock3 size={14} className="text-[#e39a00]" /> Limited Time Deals
+                <Clock3 size={14} className="text-[#f5b400]" /> Limited Time Deals
               </motion.p>
             ) : null}
           </div>
@@ -93,12 +93,12 @@ export function DealsHero({ maxOff, endsAt, onExplore }: { maxOff: number; endsA
           <div className={`grid gap-2 lg:hidden ${maxOff > 0 && limited ? "sm:grid-cols-2" : ""}`}>
             {maxOff > 0 ? (
               <p className="flex items-center justify-center gap-2 rounded-2xl bg-white px-3 py-2.5 text-xs font-bold shadow-sm">
-                <span className="text-[#8a6500]">Up to {maxOff}% off</span>
+                <span className="text-[#0b1a45]">Up to {maxOff}% off</span>
               </p>
             ) : null}
             {limited ? (
-              <p className="flex items-center justify-center gap-2 rounded-2xl bg-white px-3 py-2.5 text-xs font-bold shadow-sm">
-                <Clock3 size={15} className="text-[#e39a00]" /> Limited Time Deals
+              <p className="flex items-center justify-center gap-2 rounded-2xl bg-white px-3 py-2.5 text-xs font-bold text-[#0b1a45] shadow-sm">
+                <Clock3 size={15} className="text-[#f5b400]" /> Limited Time Deals
               </p>
             ) : null}
           </div>
