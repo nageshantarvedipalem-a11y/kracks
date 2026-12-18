@@ -97,7 +97,10 @@ function ArtPanel({ slide, active, eager }: { slide: Slide; active: boolean; eag
         height={slide.size?.[1]}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
-        className="kx-photo absolute inset-y-0 right-0 h-full w-full object-cover lg:w-[64%] lg:object-contain lg:object-right"
+        // Cover, not contain: the artwork fills its half instead of letterboxing inside it. It is
+        // anchored to the top because the KRACS lockup and the tagline sit in the upper right, so a
+        // centred crop would slice them; what gets trimmed instead is the foot of the counter.
+        className="kx-photo absolute inset-y-0 right-0 h-full w-full object-cover object-top lg:w-[62%]"
       />
       {/* Blends the artwork's left edge into the navy on wide screens, and darkens it on narrow ones. */}
       <div

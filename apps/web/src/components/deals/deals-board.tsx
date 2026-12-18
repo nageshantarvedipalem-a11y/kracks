@@ -3,7 +3,6 @@
 import { useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Percent } from "lucide-react";
-import { DealCategories } from "@/components/deals/deal-categories";
 import { DealPriceFilters } from "@/components/deals/deal-price-filters";
 import { DealsHero } from "@/components/deals/deals-hero";
 import { DealsProductGrid } from "@/components/deals/deals-product-grid";
@@ -75,7 +74,6 @@ export function DealsBoard({ products, loading = false, error }: { products: Cat
       {/* The same row the home page and the category pages show. className is emptied because this
           page already supplies the 1280px gutter. */}
       <CategoryCircles heading="Shop by category" className="" />
-      <DealCategories lanes={DEAL_LANES} selected={lane} onSelect={(next) => update({ lane: next === "all" ? null : next })} />
 
       <section id="todays-deals" className="scroll-mt-28">
         <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
