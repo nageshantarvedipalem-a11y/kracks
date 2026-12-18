@@ -7,6 +7,7 @@ import { DealCategories } from "@/components/deals/deal-categories";
 import { DealPriceFilters } from "@/components/deals/deal-price-filters";
 import { DealsHero } from "@/components/deals/deals-hero";
 import { DealsProductGrid } from "@/components/deals/deals-product-grid";
+import { CategoryCircles } from "@/components/shop/home/category-circles";
 import { MarketplaceBenefits } from "@/components/deals/marketplace-benefits";
 import { PromotionalBanner } from "@/components/deals/promotional-banner";
 import { TopBrandDeals } from "@/components/deals/top-brand-deals";
@@ -71,6 +72,9 @@ export function DealsBoard({ products, loading = false, error }: { products: Cat
     // Same width and rhythm as the home page, Trending Products and the category pages.
     <div className="mx-auto max-w-[1280px] space-y-10 px-4 py-8">
       <DealsHero maxOff={maxDiscount(products)} endsAt="" onExplore={scrollToDeals} />
+      {/* The same row the home page and the category pages show. className is emptied because this
+          page already supplies the 1280px gutter. */}
+      <CategoryCircles heading="Shop by category" className="" />
       <DealCategories lanes={DEAL_LANES} selected={lane} onSelect={(next) => update({ lane: next === "all" ? null : next })} />
 
       <section id="todays-deals" className="scroll-mt-28">

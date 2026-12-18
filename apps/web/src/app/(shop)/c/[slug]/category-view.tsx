@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ChevronRight } from "lucide-react";
+import { CategoryCircles } from "@/components/shop/home/category-circles";
 import { ProductTile, type TileProduct } from "@/components/shop/home/product-tile";
 import { api } from "@/lib/api";
 import { useRouteParam } from "@/lib/route-param";
@@ -65,6 +66,12 @@ export function CategoryView() {
           ))}
         </div>
       ) : null}
+
+      {/* The same row the home and Offers pages carry. Here it also shows where you are: the tile
+          for this category stays lit, and the rest are one tap away. */}
+      <div className="mt-14 border-t border-[#e6e9f2] pt-10">
+        <CategoryCircles heading="Browse other categories" className="" />
+      </div>
     </div>
   );
 }

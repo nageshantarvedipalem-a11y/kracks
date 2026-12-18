@@ -28,11 +28,11 @@ export function DealCategories({
   return (
     <section id="deal-categories">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-xl font-extrabold">
-          <span className="text-[#F5B400]">⚡</span> Explore Deals by Category
+        <h2 className="flex items-center gap-2 text-xl font-extrabold text-[#0b1a45]">
+          <span className="text-[#F5B400]">⚡</span> Filter Deals by Category
         </h2>
         <button type="button" onClick={() => onSelect("all")} className="shrink-0 text-sm font-semibold text-[#666]">
-          View All Categories →
+          Clear filter →
         </button>
       </div>
       <div className="flex gap-4 overflow-x-auto pb-2">

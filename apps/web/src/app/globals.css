@@ -465,6 +465,33 @@ button:active:not(:disabled) {
   transition: opacity 0.3s ease;
 }
 
+/* A faint top highlight so ten photos from ten different shoots share one finish. */
+.kx-cat .kx-cat-gloss {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 42%);
+  box-shadow: inset 0 0 0 1px rgba(11, 26, 69, 0.09);
+  pointer-events: none;
+}
+
+/* The category you are on stays lit, so the row doubles as a position indicator. */
+.kx-cat[data-active] .kx-cat-ring {
+  opacity: 1;
+}
+
+.kx-cat[data-active] .kx-cat-photo {
+  box-shadow: 0 12px 26px -12px rgba(11, 26, 69, 0.55);
+}
+
+.kx-cat[data-active] .kx-cat-label {
+  color: #a97400;
+}
+
+.kx-cat[data-active] .kx-cat-label::after {
+  transform: scaleX(1);
+}
+
 .kx-cat .kx-cat-wrap {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -510,7 +537,7 @@ button:active:not(:disabled) {
   }
 
   .kx-cat:hover img {
-    transform: scale(1.18) rotate(-4deg);
+    transform: scale(1.08);
   }
 
   .kx-cat:hover .kx-cat-label {
