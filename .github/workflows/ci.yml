@@ -211,14 +211,23 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
         if: env.SITE_URL != ''
         run: |
+          # Wait for the condition this step actually requires ("db":true), not just "ok":true: on the
+          # first request after an upload the PHP API still has to run its migrations, so the database
+          # can be reported down for a while after the site answers. Up to 5 minutes.
+          body=""
+          for i in $(seq 1 30); do
+            body=$(curl -s --max-time 20 "$SITE_URL/api/v1/health") || true
+            echo "health (attempt $i): $body"
+            echo "$body" | grep -q '"db":true' && break
+            sleep 10
+          done
+          echo "$body" | grep -q '"db":true' || { echo "::error::$SITE_URL/api/v1/health did not report a working database after 5 minutes. Check api/config.php (DATABASE_URL) and the FTP folder."; exit 1; }
+          code=""
           for i in $(seq 1 10); do
-            body=$(curl -s "$SITE_URL/api/v1/health") || true
-            echo "health: $body"
-            echo "$body" | grep -q '"ok":true' && break
+            code=$(curl -s --max-time 20 -o /dev/null -w '%{http_code}' "$SITE_URL/")
+            echo "home page (attempt $i): $code"
+            [ "$code" = "200" ] && break
             sleep 6
           done
-          echo "$body" | grep -q '"db":true' || { echo "::error::$SITE_URL/api/v1/health did not report a working database. Check api/config.php (DATABASE_URL) and the FTP folder."; exit 1; }
-          code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/")
-          echo "home page: $code"
-          [ "$code" = "200" ]
-          curl -s "$SITE_URL/" | grep -q "<title>KRACS" || { echo "::error::The home page is not the KRACS shop. Is FTP_SERVER_DIR the site's public_html?"; exit 1; }
+          [ "$code" = "200" ] || { echo "::error::$SITE_URL/ returned $code, not 200."; exit 1; }
+          curl -s --max-time 20 "$SITE_URL/" | grep -q "<title>KRACS" || { echo "::error::The home page is not the KRACS shop. Is FTP_SERVER_DIR the site's public_html?"; exit 1; }
