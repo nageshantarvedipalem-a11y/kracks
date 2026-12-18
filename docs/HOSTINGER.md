@@ -55,6 +55,22 @@ For `DATABASE_URL`:
 - Use the database name, user and host shown under **hPanel → Databases → MySQL**. The host is usually `localhost`.
 - URL-encode special characters in the password: `@` → `%40`, `#` → `%23`, `:` → `%3A`, `/` → `%2F`, `%` → `%25`.
 
+**Signing in to the admin desk.** The demo catalogue ships without a platform admin on purpose:
+`scripts/build-php-demo.sh` deletes `admin@kracs.test` so a live shop never inherits an account whose
+password is published in this repository. A live site therefore has no admin until you add these two
+secrets:
+
+| Secret | Value |
+| --- | --- |
+| `ADMIN_EMAIL` | The email you want to sign in with, e.g. `you@your-domain`. |
+| `ADMIN_PASSWORD` | A password you choose. Nobody else should know it; it is never printed anywhere. |
+
+On the next deploy the first request creates that account as SUPER_ADMIN, or updates it if it already
+exists. The secret is the source of truth: the password is reapplied on every bootstrap and any lockout
+from failed sign-in attempts is cleared, so changing `ADMIN_PASSWORD` and redeploying is also how you
+recover if you are locked out. Sign in at `/login` → **Seller or staff sign in**. Optionally set an
+`ADMIN_NAME` variable for the name shown in the desk; it defaults to "Platform admin".
+
 Optional secrets: `MSG91_AUTH_KEY` and `MSG91_TEMPLATE_ID` (SMS login codes), plus `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET`.
 
 **Variables** (same page, Variables tab):

@@ -247,7 +247,16 @@ export function PhoneAuth({
       {step === "staff" ? (
         <form onSubmit={staffSignIn} className="mt-2">
           <h1 className="text-3xl font-black tracking-tight">Seller or staff sign in</h1>
-          <p className="mt-2 text-sm leading-6 text-[#5b6478]">Customers use a mobile code. Platform admin: admin@kracs.test. Seller: mira@kracs.test. Password Kracs@12345.</p>
+          <p className="mt-2 text-sm leading-6 text-[#5b6478]">Customers sign in with a mobile code. This form is for seller and staff accounts.</p>
+          {/* Dev builds only. A hostname check would still leave the password sitting in the
+              production bundle; this constant is substituted at build time, so the whole branch is
+              dropped from the deployed JavaScript. The live page used to hand any visitor a working
+              seller login. */}
+          {process.env.NODE_ENV !== "production" ? (
+            <p className="mt-2 rounded-xl bg-[#f5f6fa] px-3 py-2 text-xs leading-5 text-[#5b6478]">
+              Demo seed: admin@kracs.test · mira@kracs.test · password Kracs@12345
+            </p>
+          ) : null}
           <input value={email} onChange={(event) => setEmail(event.target.value)} type="email" autoComplete="username" placeholder="Email" className="mt-5 h-12 w-full rounded-2xl border border-[#ead9a4] px-3 outline-none focus:ring-2 focus:ring-[#f5b400]" />
           <input value={password} onChange={(event) => setPassword(event.target.value)} type="password" autoComplete="current-password" placeholder="Password" className="mt-3 h-12 w-full rounded-2xl border border-[#ead9a4] px-3 outline-none focus:ring-2 focus:ring-[#f5b400]" />
           {error ? <p className="mt-3 text-sm font-medium text-[#b42318]" role="alert">{error}</p> : null}

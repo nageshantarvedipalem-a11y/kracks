@@ -173,6 +173,9 @@ jobs:
           JWT_ACCESS_SECRET: ${{ secrets.JWT_ACCESS_SECRET }}
           BANK_ENCRYPTION_KEY: ${{ secrets.BANK_ENCRYPTION_KEY }}
           SEED_DEMO: ${{ vars.SEED_DEMO || 'false' }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          ADMIN_NAME: ${{ vars.ADMIN_NAME }}
           MSG91_AUTH_KEY: ${{ secrets.MSG91_AUTH_KEY }}
           MSG91_TEMPLATE_ID: ${{ secrets.MSG91_TEMPLATE_ID }}
           RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
@@ -188,7 +191,7 @@ jobs:
             exit 1
           fi
           php -r '
-            $keys = ["DATABASE_URL","JWT_ACCESS_SECRET","BANK_ENCRYPTION_KEY","SEED_DEMO","MSG91_AUTH_KEY","MSG91_TEMPLATE_ID","RAZORPAY_KEY_ID","RAZORPAY_KEY_SECRET","RAZORPAY_WEBHOOK_SECRET"];
+            $keys = ["DATABASE_URL","JWT_ACCESS_SECRET","BANK_ENCRYPTION_KEY","SEED_DEMO","ADMIN_EMAIL","ADMIN_PASSWORD","ADMIN_NAME","MSG91_AUTH_KEY","MSG91_TEMPLATE_ID","RAZORPAY_KEY_ID","RAZORPAY_KEY_SECRET","RAZORPAY_WEBHOOK_SECRET"];
             $config = ["APP_ENV" => "production"];
             foreach ($keys as $key) { $value = getenv($key); if ($value !== false && $value !== "") $config[$key] = $value; }
             file_put_contents("site/api/config.php", "<?php\n// Written by CI/CD from GitHub secrets. Do not edit on the server; it is replaced on every deploy.\nreturn " . var_export($config, true) . ";\n");

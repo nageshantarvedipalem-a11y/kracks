@@ -3,12 +3,13 @@
 //  1. applies apps/api/prisma/migrations/*/migration.sql in order, recorded in Prisma's own
 //     _prisma_migrations table (same checksums), so Prisma and PHP agree on what is applied;
 //  2. optionally loads the demo catalogue (demo.sql, built by CI) into an empty shop;
-//  3. inserts the rows the shop cannot work without (roles, permissions, settings, delivery rules, categories).
+//  3. inserts the rows the shop cannot work without (roles, permissions, settings, delivery rules, categories);
+//  4. creates the platform admin from ADMIN_EMAIL / ADMIN_PASSWORD, if those are configured.
 // Runs automatically on the first API request after a deploy, under a MySQL lock.
 
 declare(strict_types=1);
 
-const BOOTSTRAP_VERSION = 2;
+const BOOTSTRAP_VERSION = 3;
 
 final class Migrator
 {
@@ -16,7 +17,7 @@ final class Migrator
     {
         $names = self::migrationNames($migrationsDir);
         $wantDemo = Config::get('SEED_DEMO') === 'true' && $demoFile && is_file($demoFile);
-        $fingerprint = sha1(implode(',', $names) . '|' . BOOTSTRAP_VERSION . '|' . ($wantDemo ? 'demo' : ''));
+        $fingerprint = sha1(implode(',', $names) . '|' . BOOTSTRAP_VERSION . '|' . ($wantDemo ? 'demo' : '') . '|' . (Config::get('ADMIN_EMAIL') ?? ''));
         if (is_file($stateFile) && trim((string) file_get_contents($stateFile)) === $fingerprint) return;
 
         if ((int) Db::value("SELECT GET_LOCK('kracs_migrate', 60)") !== 1) fail(503, 'The shop is updating. Try again in a minute.');
@@ -28,6 +29,7 @@ final class Migrator
             }
             if ($wantDemo) self::loadDemo($demoFile);
             self::bootstrap();
+            self::ensureAdmin();
             @file_put_contents($stateFile, $fingerprint);
         } finally {
             Db::value("SELECT RELEASE_LOCK('kracs_migrate')");
@@ -90,6 +92,40 @@ final class Migrator
             foreach (split_sql((string) file_get_contents($file)) as $statement) Db::$pdo->exec($statement);
         } finally {
             Db::$pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
+        }
+    }
+
+    /**
+     * The platform admin. demo.sql deliberately ships without one: scripts/build-php-demo.sh deletes
+     * admin@kracs.test so a live shop never inherits an account whose password is printed in the
+     * README. A real site therefore has no way in until this runs, so the account comes from
+     * ADMIN_EMAIL / ADMIN_PASSWORD in api/config.php, which CI writes from repository secrets.
+     *
+     * The configured password is the source of truth: it is reapplied whenever this runs, and any
+     * lockout from failed attempts is cleared. Change the password by changing the secret.
+     */
+    private static function ensureAdmin(): void
+    {
+        $email = strtolower(trim((string) Config::get('ADMIN_EMAIL', '')));
+        $password = (string) Config::get('ADMIN_PASSWORD', '');
+        if ($email === '' || $password === '') return;
+
+        // Mirrors modules/auth.php so a hash made here verifies there. Older PHP builds without
+        // argon2 fall back to bcrypt, which password_verify() reads just as well.
+        $hash = defined('PASSWORD_ARGON2ID')
+            ? password_hash($password, PASSWORD_ARGON2ID, ['memory_cost' => 19456, 'time_cost' => 2, 'threads' => 1])
+            : password_hash($password, PASSWORD_DEFAULT);
+
+        $user = Db::find('User', ['email' => $email]);
+        if ($user) {
+            Db::update('User', ['id' => $user['id']], ['passwordHash' => $hash, 'failedAttempts' => 0, 'lockedUntil' => null]);
+        } else {
+            $user = Db::insert('User', ['name' => (string) Config::get('ADMIN_NAME', 'Platform admin'), 'email' => $email, 'passwordHash' => $hash]);
+        }
+
+        $role = Db::find('Role', ['name' => 'SUPER_ADMIN']);
+        if ($role && !Db::find('UserRole', ['userId' => $user['id'], 'roleId' => $role['id']])) {
+            Db::insert('UserRole', ['userId' => $user['id'], 'roleId' => $role['id']]);
         }
     }
 
