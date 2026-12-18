@@ -22,7 +22,7 @@ import { DEAL_LANES, DEAL_SORTS,
   type DealSort,
 } from "@/lib/deals";
 
-export function DealsBoard({ products, error }: { products: CatalogCard[]; error?: string }) {
+export function DealsBoard({ products, loading = false, error }: { products: CatalogCard[]; loading?: boolean; error?: string }) {
   const params = useSearchParams();
   const router = useRouter();
   const q = params.get("q") ?? "";
@@ -68,15 +68,16 @@ export function DealsBoard({ products, error }: { products: CatalogCard[]; error
   }, [products]);
 
   return (
-    <div className="mx-auto max-w-[1180px] space-y-8 px-4 py-5">
+    // Same width and rhythm as the home page, Trending Products and the category pages.
+    <div className="mx-auto max-w-[1280px] space-y-10 px-4 py-8">
       <DealsHero maxOff={maxDiscount(products)} endsAt="" onExplore={scrollToDeals} />
       <DealCategories lanes={DEAL_LANES} selected={lane} onSelect={(next) => update({ lane: next === "all" ? null : next })} />
 
       <section id="todays-deals" className="scroll-mt-28">
         <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <h2 className="flex items-center gap-2 text-xl font-extrabold">
+          <h2 className="flex items-center gap-2 text-xl font-extrabold text-[#0b1a45]">
             <Percent size={18} className="text-[#F5B400]" /> Today&apos;s Best Deals
-            <span className="text-sm font-semibold text-[#888]">{visible.length}</span>
+            {loading ? null : <span className="text-sm font-semibold text-[#888]">{visible.length}</span>}
           </h2>
           <div className="flex flex-wrap items-center gap-2">
             <DealPriceFilters filters={PRICE_FILTERS} selected={price} onSelect={(id) => update({ price: id === "all" ? null : id })} />
@@ -96,7 +97,7 @@ export function DealsBoard({ products, error }: { products: CatalogCard[]; error
         </div>
         {error ? <p className="rounded-2xl bg-white p-4 text-sm">{error}</p> : null}
         {q ? <p className="mb-3 text-sm text-[#666]">Showing deals for “{q}”.</p> : null}
-        <DealsProductGrid products={visible} onClear={() => router.replace("/deals", { scroll: false })} />
+        <DealsProductGrid products={visible} loading={loading} onClear={() => router.replace("/deals", { scroll: false })} />
       </section>
 
       <section className="grid gap-4 lg:grid-cols-2">

@@ -1,7 +1,8 @@
 import Link from "next/link";
 
-// Category pictures come from the client's homepage design (public/categories).
-const photo = (name: string) => `/categories/${name}.jpg`;
+// Category artwork is vector (public/categories/*.svg, drawn by scripts/gen-category-art.mjs), so the
+// circles stay sharp on high-density screens.
+const photo = (name: string) => `/categories/${name}.svg`;
 
 const categories = [
   { name: "Kitchen Organizers", href: "/c/kitchen-organizers", image: photo("kitchen-organizers") },
@@ -13,7 +14,7 @@ const categories = [
   { name: "Oil Dispensers", href: "/c/oil-dispensers", image: photo("oil-dispensers") },
   { name: "Sink Accessories", href: "/c/sink-accessories", image: photo("sink-accessories") },
   { name: "Kitchen Essentials", href: "/c/home-essentials", image: photo("kitchen-essentials") },
-  { name: "Trending Products", href: "/deals?sort=popular", image: photo("trending"), badge: "NEW" },
+  { name: "Trending Products", href: "/trending", image: photo("trending"), badge: "NEW" },
 ];
 
 export function CategoryCircles() {

@@ -1,18 +1,22 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { DealProductCard } from "@/components/deals/deal-product-card";
+import { ProductGrid } from "@/components/shop/product-grid";
 import type { CatalogCard } from "@/lib/deals";
 
+/**
+ * Offers renders the same card as the home page and Trending Products (see ProductGrid); only the
+ * empty state is different, because here it means "these filters matched nothing".
+ */
 export function DealsProductGrid({
   products,
+  loading = false,
   onClear,
 }: {
   products: CatalogCard[];
+  loading?: boolean;
   onClear: () => void;
 }) {
-  const reduce = useReducedMotion();
-  if (products.length === 0) {
+  if (!loading && products.length === 0) {
     return (
       <div className="rounded-2xl bg-white p-8 text-center shadow-sm">
         <p className="font-semibold">No deals match these filters.</p>
@@ -24,16 +28,5 @@ export function DealsProductGrid({
     );
   }
 
-  return (
-    <motion.div
-      className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6"
-      initial="hidden"
-      animate="show"
-      variants={{ show: { transition: { staggerChildren: reduce ? 0 : 0.05 } } }}
-    >
-      {products.map((product) => (
-        <DealProductCard key={product.id} product={product} />
-      ))}
-    </motion.div>
-  );
+  return <ProductGrid products={products} loading={loading} skeletons={12} />;
 }

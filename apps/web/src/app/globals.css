@@ -668,3 +668,42 @@ button:active:not(:disabled) {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Saving to the wishlist: a ring bursts from the button, a heart flies to the header icon, the icon pops. */
+.kx-fly-heart {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  line-height: 0;
+  filter: drop-shadow(0 6px 14px rgba(225, 29, 72, 0.45));
+}
+
+.kx-wish-burst {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #e11d48;
+  opacity: 0;
+  animation: kx-wish-burst 0.55s ease-out;
+}
+
+@keyframes kx-wish-burst {
+  0% { transform: scale(0.6); opacity: 0.85; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.kx-wish-hit {
+  animation: kx-wish-hit 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes kx-wish-hit {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); }
+  60% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kx-wish-burst,
+  .kx-wish-hit { animation: none; }
+}

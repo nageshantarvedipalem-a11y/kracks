@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="cooking-tools">
+  <defs>
+    <linearGradient id="bg-cooking-tools" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0" stop-color="#ffe9cf"/>
+      <stop offset="1" stop-color="#ffd0a0"/>
+    </linearGradient>
+    <linearGradient id="gold-cooking-tools" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#f5b400"/>
+    </linearGradient>
+    <clipPath id="disc-cooking-tools"><circle cx="256" cy="256" r="256"/></clipPath>
+  </defs>
+  <g clip-path="url(#disc-cooking-tools)">
+    <rect width="512" height="512" fill="url(#bg-cooking-tools)"/>
+    <ellipse cx="150" cy="86" rx="230" ry="150" fill="#ffffff" opacity="0.38"/>
+    <path d="M0 400c120 44 250 52 512 8v104H0z" fill="#0b1a45" opacity="0.06"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M168 296h176l-18 136a24 24 0 0 1-24 20h-92a24 24 0 0 1-24-20z" fill="url(#gold-cooking-tools)" stroke="#0b1a45" stroke-width="16"/>
+    <rect x="152" y="268" width="208" height="38" rx="18" fill="#ffffff" stroke="#0b1a45" stroke-width="16"/>
+    <path d="M212 268V140a26 26 0 0 1 52 0v26" stroke="#0b1a45" fill="none" stroke-width="16"/>
+    <path d="M212 166h52" stroke="#0b1a45" fill="none" stroke-width="16"/>
+    <path d="M300 268V112" stroke="#0b1a45" fill="none" stroke-width="16"/>
+    <path d="M300 112c-30 0-46 22-46 46s16 44 46 44 46-20 46-44-16-46-46-46z" fill="#2d4583" stroke="#0b1a45" stroke-width="16" transform="translate(0,-4) scale(1)"/>
+    <path d="M176 268V96" stroke="#0b1a45" fill="none" stroke-width="16"/>
+    <path d="M176 96c-22 10-34 34-34 58s12 42 34 50" stroke="#0b1a45" fill="none" stroke-width="16"/>
+    <path d="M176 96c22 10 34 34 34 58s-12 42-34 50" stroke="#0b1a45" fill="none" stroke-width="16"/>
+  </g>
+</svg>

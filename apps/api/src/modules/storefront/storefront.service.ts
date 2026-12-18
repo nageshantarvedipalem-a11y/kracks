@@ -71,16 +71,31 @@ export class StorefrontService {
   async wishlist(user: AuthUser) {
     const wishlist = await this.prisma.wishlist.findUnique({
       where: { customerId: user.customerId || "" },
-      include: { items: { include: { variant: { include: { product: { include: { images: true, seller: true } }, inventory: true } } } } },
+      include: {
+        items: {
+          include: {
+            variant: {
+              include: {
+                product: { include: { images: { orderBy: { sort: "asc" }, take: 1 }, seller: true, category: true, brand: true } },
+                inventory: true,
+              },
+            },
+          },
+        },
+      },
     });
+    // The wishlist page shows a full product card, so it needs the same fields as a catalogue card.
     return (wishlist?.items ?? []).map((item) => ({
       variantId: item.variantId,
       title: item.variant.product.title,
       slug: item.variant.product.slug,
       label: item.variant.label,
       pricePaise: item.variant.pricePaise,
+      mrpPaise: item.variant.mrpPaise,
       imageUrl: item.variant.product.images[0]?.url ?? null,
       sellerName: item.variant.product.seller.businessName,
+      categorySlug: item.variant.product.category.slug,
+      brand: item.variant.product.brand?.name ?? null,
       available: (item.variant.inventory?.onHand ?? 0) - (item.variant.inventory?.reserved ?? 0),
     }));
   }

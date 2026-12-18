@@ -6,6 +6,6 @@ export const shopMenu = [
   { name: "Storage Solutions", href: "/c/storage-solutions" },
   { name: "Home & Life Hacks", href: "/c/home-essentials" },
   { name: "Cleaning Essentials", href: "/c/cleaning-essentials" },
-  { name: "Trending Products", href: "/deals?sort=popular" },
+  { name: "Trending Products", href: "/trending" },
   { name: "Offers", href: "/deals" },
 ];

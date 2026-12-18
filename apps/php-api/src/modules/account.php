@@ -72,11 +72,15 @@ function register_account_routes(Router $r): void
 
     $r->get('/wishlist', function (Request $req) {
         $rows = Db::all(
-            'SELECT wi.variantId, p.title, p.slug, v.label, v.pricePaise, s.businessName, inv.onHand, inv.reserved,
+            'SELECT wi.variantId, p.title, p.slug, v.label, v.pricePaise, v.mrpPaise, s.businessName,
+                    c.slug AS categorySlug, b.name AS brandName, inv.onHand, inv.reserved,
                     (SELECT pi.url FROM `ProductImage` pi WHERE pi.productId = p.id ORDER BY pi.sort ASC LIMIT 1) AS imageUrl
              FROM `Wishlist` w JOIN `WishlistItem` wi ON wi.wishlistId = w.id
              JOIN `ProductVariant` v ON v.id = wi.variantId JOIN `Product` p ON p.id = v.productId
-             JOIN `Seller` s ON s.id = p.sellerId LEFT JOIN `Inventory` inv ON inv.variantId = v.id
+             JOIN `Seller` s ON s.id = p.sellerId
+             JOIN `Category` c ON c.id = p.categoryId
+             LEFT JOIN `Brand` b ON b.id = p.brandId
+             LEFT JOIN `Inventory` inv ON inv.variantId = v.id
              WHERE w.customerId = ?',
             [$req->user['customerId'] ?? ''],
         );
@@ -86,8 +90,11 @@ function register_account_routes(Router $r): void
             'slug' => $row['slug'],
             'label' => $row['label'],
             'pricePaise' => (int) $row['pricePaise'],
+            'mrpPaise' => (int) $row['mrpPaise'],
             'imageUrl' => $row['imageUrl'],
             'sellerName' => $row['businessName'],
+            'categorySlug' => $row['categorySlug'],
+            'brand' => $row['brandName'],
             'available' => (int) ($row['onHand'] ?? 0) - (int) ($row['reserved'] ?? 0),
         ], $rows);
     });

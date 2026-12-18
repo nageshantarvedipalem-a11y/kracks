@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="trending">
+  <defs>
+    <linearGradient id="bg-trending" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0" stop-color="#ffe3e3"/>
+      <stop offset="1" stop-color="#ffb9b9"/>
+    </linearGradient>
+    <linearGradient id="gold-trending" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#f5b400"/>
+    </linearGradient>
+    <clipPath id="disc-trending"><circle cx="256" cy="256" r="256"/></clipPath>
+  </defs>
+  <g clip-path="url(#disc-trending)">
+    <rect width="512" height="512" fill="url(#bg-trending)"/>
+    <ellipse cx="150" cy="86" rx="230" ry="150" fill="#ffffff" opacity="0.38"/>
+    <path d="M0 400c120 44 250 52 512 8v104H0z" fill="#0b1a45" opacity="0.06"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 372l84-92 62 52 66-98 76 56" stroke="#0b1a45" fill="none" stroke-width="24"/>
+    <path d="M318 290l74-6 6 74" stroke="#0b1a45" fill="none" stroke-width="24"/>
+    <path d="M256 118c36 34 54 62 54 84a54 54 0 0 1-108 0c0-22 18-50 54-84z" fill="url(#gold-trending)" stroke="#0b1a45" stroke-width="16"/>
+    <path d="M256 170c14 16 22 28 22 38a22 22 0 0 1-44 0c0-10 8-22 22-38z" fill="#e5262c" stroke="none"/>
+    <path d="M96 420h320" stroke="#0b1a45" fill="none" stroke-width="16"/>
+  </g>
+</svg>

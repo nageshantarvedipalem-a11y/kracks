@@ -43,7 +43,7 @@ export default function HomePage() {
         {error ? <p className="mx-auto max-w-[1280px] rounded-2xl bg-white px-4 py-3 text-sm">{error}</p> : null}
 
         <Reveal>
-          <ProductRow id="trending" title="Trending Products" href="/deals?sort=popular" products={trending} loading={!data && !error} />
+          <ProductRow id="trending" title="Trending Products" href="/trending" products={trending} loading={!data && !error} />
         </Reveal>
 
         {fresh.length > 0 ? (

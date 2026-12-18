@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="kitchen-organizers">
+  <defs>
+    <linearGradient id="bg-kitchen-organizers" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0" stop-color="#fff3d2"/>
+      <stop offset="1" stop-color="#ffe2a3"/>
+    </linearGradient>
+    <linearGradient id="gold-kitchen-organizers" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#f5b400"/>
+    </linearGradient>
+    <clipPath id="disc-kitchen-organizers"><circle cx="256" cy="256" r="256"/></clipPath>
+  </defs>
+  <g clip-path="url(#disc-kitchen-organizers)">
+    <rect width="512" height="512" fill="url(#bg-kitchen-organizers)"/>
+    <ellipse cx="150" cy="86" rx="230" ry="150" fill="#ffffff" opacity="0.38"/>
+    <path d="M0 400c120 44 250 52 512 8v104H0z" fill="#0b1a45" opacity="0.06"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="96" y="132" width="320" height="252" rx="20" stroke="#0b1a45" fill="none" stroke-width="16"/>
+    <line x1="96" y1="258" x2="416" y2="258" stroke="#0b1a45" fill="none" stroke-width="16"/>
+    <rect x="130" y="166" width="68" height="76" rx="12" fill="url(#gold-kitchen-organizers)" stroke="#0b1a45" stroke-width="16"/>
+    <rect x="222" y="178" width="68" height="64" rx="12" fill="#ffffff" stroke="#0b1a45" stroke-width="16"/>
+    <rect x="314" y="160" width="68" height="82" rx="12" fill="#2d4583" stroke="#0b1a45" stroke-width="16"/>
+    <rect x="130" y="292" width="110" height="58" rx="12" fill="#ffffff" stroke="#0b1a45" stroke-width="16"/>
+    <rect x="264" y="292" width="118" height="58" rx="12" fill="url(#gold-kitchen-organizers)" stroke="#0b1a45" stroke-width="16"/>
+    <line x1="140" y1="384" x2="140" y2="420" stroke="#0b1a45" fill="none" stroke-width="16"/>
+    <line x1="372" y1="384" x2="372" y2="420" stroke="#0b1a45" fill="none" stroke-width="16"/>
+  </g>
+</svg>

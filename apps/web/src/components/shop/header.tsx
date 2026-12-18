@@ -172,13 +172,15 @@ export function Header() {
 
         <nav className="ml-auto flex items-center gap-1 sm:gap-3 md:ml-0">
           {auth === "in" ? (
-            <span className="[&_*]:!text-white"><AccountMenu compact /></span>
+            <AccountMenu compact />
           ) : (
-            <HeaderIcon label="Login / Signup" onClick={() => void openPrivate("/account", shoppingCopy.login)}>
+            // A real link to /account, which shows the sign-in form in full. It used to only open a
+            // dialog, so there was no visible login if that did not appear.
+            <HeaderIcon label="Login / Signup" href="/account">
               <UserRound size={24} />
             </HeaderIcon>
           )}
-          <HeaderIcon label="Wishlist" href="/wishlist" onClick={(event) => guardPrivate(event, "/wishlist", shoppingCopy.wishlist)}>
+          <HeaderIcon label="Wishlist" href="/wishlist" data-wishlist-target onClick={(event) => guardPrivate(event, "/wishlist", shoppingCopy.wishlist)}>
             <Heart size={24} />
           </HeaderIcon>
           <HeaderIcon label="Cart" href="/cart" onClick={(event) => guardPrivate(event, "/cart", shoppingCopy.cartPage)}>
@@ -245,12 +247,13 @@ function HeaderIcon({
   href,
   onClick,
   children,
+  ...rest
 }: {
   label: string;
   href?: string;
   onClick?: (event: React.MouseEvent) => void;
   children: React.ReactNode;
-}) {
+} & Record<string, unknown>) {
   const className = "kx-icon flex min-w-11 flex-col items-center gap-1 rounded-xl px-2 py-1 text-[13px] font-medium text-white/95 hover:text-[#ffc928]";
   const content = (
     <>
@@ -260,13 +263,13 @@ function HeaderIcon({
   );
   if (href) {
     return (
-      <Link href={href} onClick={onClick} aria-label={label} className={className}>
+      <Link href={href} onClick={onClick} aria-label={label} className={className} {...rest}>
         {content}
       </Link>
     );
   }
   return (
-    <button type="button" onClick={onClick} aria-label={label} className={className}>
+    <button type="button" onClick={onClick} aria-label={label} className={className} {...rest}>
       {content}
     </button>
   );

@@ -84,9 +84,20 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
 
   return (
     <div ref={root} className="relative">
-      <button type="button" aria-expanded={open} aria-haspopup="menu" onClick={toggle} className={compact ? "grid h-10 w-10 place-items-center" : "flex flex-col items-center gap-1 text-[13px] font-medium text-[#3a3a3a]"}>
-        <UserRound size={compact ? 20 : 18} />
-        {compact ? <span className="sr-only">My Account</span> : "My Account"}
+      {/* compact = the shop header, where this sits next to Wishlist and Cart and must match them. */}
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        onClick={toggle}
+        className={
+          compact
+            ? "kx-icon flex min-w-11 flex-col items-center gap-1 rounded-xl px-2 py-1 text-[13px] font-medium text-white/95 hover:text-[#ffc928]"
+            : "flex flex-col items-center gap-1 text-[13px] font-medium text-[#3a3a3a]"
+        }
+      >
+        <UserRound size={compact ? 24 : 18} />
+        {compact ? <span className="hidden whitespace-nowrap sm:block">Account</span> : "My Account"}
       </button>
       <AnimatePresence>
         {open && profile ? (

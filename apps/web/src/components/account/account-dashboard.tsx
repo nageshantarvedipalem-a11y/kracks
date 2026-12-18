@@ -6,8 +6,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { FileText, Gift, Lock, LogOut, MapPin, Package, Shield } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { formatPhone } from "@/components/account/account-menu";
+import { PhoneAuth } from "@/components/auth/phone-auth";
 import { api } from "@/lib/api";
 import { inr, titleCase } from "@/lib/format";
+import { markSignedIn } from "@/lib/shopping";
 
 type Tab = "orders" | "addresses" | "prescriptions" | "gifts" | "privacy";
 
@@ -64,16 +66,27 @@ export function AccountDashboard() {
   const [account, setAccount] = useState<Account | null>(null);
   const [orders, setOrders] = useState<OrderRow[]>([]);
   const [error, setError] = useState("");
+  const [needsLogin, setNeedsLogin] = useState(false);
   const [confirmLogout, setConfirmLogout] = useState(false);
   const [pending, setPending] = useState(false);
 
   function load() {
+    setError("");
     Promise.all([api<Account>("/account"), api<OrderRow[]>("/orders")])
       .then(([profile, rows]) => {
+        setNeedsLogin(false);
         setAccount(profile);
         setOrders(rows);
       })
-      .catch((caught) => setError(caught instanceof Error ? caught.message : "Sign in to see your account."));
+      .catch((caught) => {
+        // Not signed in is the ordinary case here, not an error: show the sign-in form itself.
+        const status = caught && typeof caught === "object" && "status" in caught ? Number(caught.status) : 0;
+        if (status === 401 || status === 403 || status === 404) {
+          setNeedsLogin(true);
+          return;
+        }
+        setError(caught instanceof Error ? caught.message : "Your account could not be loaded.");
+      });
   }
 
   useEffect(load, []);
@@ -92,11 +105,63 @@ export function AccountDashboard() {
     }
   }
 
+  if (needsLogin) {
+    return (
+      <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,460px)] lg:items-start">
+        <section className="rounded-3xl bg-gradient-to-br from-[#0b1a45] to-[#23408f] p-8 text-white">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15">
+            <Lock size={22} />
+          </span>
+          <h1 className="mt-4 text-[28px] font-black leading-tight sm:text-[34px]">Sign in to your KRACS account</h1>
+          <p className="mt-3 max-w-md text-sm leading-6 text-white/85">
+            Enter your mobile number and we will send you a one-time code. No password to remember.
+          </p>
+          <ul className="mt-6 space-y-2.5 text-sm text-white/90">
+            {[
+              { icon: Package, text: "Track every order and its sellers" },
+              { icon: MapPin, text: "Save delivery addresses for faster checkout" },
+              { icon: Gift, text: "Use your rewards, coupons and gift cards" },
+            ].map((row) => (
+              <li key={row.text} className="flex items-center gap-3">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#ffd23f] text-[#0b1a45]">
+                  <row.icon size={16} />
+                </span>
+                {row.text}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-xs text-white/70">
+            Seller or staff?{" "}
+            <Link href="/login?next=/seller" className="font-bold underline">
+              Sign in with email
+            </Link>
+          </p>
+        </section>
+
+        <section className="rounded-3xl bg-white p-6 shadow-[0_18px_50px_rgba(80,60,0,0.08)] sm:p-8">
+          <h2 className="text-xl font-black text-[#0b1a45]">Login or create your account</h2>
+          <p className="mt-1 text-sm text-[#5b6478]">It takes less than a minute.</p>
+          <div className="mt-5">
+            <PhoneAuth
+              embedded
+              onSuccess={() => {
+                markSignedIn();
+                load();
+              }}
+            />
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   if (error) {
     return (
       <div className="rounded-3xl bg-white p-8 shadow-sm">
-        <p>{error}</p>
-        <Link href="/login" className="mt-3 inline-flex rounded-full bg-[#ffc928] px-4 py-2 text-sm font-bold">Sign in</Link>
+        <p className="font-semibold text-[#0b1a45]">{error}</p>
+        <button type="button" onClick={load} className="mt-3 inline-flex rounded-full bg-[#ffc928] px-4 py-2 text-sm font-bold">
+          Try again
+        </button>
       </div>
     );
   }

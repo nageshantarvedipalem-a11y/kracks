@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="oil-dispensers">
+  <defs>
+    <linearGradient id="bg-oil-dispensers" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0" stop-color="#fff7cf"/>
+      <stop offset="1" stop-color="#ffe793"/>
+    </linearGradient>
+    <linearGradient id="gold-oil-dispensers" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#f5b400"/>
+    </linearGradient>
+    <clipPath id="disc-oil-dispensers"><circle cx="256" cy="256" r="256"/></clipPath>
+  </defs>
+  <g clip-path="url(#disc-oil-dispensers)">
+    <rect width="512" height="512" fill="url(#bg-oil-dispensers)"/>
+    <ellipse cx="150" cy="86" rx="230" ry="150" fill="#ffffff" opacity="0.38"/>
+    <path d="M0 400c120 44 250 52 512 8v104H0z" fill="#0b1a45" opacity="0.06"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M212 170h88v58l44 72a56 56 0 0 1 9 31v83a28 28 0 0 1-28 28H187a28 28 0 0 1-28-28v-83a56 56 0 0 1 9-31l44-72z" fill="#ffffff" stroke="#0b1a45" stroke-width="16"/>
+    <path d="M163 318h186v94a28 28 0 0 1-28 28H191a28 28 0 0 1-28-28z" fill="url(#gold-oil-dispensers)" stroke="none"/>
+    <path d="M163 318h186" stroke="#0b1a45" fill="none" stroke-width="16"/>
+    <rect x="206" y="124" width="100" height="48" rx="16" fill="#2d4583" stroke="#0b1a45" stroke-width="16"/>
+    <path d="M306 148h42a26 26 0 0 1 26 26v26" stroke="#0b1a45" fill="none" stroke-width="16"/>
+    <path d="M374 212c-9 12-14 22-14 30a14 14 0 0 0 28 0c0-8-5-18-14-30z" fill="#f5b400" stroke="none"/>
+    <path d="M212 170h88" stroke="#0b1a45" fill="none" stroke-width="16"/>
+  </g>
+</svg>

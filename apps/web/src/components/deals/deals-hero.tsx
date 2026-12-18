@@ -45,8 +45,8 @@ export function DealsHero({ maxOff, endsAt, onExplore }: { maxOff: number; endsA
               Explore Deals →
             </motion.button>
             <motion.div whileHover={hover} whileTap={tap}>
-              <Link href="/" className="inline-flex min-h-11 items-center rounded-full border border-[#ead9a4] bg-white px-5 py-3 text-sm font-bold text-[#0b1a45]">
-                Shop Now →
+              <Link href="/trending" className="inline-flex min-h-11 items-center rounded-full border border-[#ead9a4] bg-white px-5 py-3 text-sm font-bold text-[#0b1a45]">
+                Trending Products →
               </Link>
             </motion.div>
           </motion.div>
@@ -55,8 +55,13 @@ export function DealsHero({ maxOff, endsAt, onExplore }: { maxOff: number; endsA
         <div className="relative mx-auto h-[250px] w-full max-w-md sm:h-[320px]">
           <div className="absolute inset-0 overflow-hidden">
             <motion.img
-              src="https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=900&q=80"
-              alt="Enamel casserole on a kitchen counter"
+              // A local, full-resolution photo: the page no longer waits on an image from another site.
+              src="/brand/hero-cooking-tools.jpg"
+              width={1200}
+              height={760}
+              loading="eager"
+              decoding="async"
+              alt="Kitchen tools and cookware on a counter"
               className="h-full w-full rounded-[32px] object-cover shadow-[0_20px_50px_-20px_rgba(11,26,69,0.5)]"
               animate={float(0, -8)}
               transition={floatTransition(0)}
