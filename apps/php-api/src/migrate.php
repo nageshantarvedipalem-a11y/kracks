@@ -127,14 +127,14 @@ final class Migrator
         $img = fn (string $id) => "https://images.unsplash.com/$id?auto=format&fit=crop&w=1400&q=80";
         // KRACS is kitchen-only: the nine categories of the shop menu (same slugs as apps/api/prisma/seed.ts).
         $categories = [
-            ['name' => 'Kitchen Organizers', 'slug' => 'kitchen-organizers', 'imageUrl' => $img('photo-1556910096-6f5e72db6803'), 'commissionRateBps' => 1000],
-            ['name' => 'Cooking Tools', 'slug' => 'cooking-tools', 'imageUrl' => $img('photo-1590794056226-79ef3a8147e1'), 'commissionRateBps' => 1000],
-            ['name' => 'Storage Solutions', 'slug' => 'storage-solutions', 'imageUrl' => $img('photo-1595246140625-573b715d11dc'), 'commissionRateBps' => 1000],
+            ['name' => 'Kitchen Organizers', 'slug' => 'kitchen-organizers', 'imageUrl' => $img('photo-1786413847287-b746f56cd1af'), 'commissionRateBps' => 1000],
+            ['name' => 'Cooking Tools', 'slug' => 'cooking-tools', 'imageUrl' => $img('photo-1593618998160-e34014e67546'), 'commissionRateBps' => 1000],
+            ['name' => 'Storage Solutions', 'slug' => 'storage-solutions', 'imageUrl' => $img('photo-1621318551436-68573392fd5c'), 'commissionRateBps' => 1000],
             ['name' => 'Cleaning Essentials', 'slug' => 'cleaning-essentials', 'imageUrl' => $img('photo-1563453392212-326f5e854473'), 'commissionRateBps' => 1000],
             ['name' => 'Food Choppers', 'slug' => 'food-choppers', 'imageUrl' => $img('photo-1620706857370-e1b9770e8bb1'), 'commissionRateBps' => 1000],
             ['name' => 'Spice Racks', 'slug' => 'spice-racks', 'imageUrl' => $img('photo-1596040033229-a9821ebd058d'), 'commissionRateBps' => 1000],
-            ['name' => 'Oil Dispensers', 'slug' => 'oil-dispensers', 'imageUrl' => $img('photo-1528740561666-dc2479dc08ab'), 'commissionRateBps' => 1000],
-            ['name' => 'Sink Accessories', 'slug' => 'sink-accessories', 'imageUrl' => $img('photo-1595515106969-1ce29566ff1c'), 'commissionRateBps' => 1000],
+            ['name' => 'Oil Dispensers', 'slug' => 'oil-dispensers', 'imageUrl' => $img('photo-1552592074-ea7a91b851b3'), 'commissionRateBps' => 1000],
+            ['name' => 'Sink Accessories', 'slug' => 'sink-accessories', 'imageUrl' => $img('photo-1780930425732-6fe2d9de072f'), 'commissionRateBps' => 1000],
             ['name' => 'Kitchen Essentials', 'slug' => 'home-essentials', 'imageUrl' => $img('photo-1633536705119-bcc37bf6c84e'), 'commissionRateBps' => 1000],
         ];
         foreach ($categories as $category) {

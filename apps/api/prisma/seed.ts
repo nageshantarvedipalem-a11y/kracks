@@ -131,14 +131,14 @@ async function main() {
     },
   });
   const kitchenCategories = [
-    { name: "Kitchen Organizers", slug: "kitchen-organizers", image: "photo-1556910096-6f5e72db6803" },
-    { name: "Cooking Tools", slug: "cooking-tools", image: "photo-1590794056226-79ef3a8147e1" },
-    { name: "Storage Solutions", slug: "storage-solutions", image: "photo-1595246140625-573b715d11dc" },
+    { name: "Kitchen Organizers", slug: "kitchen-organizers", image: "photo-1786413847287-b746f56cd1af" },
+    { name: "Cooking Tools", slug: "cooking-tools", image: "photo-1593618998160-e34014e67546" },
+    { name: "Storage Solutions", slug: "storage-solutions", image: "photo-1621318551436-68573392fd5c" },
     { name: "Cleaning Essentials", slug: "cleaning-essentials", image: "photo-1563453392212-326f5e854473" },
     { name: "Food Choppers", slug: "food-choppers", image: "photo-1620706857370-e1b9770e8bb1" },
     { name: "Spice Racks", slug: "spice-racks", image: "photo-1596040033229-a9821ebd058d" },
-    { name: "Oil Dispensers", slug: "oil-dispensers", image: "photo-1528740561666-dc2479dc08ab" },
-    { name: "Sink Accessories", slug: "sink-accessories", image: "photo-1595515106969-1ce29566ff1c" },
+    { name: "Oil Dispensers", slug: "oil-dispensers", image: "photo-1552592074-ea7a91b851b3" },
+    { name: "Sink Accessories", slug: "sink-accessories", image: "photo-1780930425732-6fe2d9de072f" },
     { name: "Kitchen Essentials", slug: "home-essentials", image: "photo-1633536705119-bcc37bf6c84e" },
   ];
   const cat: Record<string, string> = {};
