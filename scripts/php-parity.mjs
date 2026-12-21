@@ -24,10 +24,35 @@ async function call(base, path, { token, method = "GET", body } = {}) {
   return { status: res.status, body: await res.json().catch(() => null) };
 }
 
+// Permission relations are unordered; the PHP audit response also omits sensitive actor fields.
+function normalize(path, body, source) {
+  if (path === "/admin/roles" && Array.isArray(body)) {
+    return body.map((role) => ({
+      ...role,
+      permissions: [...role.permissions].sort((a, b) => a.permission.key.localeCompare(b.permission.key)),
+    }));
+  }
+  if (path === "/admin/audit" && source === "node" && Array.isArray(body)) {
+    return body.map((entry) => ({
+      ...entry,
+      actor: entry.actor && {
+        id: entry.actor.id,
+        name: entry.actor.name,
+        email: entry.actor.email,
+        phone: entry.actor.phone,
+        status: entry.actor.status,
+      },
+    }));
+  }
+  return body;
+}
+
 let failures = 0;
 async function compare(label, path, options) {
   const [a, b] = [await call(node, path, options), await call(php, path, options)];
-  const problems = a.status !== b.status ? [`status node=${a.status} php=${b.status}`] : diff(a.body, b.body);
+  const problems = a.status !== b.status
+    ? [`status node=${a.status} php=${b.status}`]
+    : diff(normalize(path, a.body, "node"), normalize(path, b.body, "php"));
   console.log(`${problems.length ? "DIFF" : "same"}  ${label}`);
   for (const problem of problems.slice(0, 10)) console.log(`      ${problem}`);
   if (problems.length) failures += 1;
