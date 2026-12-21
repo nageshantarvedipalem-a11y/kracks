@@ -24,10 +24,35 @@ async function call(base, path, { token, method = "GET", body } = {}) {
   return { status: res.status, body: await res.json().catch(() => null) };
 }
 
+// Permission relations are unordered; the PHP audit response also omits sensitive actor fields.
+function normalize(path, body, source) {
+  if (path === "/admin/roles" && Array.isArray(body)) {
+    return body.map((role) => ({
+      ...role,
+      permissions: [...role.permissions].sort((a, b) => a.permission.key.localeCompare(b.permission.key)),
+    }));
+  }
+  if (path === "/admin/audit" && source === "node" && Array.isArray(body)) {
+    return body.map((entry) => ({
+      ...entry,
+      actor: entry.actor && {
+        id: entry.actor.id,
+        name: entry.actor.name,
+        email: entry.actor.email,
+        phone: entry.actor.phone,
+        status: entry.actor.status,
+      },
+    }));
+  }
+  return body;
+}
+
 let failures = 0;
 async function compare(label, path, options) {
   const [a, b] = [await call(node, path, options), await call(php, path, options)];
-  const problems = a.status !== b.status ? [`status node=${a.status} php=${b.status}`] : diff(a.body, b.body);
+  const problems = a.status !== b.status
+    ? [`status node=${a.status} php=${b.status}`]
+    : diff(normalize(path, a.body, "node"), normalize(path, b.body, "php"));
   console.log(`${problems.length ? "DIFF" : "same"}  ${label}`);
   for (const problem of problems.slice(0, 10)) console.log(`      ${problem}`);
   if (problems.length) failures += 1;
@@ -55,6 +80,27 @@ const token = login.body.accessToken;
 for (const path of ["/auth/me", "/cart", "/account", "/orders", "/wishlist", "/notifications"]) {
   await compare(`GET ${path} (signed in)`, path, { token });
 }
+
+// The admin desk. Every page of it reads one of these, so a difference here is a broken page.
+// Checked before the cart is touched below, so both APIs see the same orders.
+const adminLogin = await call(php, "/auth/login", { method: "POST", body: { email: "admin@kracs.test", password: "Kracs@12345" } });
+if (adminLogin.status !== 201) {
+  console.log(`FAIL  PHP admin login returned ${adminLogin.status}: ${JSON.stringify(adminLogin.body)}`);
+  process.exit(1);
+}
+const adminToken = adminLogin.body.accessToken;
+for (const path of [
+  "/admin/overview", "/admin/overview?from=2020-01-01&to=2020-01-31",
+  "/admin/sellers", "/admin/customers", "/admin/products", "/admin/inventory", "/admin/orders",
+  "/admin/categories", "/admin/tickets", "/admin/delivery-rules", "/admin/coupons",
+  "/admin/rewards", "/admin/buy-later", "/admin/payments", "/admin/announcements",
+  "/admin/reviews", "/admin/referrals", "/admin/referral-codes", "/admin/roles", "/admin/audit",
+  "/admin/search?q=kn", "/admin/search?q=a",
+]) {
+  await compare(`GET ${path} (admin)`, path, { token: adminToken });
+}
+// The desk is staff-only: a customer token must be refused the same way by both.
+await compare("GET /admin/overview (as customer)", "/admin/overview", { token });
 
 // Put something in the cart through PHP, then both must price it identically.
 const variantId = (await call(node, `/products/${slug}`)).body.variants[0].id;

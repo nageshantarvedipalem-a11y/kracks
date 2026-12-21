@@ -38,6 +38,7 @@ try {
     register_cart_routes($router);
     register_checkout_routes($router);
     register_account_routes($router);
+    register_admin_routes($router);
     register_pending_routes($router);
     Db::connect();
     $migrations = is_dir($root . '/migrations') ? $root . '/migrations' : dirname($root) . '/api/prisma/migrations';
