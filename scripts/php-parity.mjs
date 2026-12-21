@@ -56,6 +56,27 @@ for (const path of ["/auth/me", "/cart", "/account", "/orders", "/wishlist", "/n
   await compare(`GET ${path} (signed in)`, path, { token });
 }
 
+// The admin desk. Every page of it reads one of these, so a difference here is a broken page.
+// Checked before the cart is touched below, so both APIs see the same orders.
+const adminLogin = await call(php, "/auth/login", { method: "POST", body: { email: "admin@kracs.test", password: "Kracs@12345" } });
+if (adminLogin.status !== 201) {
+  console.log(`FAIL  PHP admin login returned ${adminLogin.status}: ${JSON.stringify(adminLogin.body)}`);
+  process.exit(1);
+}
+const adminToken = adminLogin.body.accessToken;
+for (const path of [
+  "/admin/overview", "/admin/overview?from=2020-01-01&to=2020-01-31",
+  "/admin/sellers", "/admin/customers", "/admin/products", "/admin/inventory", "/admin/orders",
+  "/admin/categories", "/admin/tickets", "/admin/delivery-rules", "/admin/coupons",
+  "/admin/rewards", "/admin/buy-later", "/admin/payments", "/admin/announcements",
+  "/admin/reviews", "/admin/referrals", "/admin/referral-codes", "/admin/roles", "/admin/audit",
+  "/admin/search?q=kn", "/admin/search?q=a",
+]) {
+  await compare(`GET ${path} (admin)`, path, { token: adminToken });
+}
+// The desk is staff-only: a customer token must be refused the same way by both.
+await compare("GET /admin/overview (as customer)", "/admin/overview", { token });
+
 // Put something in the cart through PHP, then both must price it identically.
 const variantId = (await call(node, `/products/${slug}`)).body.variants[0].id;
 const added = await call(php, "/cart/items", { token, method: "POST", body: { variantId, quantity: 1 } });
